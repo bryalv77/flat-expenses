@@ -6,22 +6,25 @@
 //   pnpm deploy:web
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, rmSync } from 'node:fs';
 
 // Inlined at bundle time and overriding .env: a deploy must never ship a build pointing anywhere else.
 const PROD_ENV = { EXPO_PUBLIC_API_URL: 'https://api-cuota.devalv.com', EXPO_PUBLIC_WEB_URL: 'https://app-cuota.devalv.com' };
 
-const run = (cmd, args) => {
+const run = (cmd, args, extraEnv = {}) => {
   console.log(`\n$ ${cmd} ${args.join(' ')}`);
-  const r = spawnSync(cmd, args, { stdio: 'inherit', env: { ...process.env, ...PROD_ENV } });
+  const r = spawnSync(cmd, args, { stdio: 'inherit', env: { ...process.env, ...PROD_ENV, ...extraEnv } });
   if (r.status !== 0) process.exit(r.status ?? 1);
 };
 
-// --clear: Metro's transform cache is not keyed on EXPO_PUBLIC_* values, so a cached build made without them ships an empty API URL.
-run('pnpm', ['exec', 'expo', 'export', '--platform', 'web', '--clear']);
+const uploadSourcemaps = Boolean(process.env.SENTRY_AUTH_TOKEN);
 
-const bundle = readdirSync('dist/_expo/static/js/web').filter((f) => f.startsWith('entry-'));
-if (!bundle.some((f) => readFileSync(`dist/_expo/static/js/web/${f}`, 'utf8').includes(PROD_ENV.EXPO_PUBLIC_API_URL))) {
+// --clear: Metro's transform cache is not keyed on EXPO_PUBLIC_* values, so a cached build made without them ships an empty API URL.
+run('pnpm', ['exec', 'expo', 'export', '--platform', 'web', '--clear', ...(uploadSourcemaps ? ['--source-maps', 'external'] : [])]);
+
+const webJsDir = 'dist/_expo/static/js/web';
+const bundle = readdirSync(webJsDir).filter((f) => f.startsWith('entry-') && f.endsWith('.js'));
+if (!bundle.some((f) => readFileSync(`${webJsDir}/${f}`, 'utf8').includes(PROD_ENV.EXPO_PUBLIC_API_URL))) {
   console.error('\n✖ The exported bundle does not contain the API URL; refusing to deploy a build that cannot reach the API.');
   process.exit(1);
 }
@@ -35,5 +38,19 @@ if (missing.length) {
   process.exit(1);
 }
 console.log('\n✔ CSP hashes match public/_headers');
+
+if (uploadSourcemaps) {
+  const { name, version } = JSON.parse(readFileSync('app.json', 'utf8')).expo;
+  run('sentry', ['sourcemap', 'upload', webJsDir, '--release', `${name}@${version}`], {
+    SENTRY_ORG: 'devalv',
+    SENTRY_PROJECT: 'costos-piso',
+    SENTRY_URL: 'https://de.sentry.io/',
+  });
+  for (const f of readdirSync(webJsDir).filter((name) => name.endsWith('.map'))) {
+    rmSync(`${webJsDir}/${f}`);
+  }
+} else {
+  console.log('\nℹ SENTRY_AUTH_TOKEN not set; skipping web source map upload to Sentry');
+}
 
 run('pnpm', ['exec', 'wrangler', 'deploy']);

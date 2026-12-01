@@ -1,5 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import { Stack, useRouter, useSegments, type Href } from 'expo-router';
+import { Stack, useNavigationContainerRef, useRouter, useSegments, type Href } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
@@ -18,8 +18,12 @@ import { getAppMode, loadAppMode } from '@/lib/appMode';
 import { hasCloudSession } from '@/lib/cloudSession';
 import { sweepLocalOrphans } from '@/lib/api/local/startup';
 import { queryClient } from '@/lib/queryClient';
+import { Sentry, appLog, initSentry, navigationIntegration, syncSentryContext } from '@/lib/sentry';
 import { orTimeout } from '@/lib/timeout';
+import { useUiStore } from '@/lib/uiStore';
 import { ThemeProvider, spacing, useTheme } from '@/theme';
+
+initSentry();
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -88,6 +92,23 @@ function HouseGate() {
 function RootNavigator() {
   const { scheme } = useTheme();
   const { authUser, initializing, profileReady } = useAuth();
+  const locale = useUiStore((s) => s.locale);
+  const activeHouseId = useUiStore((s) => s.activeHouseId);
+
+  useEffect(() => {
+    syncSentryContext(
+      authUser
+        ? {
+            uid: authUser.uid,
+            email: authUser.email,
+            displayName: authUser.displayName,
+            mode: getAppMode(),
+            locale,
+            activeHouseId,
+          }
+        : null,
+    );
+  }, [authUser, locale, activeHouseId]);
 
   return (
     <>
@@ -107,18 +128,24 @@ function ModeGate({ children }: { children: ReactNode }) {
     // A hung native call (SecureStore / SQLite on iOS) must never keep the native splash up forever.
     // GateOverlay is what hides the splash, and it only mounts once children render.
     const bailout = setTimeout(() => {
-      if (mounted) setLoaded(true);
+      if (mounted) {
+        appLog.warn('Startup ModeGate timed out after 5000ms; rendering UI anyway');
+        setLoaded(true);
+      }
     }, 5000);
     void (async () => {
       try {
         const mode = await loadAppMode(hasCloudSession);
+        appLog.info('App startup mode loaded', { mode });
         if (mode === 'local') {
           // Best effort: cap the orphan sweep so a stuck SQLite open cannot brick startup.
           await orTimeout(sweepLocalOrphans(), 2500, undefined);
         }
         await loadPendingSync();
-      } catch {
+      } catch (error) {
         // Startup helpers are best effort — get the UI up regardless.
+        Sentry.captureException(error);
+        appLog.error('Startup ModeGate helper failed', { error: error instanceof Error ? error.message : String(error) });
       } finally {
         clearTimeout(bailout);
         if (mounted) setLoaded(true);
@@ -132,10 +159,20 @@ function ModeGate({ children }: { children: ReactNode }) {
   return loaded ? <Fragment key={treeKey}>{children}</Fragment> : null; // the native splash stays up meanwhile
 }
 
-export default function RootLayout() {
+function RootLayout() {
+  const navigationRef = useNavigationContainerRef();
+  useEffect(() => {
+    if (navigationRef) {
+      navigationIntegration.registerNavigationContainer(navigationRef);
+    }
+  }, [navigationRef]);
+
   // Last-resort safety net: even if a gate never settles, never leave the splash image up forever.
   useEffect(() => {
-    const id = setTimeout(() => void SplashScreen.hideAsync(), 9000);
+    const id = setTimeout(() => {
+      appLog.warn('SplashScreen safety-net timeout reached (9000ms)');
+      void SplashScreen.hideAsync();
+    }, 9000);
     return () => clearTimeout(id);
   }, []);
 
@@ -159,6 +196,8 @@ export default function RootLayout() {
     </GestureHandlerRootView>
   );
 }
+
+export default Sentry.wrap(RootLayout);
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },

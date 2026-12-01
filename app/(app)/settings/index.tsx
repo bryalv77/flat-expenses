@@ -6,6 +6,7 @@ import { BottomSheet, Button, ConfirmSheet, Icon, ListRow, Screen, Section, Segm
 import { useAuth } from '@/features/auth';
 import { reauthErrorKey } from '@/features/auth/errors';
 import { useMyHouses } from '@/features/houses/hooks';
+import { LegalSection } from '@/features/settings/LegalSection';
 import { useUpdateProfile } from '@/features/profile/hooks';
 import { LOCALES, useT } from '@/i18n';
 import { getAppMode } from '@/lib/appMode';
@@ -103,6 +104,8 @@ export default function SettingsScreen() {
           <ListRow icon="trash" title={t('profile.deleteAccount')} destructive onPress={() => setConfirmDelete(true)} />
         </Section>
       ) : null}
+
+      <LegalSection />
 
       <ConfirmSheet
         visible={confirmDelete && !isPasswordAccount}

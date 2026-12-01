@@ -1,0 +1,23 @@
+{
+  "build": "1.3.6 (2612011855, uploaded to TestFlight 2026-12-01)",
+  "checked_on": "2026-12-01",
+  "enforce": false,
+  "checks": {
+    "demo_account": "todo",
+    "live_backend": "pass",
+    "review_notes": "todo",
+    "screenshots_match_build": "todo",
+    "account_deletion_device_test": "todo",
+    "privacy_labels_match_runtime": "todo",
+    "iap_reachable_by_reviewer": "n/a"
+  },
+  "notes": {
+    "demo_account": "Create a production account with an active house, bills and a payment, then paste its email and password into App Review Information.",
+    "live_backend": "https://api-cuota.devalv.com/health returned 200 on 2026-12-01.",
+    "review_notes": "Draft is in docs/APP-STORE-SUBMISSION.md. Paste it into App Review Information before submitting.",
+    "screenshots_match_build": "Capture from the release build on iPhone and iPad (supportsTablet is true) with the app in use, not on the splash or login screen.",
+    "account_deletion_device_test": "Delete a throwaway account from Profile > Settings > Delete account on a real device and confirm the account, photo and documents are gone.",
+    "privacy_labels_match_runtime": "Fill App Privacy with the mapping in docs/APP-STORE-SUBMISSION.md (Contact Info, User Content, Financial Info, Sensitive Info, Identifiers, Diagnostics) and compare against traffic from the release build.",
+    "iap_reachable_by_reviewer": "No in-app purchases: Cuota is free and sells no digital goods."
+  }
+}

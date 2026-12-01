@@ -4,7 +4,7 @@ import { translate, type TranslationKey } from '@/i18n/translate';
 
 type Suggested = Omit<CategoryInput, 'name' | 'anchorDate' | 'sortOrder'> & { nameKey: TranslationKey };
 
-/** One-tap suggestions offered by the create-house wizard. The name is translated at seed time; `anchorDate` is filled in then too. */
+/** Default category names, used only to localize names stored by flats created before names were translated. */
 export const SUGGESTED_CATEGORIES: Suggested[] = [
   { nameKey: 'suggestedCategories.rent', icon: 'home', color: '#007AFF', amountType: 'FIXED', expectedAmountCents: 120000, intervalUnit: 'MONTH', intervalCount: 1 },
   { nameKey: 'suggestedCategories.electricity', icon: 'bolt', color: '#FF9500', amountType: 'VARIABLE', intervalUnit: 'MONTH', intervalCount: 1 },

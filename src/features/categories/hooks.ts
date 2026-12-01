@@ -8,7 +8,6 @@ import { qk } from '@/lib/queryKeys';
 import { newId } from '@/lib/storage';
 import type { ExpenseCategory } from '@/types/domain';
 
-import { seedSuggestedCategories } from '@/features/houses/seed';
 
 import { categoryDisplayName } from './suggested';
 
@@ -77,11 +76,4 @@ export function useReorderCategories(houseId: string) {
         .sort((a, b) => a.sortOrder - b.sortOrder);
     }),
   });
-}
-
-/** Seeds the suggested categories (rent, electricity, internet, …) named in the UI language. Existing names are skipped server-side by the unique key. */
-export function useSeedSuggestedCategories(houseId: string) {
-  const qc = useQueryClient();
-  const { t } = useT();
-  return useMutation({ mutationFn: () => seedSuggestedCategories(qc, houseId, t) });
 }

@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "wrangler dev",
     "dev:local": "wrangler dev --env local",
-    "db:migrate:local": "DATABASE_URL='postgres://bryanalvarado@127.0.0.1:5432/costos_piso' drizzle-kit migrate",
-    "deploy": "wrangler deploy --env=\"\"",
+    "db:migrate:local": "set -a; . ./.dev.vars.local; set +a; drizzle-kit migrate",
+    "deploy": "node scripts/deploy.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
@@ -15,6 +15,7 @@
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",
     "@noble/hashes": "^2.4.0",
+    "@sentry/cloudflare": "^11.21.0",
     "better-auth": "^1.7.22",
     "drizzle-orm": "^0.45.4",
     "hono": "^4.13.18",

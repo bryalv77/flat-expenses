@@ -1,3 +1,4 @@
+import * as Sentry from '@sentry/cloudflare';
 import { and, eq } from 'drizzle-orm';
 import type { MiddlewareHandler } from 'hono';
 
@@ -16,6 +17,7 @@ export const session: MiddlewareHandler<AppEnv> = async (c, next) => {
   if (!s) return c.json({ error: 'unauthorized' }, 401);
   c.set('db', db);
   c.set('uid', s.user.id);
+  Sentry.setUser({ id: s.user.id, email: s.user.email, username: s.user.name });
   await next();
 };
 
@@ -29,6 +31,8 @@ const guard = (admin: boolean): MiddlewareHandler<AppEnv> =>
     const m = await membership(c.var.db, id, c.var.uid);
     if (!m) return notFound(c); // 404, not 403: don't reveal that a house exists
     if (admin && m.role !== 'ADMIN') return c.json({ error: 'forbidden' }, 403);
+    Sentry.setTag('house_id', id);
+    Sentry.setTag('house_role', m.role);
     await next();
   };
 /** Any active member of the house in `:id`. */

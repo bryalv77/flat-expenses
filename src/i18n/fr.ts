@@ -24,8 +24,15 @@ export const fr: DeepPartial<Messages> = {
     roommate: 'Je suis colocataire', roommateDesc: 'Rejoignez avec un code d’invitation et consultez les dépenses.',
     createHouse: 'Créer l’appartement', houseName: 'Nom de l’appartement', address: 'Adresse', splitMode: 'Répartition des dépenses',
     equal: 'À parts égales', fixed: 'Contribution fixe', fixedAmount: 'Contribution mensuelle par colocataire',
-    suggested: 'Créer les catégories suggérées', joinHouse: 'Rejoindre un appartement', inviteCode: 'Code d’invitation',
+    joinHouse: 'Rejoindre un appartement', inviteCode: 'Code d’invitation',
     join: 'Rejoindre', invalidCode: 'Code invalide ou expiré', paste: 'Coller',
+  },
+  tour: {
+    next: 'Suivant', skip: 'Passer',
+    total: 'Voici ce que l’appartement a dépensé ce mois-ci, comparé au mois précédent.',
+    upcomingAdmin: 'Commencez ici : dans Appartement → Catégories de dépenses, ajoutez chaque facture récurrente (loyer, électricité…) avec son montant et ses dates. Les prochains prélèvements apparaîtront ici.',
+    upcoming: 'Les prochaines factures de l’appartement apparaissent ici, avec leur date et leur montant prévu.',
+    addBill: 'Quand une facture arrive, ajoutez-la ici : choisissez sa catégorie, son montant et sa date.',
   },
   tabs: { home: 'Résumé', expenses: 'Dépenses', reports: 'Rapports', house: 'Appartement', profile: 'Profil' },
   home: {
@@ -47,7 +54,7 @@ export const fr: DeepPartial<Messages> = {
     title: 'Catégories', new: 'Nouvelle catégorie', name: 'Nom', icon: 'Icône', color: 'Couleur',
     fixed: 'Fixe', variable: 'Variable', expected: 'Montant attendu', every: 'Tous les', anchor: 'Date de référence',
     active: 'Active', archive: 'Archiver', days: 'Jours', weeks: 'Semaines', months: 'Mois', years: 'Ans',
-    seedSuggested: 'Ajouter les suggestions', empty: 'Aucune catégorie',
+    empty: 'Aucune catégorie',
     translations: 'Traductions', translationsHint: 'Facultatif. Chaque colocataire voit le nom dans sa langue ; à défaut, le nom ci-dessus.',
   },
   reports: {
@@ -73,6 +80,7 @@ export const fr: DeepPartial<Messages> = {
     addDocument: 'Ajouter un document', changePassword: 'Changer le mot de passe', settings: 'Réglages', theme: 'Apparence',
     system: 'Système', light: 'Clair', dark: 'Sombre', language: 'Langue', deleteAccount: 'Supprimer le compte',
     switchHouse: 'Changer d’appartement', changePhoto: 'Changer la photo',
+    legal: 'Mentions légales', privacy: 'Politique de confidentialité', contact: 'Contact et assistance',
   },
   hub: {
     monthTotal: 'Total du mois', noData: 'Pas encore de données', expectedIncome: 'Revenus attendus',
@@ -96,7 +104,6 @@ export const fr: DeepPartial<Messages> = {
     forgotTitle: 'Récupérer le mot de passe', forgotHint: 'Saisissez votre e-mail et nous vous enverrons un lien pour créer un nouveau mot de passe.',
     houseNameRequired: 'Saisissez le nom de l’appartement',
     fixedRequired: 'Indiquez la contribution mensuelle', contributionDay: 'Jour de prélèvement de la contribution', creating: 'Création…',
-    suggestedHint: 'Loyer, électricité, internet, téléphone, gaz, ménage, eau et Netflix, prêts à être modifiés.',
     joinHint: 'Demandez le code à 8 caractères à l’admin de l’appartement.', codeFormatHint: 'Format XXXX-XXXX',
     profileSaved: 'Profil mis à jour', emailReadonly: 'L’e-mail ne peut pas être modifié', currentPassword: 'Mot de passe actuel',
     newPassword: 'Nouveau mot de passe', passwordChanged: 'Mot de passe mis à jour', wrongPassword: 'Mot de passe incorrect',

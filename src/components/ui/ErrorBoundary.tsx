@@ -2,6 +2,7 @@ import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { useT } from '@/i18n';
+import { Sentry, appLog } from '@/lib/sentry';
 
 import { Button } from './Button';
 import { Text } from './Text';
@@ -22,6 +23,11 @@ export class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error('[ErrorBoundary]', error, info.componentStack);
+    Sentry.captureException(error, { extra: { componentStack: info.componentStack } });
+    appLog.error('React ErrorBoundary caught exception', {
+      name: error.name,
+      message: error.message,
+    });
   }
 
   render() {

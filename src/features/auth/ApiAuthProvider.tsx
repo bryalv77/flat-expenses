@@ -8,6 +8,7 @@ import { orNetworkError, toAuthError } from '@/lib/authErrors';
 import { api } from '@/lib/db';
 import { WEB_URL } from '@/lib/http';
 import { qk } from '@/lib/queryKeys';
+import { Sentry, appLog } from '@/lib/sentry';
 import { withTimeout } from '@/lib/timeout';
 import { useUiStore } from '@/lib/uiStore';
 
@@ -38,7 +39,12 @@ export function ApiAuthProvider({ children }: { children: ReactNode }) {
       setAuthUser({ uid: data.user.id, email: data.user.email, displayName: data.user.name });
       return true;
     }
-    if (error?.status === 401 || (!error && !data)) await clearToken(); // a rejected token is dropped for good
+    if (error?.status === 401 || (!error && !data)) {
+      appLog.info('Cloud session rejected or absent; clearing stored token', { status: error?.status ?? 0 });
+      await clearToken(); // a rejected token is dropped for good
+    } else if (error) {
+      appLog.warn('Cloud session restore failed', { status: error.status ?? 0 });
+    }
     setAuthUser(null);
     qc.clear();
     return false;
@@ -54,6 +60,7 @@ export function ApiAuthProvider({ children }: { children: ReactNode }) {
         setInitializing(false);
       } else {
         // No valid session at startup: open in local mode rather than a login screen (or a stuck spinner).
+        appLog.info('No active cloud session at startup; falling back to local mode');
         await startInLocalMode();
       }
     })();
@@ -73,8 +80,10 @@ export function ApiAuthProvider({ children }: { children: ReactNode }) {
         if (cancelled) return;
         await qc.invalidateQueries({ queryKey: qk.me });
         if (!cancelled && me) setProfileFor(authUser.uid);
-      } catch {
+      } catch (err) {
         /* profile not loaded: the signed-in gate keeps waiting / the user can retry by reopening */
+        appLog.warn('Failed to load cloud user profile', { error: err instanceof Error ? err.message : String(err) });
+        Sentry.captureException(err);
       }
     })();
     return () => {
@@ -85,7 +94,11 @@ export function ApiAuthProvider({ children }: { children: ReactNode }) {
   const signIn = useCallback(
     async (email: string, password: string) => {
       const { error } = await orNetworkError(() => client.signIn.email({ email: email.trim(), password }));
-      if (error) throw toAuthError(error);
+      if (error) {
+        appLog.warn('Cloud sign-in failed', { code: error.code ?? 'unknown', status: error.status ?? 0 });
+        throw toAuthError(error);
+      }
+      appLog.info('Cloud sign-in succeeded');
       await refresh();
     },
     [client, refresh],
@@ -96,12 +109,16 @@ export function ApiAuthProvider({ children }: { children: ReactNode }) {
       signingUp.current = true;
       try {
         const { error } = await orNetworkError(() => client.signUp.email({ email: email.trim(), password, name: displayName.trim() }));
-        if (error) throw toAuthError(error);
+        if (error) {
+          appLog.warn('Cloud sign-up failed', { code: error.code ?? 'unknown', status: error.status ?? 0 });
+          throw toAuthError(error);
+        }
         await api.upsertUser({ email: email.trim(), displayName: displayName.trim(), locale: useUiStore.getState().locale, accountRole });
         await refresh();
         await qc.invalidateQueries({ queryKey: qk.me });
         const me = await api.getMe();
         if (me) setProfileFor(me.id);
+        appLog.info('Cloud sign-up succeeded', { account_role: accountRole });
       } finally {
         signingUp.current = false;
       }
@@ -116,6 +133,7 @@ export function ApiAuthProvider({ children }: { children: ReactNode }) {
   }, [qc]);
 
   const signOut = useCallback(async () => {
+    appLog.info('Cloud sign-out');
     await signOutOfCloud();
     resetSession();
   }, [resetSession]);

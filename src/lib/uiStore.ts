@@ -13,10 +13,13 @@ interface UiState {
   /** True once the user (or their saved profile) picked a language; until then the device language is used. */
   localeChosen: boolean;
   activeHouseId: string | null;
+  /** True once the first-run Overview tour was finished or skipped. */
+  tourSeen: boolean;
   setThemeMode: (mode: ThemeMode) => void;
   /** An explicit choice: always wins over device detection from now on. */
   setLocale: (locale: Locale) => void;
   setActiveHouseId: (id: string | null) => void;
+  setTourSeen: (seen: boolean) => void;
 }
 
 /**
@@ -32,9 +35,11 @@ export const useUiStore = create<UiState>()(
       locale: DEFAULT_LOCALE,
       localeChosen: false,
       activeHouseId: null,
+      tourSeen: false,
       setThemeMode: (themeMode) => set({ themeMode }),
       setLocale: (locale) => set({ locale, localeChosen: true }),
       setActiveHouseId: (activeHouseId) => set({ activeHouseId }),
+      setTourSeen: (tourSeen) => set({ tourSeen }),
     }),
     {
       name: 'costos-piso-ui',
@@ -45,6 +50,7 @@ export const useUiStore = create<UiState>()(
         locale: s.locale,
         localeChosen: s.localeChosen,
         activeHouseId: s.activeHouseId,
+        tourSeen: s.tourSeen,
       }),
       // v0 stored only `locale` (default 'es'): treat a non-default stored value as a deliberate choice.
       migrate: (persisted, version) => {

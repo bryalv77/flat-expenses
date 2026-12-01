@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "costos-piso-landing",
+  "compatibility_date": "2026-11-18",
+  "assets": {
+    "directory": "landing"
+  }
+}

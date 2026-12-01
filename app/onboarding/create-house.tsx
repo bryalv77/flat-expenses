@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useQueryClient } from '@tanstack/react-query';
 import { Stack, useRouter, type Href } from 'expo-router';
 import { useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
@@ -7,11 +6,10 @@ import { StyleSheet, View } from 'react-native';
 import { z } from 'zod';
 
 import { HeaderControls } from '@/components/HeaderControls';
-import { Button, ListRow, MoneyInput, Screen, SegmentedControl, Section, Switch, Text, TextField, useToast } from '@/components/ui';
+import { Button, MoneyInput, Screen, SegmentedControl, Text, TextField, useToast } from '@/components/ui';
 import { startCloudLogin } from '@/features/auth/appModeSwitch';
 import { houseSchema, parseDayInput } from '@/features/houses/houseFields';
 import { useCreateHouse } from '@/features/houses/hooks';
-import { seedSuggestedCategories } from '@/features/houses/seed';
 import { useT } from '@/i18n';
 import { getAppMode } from '@/lib/appMode';
 import { haptics } from '@/lib/haptics';
@@ -22,12 +20,11 @@ export default function CreateHouseScreen() {
   const { t } = useT();
   const router = useRouter();
   const toast = useToast();
-  const qc = useQueryClient();
   const createHouse = useCreateHouse();
 
   const schema = useMemo(
     () =>
-      houseSchema(t, { seedCategories: z.boolean() }),
+      houseSchema(t, {}),
     [t],
   );
   type Values = z.infer<typeof schema>;
@@ -40,7 +37,6 @@ export default function CreateHouseScreen() {
       splitMode: 'EQUAL',
       fixedContributionCents: null,
       contributionDayOfMonth: null,
-      seedCategories: true,
     },
   });
   const splitMode = useWatch({ control, name: 'splitMode' });
@@ -48,14 +44,13 @@ export default function CreateHouseScreen() {
   const onSubmit = handleSubmit(async (v) => {
     try {
       const fixed = v.splitMode === 'FIXED_CONTRIBUTION';
-      const houseId = await createHouse.mutateAsync({
+      await createHouse.mutateAsync({
         name: v.name,
         address: v.address || null,
         splitMode: v.splitMode,
         fixedContributionCents: fixed ? v.fixedContributionCents : null,
         contributionDayOfMonth: fixed ? v.contributionDayOfMonth : null,
       });
-      if (v.seedCategories) await seedSuggestedCategories(qc, houseId, t);
       haptics.success();
       router.replace('/(app)/(tabs)' as Href);
     } catch (e) {
@@ -139,18 +134,6 @@ export default function CreateHouseScreen() {
             />
           </>
         ) : null}
-        <Controller
-          control={control}
-          name="seedCategories"
-          render={({ field }) => (
-            <Section footer={t('account.suggestedHint')}>
-              <ListRow
-                title={t('onboarding.suggested')}
-                trailing={<Switch value={field.value} onValueChange={field.onChange} accessibilityLabel={t('onboarding.suggested')} />}
-              />
-            </Section>
-          )}
-        />
         <Button
           title={formState.isSubmitting ? t('account.creating') : t('onboarding.createHouse')}
           onPress={onSubmit}

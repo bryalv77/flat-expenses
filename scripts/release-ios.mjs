@@ -62,11 +62,20 @@ try {
   if (!app) throw new Error('No .xcworkspace found in ios/ after prebuild');
   mkdirSync('build', { recursive: true });
   const archive = `build/${app}.xcarchive`;
-  run('xcodebuild', [
-    '-workspace', `ios/${app}.xcworkspace`, '-scheme', app, '-configuration', 'Release',
-    '-destination', 'generic/platform=iOS', '-archivePath', archive,
-    ...auth, `DEVELOPMENT_TEAM=${teamId}`, 'archive',
-  ]);
+  const hasSentryToken = Boolean(process.env.SENTRY_AUTH_TOKEN || existsSync('.env.sentry-build-plugin'));
+  if (!hasSentryToken) {
+    console.log('ℹ SENTRY_AUTH_TOKEN not set; building with SENTRY_DISABLE_AUTO_UPLOAD=true (set it to upload source maps & dSYMs)');
+  }
+  const xcodeEnv = hasSentryToken ? process.env : { ...process.env, SENTRY_DISABLE_AUTO_UPLOAD: 'true' };
+  run(
+    'xcodebuild',
+    [
+      '-workspace', `ios/${app}.xcworkspace`, '-scheme', app, '-configuration', 'Release',
+      '-destination', 'generic/platform=iOS', '-archivePath', archive,
+      ...auth, `DEVELOPMENT_TEAM=${teamId}`, 'archive',
+    ],
+    { env: xcodeEnv },
+  );
 
   const plist = 'build/ExportOptions.plist';
   writeFileSync(plist, `<?xml version="1.0" encoding="UTF-8"?>

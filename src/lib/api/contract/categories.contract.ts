@@ -3,7 +3,7 @@ import { categoryInput, newCategory, newHouse, uuid, useApi, type ApiFactory } f
 export function runCategoriesContract(make: ApiFactory): void {
   describe('contract: categories', () => {
     const ctx = useApi(make);
-    // The house may already hold seeded suggestions (local seeds on createHouse), so tests look categories up by id.
+    // The house may already hold seeded suggestions, so tests look categories up by id.
     const find = async (houseId: string, id: string) => (await ctx.api.listCategories({ houseId })).find((c) => c.id === id);
 
     it('createCategory applies the defaults and listCategories returns it', async () => {

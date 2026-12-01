@@ -23,8 +23,15 @@ export const en: Messages = {
     roommate: 'I am a roommate', roommateDesc: 'Join with an invite code and see the costs.',
     createHouse: 'Create flat', houseName: 'Flat name', address: 'Address', splitMode: 'Cost split',
     equal: 'Split equally', fixed: 'Fixed contribution', fixedAmount: 'Monthly contribution per roommate',
-    suggested: 'Create suggested categories', joinHouse: 'Join a flat', inviteCode: 'Invite code',
+    joinHouse: 'Join a flat', inviteCode: 'Invite code',
     join: 'Join', invalidCode: 'Invalid or expired code', paste: 'Paste',
+  },
+  tour: {
+    next: 'Next', skip: 'Skip',
+    total: 'This is what the flat has spent this month, compared with last month.',
+    upcomingAdmin: 'Start here: in Flat → Expense categories, add each recurring bill (rent, electricity…) with its amount and dates. Its next charges will show up here.',
+    upcoming: 'Your flat’s next bills show up here, with their date and expected amount.',
+    addBill: 'When a bill arrives, add it here: pick its category, amount and date.',
   },
   tabs: { home: 'Overview', expenses: 'Expenses', reports: 'Reports', house: 'Flat', profile: 'Profile' },
   home: {
@@ -46,7 +53,7 @@ export const en: Messages = {
     title: 'Categories', new: 'New category', name: 'Name', icon: 'Icon', color: 'Color',
     fixed: 'Fixed', variable: 'Variable', expected: 'Expected amount', every: 'Every', anchor: 'Reference date',
     active: 'Active', archive: 'Archive', days: 'Days', weeks: 'Weeks', months: 'Months', years: 'Years',
-    seedSuggested: 'Add suggested', empty: 'No categories',
+    empty: 'No categories',
     translations: 'Translations', translationsHint: 'Optional. Each roommate sees the name in their language; otherwise the name above.',
   },
   reports: {
@@ -72,6 +79,7 @@ export const en: Messages = {
     addDocument: 'Add document', changePassword: 'Change password', settings: 'Settings', theme: 'Appearance',
     system: 'System', light: 'Light', dark: 'Dark', language: 'Language', deleteAccount: 'Delete account',
     switchHouse: 'Switch flat', changePhoto: 'Change photo',
+    legal: 'Legal', privacy: 'Privacy policy', contact: 'Contact and support',
   },
   hub: {
     monthTotal: 'Month total', noData: 'No data yet', expectedIncome: 'Expected income',
@@ -95,7 +103,6 @@ export const en: Messages = {
     forgotTitle: 'Reset password', forgotHint: 'Enter your email and we will send you a link to create a new password.',
     houseNameRequired: 'Enter the flat name',
     fixedRequired: 'Enter the monthly contribution', contributionDay: 'Contribution due day', creating: 'Creating…',
-    suggestedHint: 'Rent, electricity, internet, phone, gas, cleaning, water and Netflix, ready to edit.',
     joinHint: 'Ask the flat admin for the 8-character code.', codeFormatHint: 'Format XXXX-XXXX',
     profileSaved: 'Profile updated', emailReadonly: 'Email cannot be changed', currentPassword: 'Current password',
     newPassword: 'New password', passwordChanged: 'Password updated', wrongPassword: 'Wrong password',

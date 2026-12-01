@@ -2,7 +2,7 @@ import { Stack, useRouter } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
 import { Button, EmptyState, Icon, ListRow, Screen, Section, Skeleton, useToast } from '@/components/ui';
-import { useArchiveCategory, useCategories, useReorderCategories, useSeedSuggestedCategories } from '@/features/categories/hooks';
+import { useArchiveCategory, useCategories, useReorderCategories } from '@/features/categories/hooks';
 import { useActiveHouse } from '@/features/houses/hooks';
 import { describeSchedule } from '@/features/schedule/occurrences';
 import { useT } from '@/i18n';
@@ -19,7 +19,6 @@ export default function CategoriesScreen() {
   const archive = useArchiveCategory(houseId);
   const reorder = useReorderCategories(houseId);
   const toast = useToast();
-  const seed = useSeedSuggestedCategories(houseId);
 
   const active = categories.filter((c) => c.isActive);
   const archived = categories.filter((c) => !c.isActive);
@@ -52,8 +51,8 @@ export default function CategoriesScreen() {
           <EmptyState
             icon="folder"
             title={t('categories.empty')}
-            actionLabel={isAdmin ? t('categories.seedSuggested') : undefined}
-            onAction={isAdmin ? () => seed.mutate(undefined, { onError: toast.fail }) : undefined}
+            actionLabel={isAdmin ? t('categories.new') : undefined}
+            onAction={isAdmin ? () => router.push('/categories/new') : undefined}
           />
         ) : null}
         {active.length > 0 ? (

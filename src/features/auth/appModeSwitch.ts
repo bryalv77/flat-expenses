@@ -2,6 +2,7 @@ import { clearPendingSync, markPendingSync } from '@/features/sync/pending';
 import { signOutOfCloud } from '@/lib/apiAuth';
 import { saveAppMode } from '@/lib/appMode';
 import { queryClient } from '@/lib/queryClient';
+import { appLog } from '@/lib/sentry';
 import { createSubscribers } from '@/lib/subscribers';
 import { useUiStore } from '@/lib/uiStore';
 
@@ -12,6 +13,7 @@ export const getTreeKey = () => treeKey;
 export const subscribeTreeReset = subscribers.subscribe;
 
 async function switchTo(mode: 'local' | 'cloud') {
+  appLog.info('Switching app mode', { target_mode: mode });
   await saveAppMode(mode);
   queryClient.clear();
   useUiStore.getState().setActiveHouseId(null);

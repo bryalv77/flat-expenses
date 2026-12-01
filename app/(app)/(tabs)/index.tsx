@@ -17,6 +17,7 @@ import { useMe, useMyDocuments } from '@/features/profile/hooks';
 import { categoryBreakdown, computeDelta, filterBills, sumCents } from '@/features/reports';
 import { describeSchedule } from '@/features/schedule/occurrences';
 import { getSmartUpcoming } from '@/features/schedule/smartUpcoming';
+import { AttachStep, HOME_TOUR, StartHomeTour } from '@/features/tour/HomeTour';
 import { useT } from '@/i18n';
 import { addMonthsToKey, monthEnd, monthKey, monthStart, todayISO } from '@/lib/dates';
 import { formatDate, formatMoney, formatMonth, formatPercent } from '@/lib/format';
@@ -85,6 +86,7 @@ export default function HomeScreen() {
 
   return (
     <Screen title={t('tabs.home')} refreshing={refreshing} onRefresh={onRefresh}>
+      <StartHomeTour ready={!!view && !billsLoading} />
       <View style={{ gap: spacing.lg }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
           <Avatar name={name} uri={avatarUrl ?? undefined} size={48} />
@@ -105,17 +107,19 @@ export default function HomeScreen() {
         {!view || billsLoading ? (
           <Skeleton height={140} radius={16} />
         ) : (
-          <Card>
-            <Text variant="footnote" color="secondaryLabel">{t('hub.monthTotal')}</Text>
-            <Text variant="largeTitle">{formatMoney(view.total, locale)}</Text>
-            {view.delta.ratio !== null ? (
-              <Text variant="subhead" color={view.delta.deltaCents > 0 ? 'red' : 'green'}>
-                {`${view.delta.deltaCents > 0 ? '↑' : '↓'} ${formatPercent(Math.abs(view.delta.ratio), locale, 0)} ${t('home.vsPrevious')}`}
-              </Text>
-            ) : (
-              <Text variant="subhead" color="secondaryLabel">{t('hub.noData')}</Text>
-            )}
-          </Card>
+          <AttachStep index={HOME_TOUR.TOTAL} fill>
+            <Card>
+              <Text variant="footnote" color="secondaryLabel">{t('hub.monthTotal')}</Text>
+              <Text variant="largeTitle">{formatMoney(view.total, locale)}</Text>
+              {view.delta.ratio !== null ? (
+                <Text variant="subhead" color={view.delta.deltaCents > 0 ? 'red' : 'green'}>
+                  {`${view.delta.deltaCents > 0 ? '↑' : '↓'} ${formatPercent(Math.abs(view.delta.ratio), locale, 0)} ${t('home.vsPrevious')}`}
+                </Text>
+              ) : (
+                <Text variant="subhead" color="secondaryLabel">{t('hub.noData')}</Text>
+              )}
+            </Card>
+          </AttachStep>
         )}
 
         {view && !isFixed ? (
@@ -171,29 +175,35 @@ export default function HomeScreen() {
           </Card>
         ) : null}
 
-        <Section header={t('home.upcoming')}>
-          {view && view.upcoming.length > 0 ? (
-            view.upcoming.map((u) => {
-              const range = u.lowCents != null && u.highCents != null && u.lowCents !== u.highCents ? ` (${formatMoney(u.lowCents, locale)}–${formatMoney(u.highCents, locale)})` : '';
-              const when = u.date ? (u.date === today ? t('hub.today') : formatDate(u.date, locale, 'medium')) : formatMonth(u.month, locale, 'long');
-              const every = u.everyMonths ? ` · ${describeSchedule({ intervalUnit: 'MONTH', intervalCount: u.everyMonths, amountType: 'VARIABLE', expectedAmountCents: null }, locale).interval}` : '';
-              return (
-                <ListRow
-                  key={`${u.category.id}-${u.month}`}
-                  icon={u.category.icon as never}
-                  iconColor={u.category.color}
-                  title={u.category.name}
-                  subtitle={`${when}${every}${range}`}
-                  value={u.estimateCents ? `${u.basis === 'STABLE' || u.basis === 'SCHEDULE' ? '' : '~'}${formatMoney(u.estimateCents, locale)}` : t('hub.variable')}
-                />
-              );
-            })
-          ) : (
-            <ListRow title={t('home.noUpcoming')} />
-          )}
-        </Section>
+        <AttachStep index={HOME_TOUR.UPCOMING} fill>
+          <Section header={t('home.upcoming')}>
+            {view && view.upcoming.length > 0 ? (
+              view.upcoming.map((u) => {
+                const range = u.lowCents != null && u.highCents != null && u.lowCents !== u.highCents ? ` (${formatMoney(u.lowCents, locale)}–${formatMoney(u.highCents, locale)})` : '';
+                const when = u.date ? (u.date === today ? t('hub.today') : formatDate(u.date, locale, 'medium')) : formatMonth(u.month, locale, 'long');
+                const every = u.everyMonths ? ` · ${describeSchedule({ intervalUnit: 'MONTH', intervalCount: u.everyMonths, amountType: 'VARIABLE', expectedAmountCents: null }, locale).interval}` : '';
+                return (
+                  <ListRow
+                    key={`${u.category.id}-${u.month}`}
+                    icon={u.category.icon as never}
+                    iconColor={u.category.color}
+                    title={u.category.name}
+                    subtitle={`${when}${every}${range}`}
+                    value={u.estimateCents ? `${u.basis === 'STABLE' || u.basis === 'SCHEDULE' ? '' : '~'}${formatMoney(u.estimateCents, locale)}` : t('hub.variable')}
+                  />
+                );
+              })
+            ) : (
+              <ListRow title={t('home.noUpcoming')} />
+            )}
+          </Section>
+        </AttachStep>
 
-        {isAdmin ? <Button title={t('home.addBill')} icon="plus" onPress={() => router.push('/bills/new')} /> : null}
+        {isAdmin ? (
+          <AttachStep index={HOME_TOUR.ADD_BILL} fill>
+            <Button title={t('home.addBill')} icon="plus" onPress={() => router.push('/bills/new')} />
+          </AttachStep>
+        ) : null}
       </View>
     </Screen>
   );

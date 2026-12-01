@@ -52,8 +52,6 @@ export function runHousesContract(make: ApiFactory): void {
         });
         expect(got?.members).toEqual([expect.objectContaining({ id: me.id, userId: me.id, role: 'ADMIN', status: 'ACTIVE', removedAt: null })]);
         expect(await ctx.api.listMyHouses()).toEqual(expect.arrayContaining([expect.objectContaining({ id: houseId, role: 'ADMIN' })]));
-        // DIVERGENCE: the suggested categories are seeded by the app (seedSuggestedCategories) on the Worker,
-        // while local createHouse is meant to seed them itself; the count is not asserted (categories.contract.ts is count-agnostic).
       });
 
       it('createHouse stores the optional settings', async () => {

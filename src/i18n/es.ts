@@ -21,8 +21,15 @@ export const es = {
     roommate: 'Soy roommie', roommateDesc: 'Únete con un código de invitación y consulta los gastos.',
     createHouse: 'Crear piso', houseName: 'Nombre del piso', address: 'Dirección', splitMode: 'Reparto de gastos',
     equal: 'A partes iguales', fixed: 'Aportación fija', fixedAmount: 'Aportación mensual por roommie',
-    suggested: 'Crear categorías sugeridas', joinHouse: 'Unirse a un piso', inviteCode: 'Código de invitación',
+    joinHouse: 'Unirse a un piso', inviteCode: 'Código de invitación',
     join: 'Unirme', invalidCode: 'Código no válido o caducado', paste: 'Pegar',
+  },
+  tour: {
+    next: 'Siguiente', skip: 'Saltar',
+    total: 'Esto es lo que lleva gastado el piso este mes, comparado con el anterior.',
+    upcomingAdmin: 'Empieza aquí: en Piso → Categorías de gastos, añade cada factura recurrente (alquiler, luz…) con su importe y fechas. Sus próximos cargos aparecerán aquí.',
+    upcoming: 'Aquí aparecen las próximas facturas del piso, con su fecha e importe previsto.',
+    addBill: 'Cuando llegue una factura, añádela aquí: elige su categoría, importe y fecha.',
   },
   tabs: { home: 'Resumen', expenses: 'Gastos', reports: 'Informes', house: 'Piso', profile: 'Perfil' },
   home: {
@@ -44,7 +51,7 @@ export const es = {
     title: 'Categorías', new: 'Nueva categoría', name: 'Nombre', icon: 'Icono', color: 'Color',
     fixed: 'Fijo', variable: 'Variable', expected: 'Importe esperado', every: 'Cada', anchor: 'Fecha de referencia',
     active: 'Activa', archive: 'Archivar', days: 'Días', weeks: 'Semanas', months: 'Meses', years: 'Años',
-    seedSuggested: 'Añadir sugeridas', empty: 'Sin categorías',
+    empty: 'Sin categorías',
     translations: 'Traducciones', translationsHint: 'Opcional. Cada roommie ve el nombre en su idioma; si falta, el de arriba.',
   },
   reports: {
@@ -70,6 +77,7 @@ export const es = {
     addDocument: 'Añadir documento', changePassword: 'Cambiar contraseña', settings: 'Ajustes', theme: 'Apariencia',
     system: 'Sistema', light: 'Claro', dark: 'Oscuro', language: 'Idioma', deleteAccount: 'Eliminar cuenta',
     switchHouse: 'Cambiar de piso', changePhoto: 'Cambiar foto',
+    legal: 'Legal', privacy: 'Política de privacidad', contact: 'Contacto y soporte',
   },
   hub: {
     monthTotal: 'Total del mes', noData: 'Sin datos todavía', expectedIncome: 'Ingresos esperados',
@@ -93,7 +101,6 @@ export const es = {
     forgotTitle: 'Recuperar contraseña', forgotHint: 'Introduce tu correo y te enviaremos un enlace para crear una nueva contraseña.',
     houseNameRequired: 'Introduce el nombre del piso',
     fixedRequired: 'Indica la aportación mensual', contributionDay: 'Día de cobro de la aportación', creating: 'Creando…',
-    suggestedHint: 'Alquiler, luz, internet, teléfono, gas, limpieza, agua y Netflix, listas para editar.',
     joinHint: 'Pide el código de 8 caracteres al admin del piso.', codeFormatHint: 'Formato XXXX-XXXX',
     profileSaved: 'Perfil actualizado', emailReadonly: 'El correo no se puede cambiar', currentPassword: 'Contraseña actual',
     newPassword: 'Nueva contraseña', passwordChanged: 'Contraseña actualizada', wrongPassword: 'Contraseña incorrecta',

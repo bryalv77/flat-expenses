@@ -24,8 +24,15 @@ export const ca: DeepPartial<Messages> = {
     roommate: 'Sóc company de pis', roommateDesc: 'Uneix-te amb un codi d’invitació i consulta les despeses.',
     createHouse: 'Crea el pis', houseName: 'Nom del pis', address: 'Adreça', splitMode: 'Repartiment de despeses',
     equal: 'A parts iguals', fixed: 'Aportació fixa', fixedAmount: 'Aportació mensual per company',
-    suggested: 'Crea les categories suggerides', joinHouse: 'Uneix-te a un pis', inviteCode: 'Codi d’invitació',
+    joinHouse: 'Uneix-te a un pis', inviteCode: 'Codi d’invitació',
     join: 'Uneix-me', invalidCode: 'Codi no vàlid o caducat', paste: 'Enganxa',
+  },
+  tour: {
+    next: 'Següent', skip: 'Omet',
+    total: 'Això és el que porta gastat el pis aquest mes, comparat amb l’anterior.',
+    upcomingAdmin: 'Comença aquí: a Pis → Categories de despeses, afegeix cada factura recurrent (lloguer, llum…) amb el seu import i dates. Els propers càrrecs apareixeran aquí.',
+    upcoming: 'Aquí apareixen les properes factures del pis, amb la data i l’import previst.',
+    addBill: 'Quan arribi una factura, afegeix-la aquí: tria’n la categoria, l’import i la data.',
   },
   tabs: { home: 'Resum', expenses: 'Despeses', reports: 'Informes', house: 'Pis', profile: 'Perfil' },
   home: {
@@ -47,7 +54,7 @@ export const ca: DeepPartial<Messages> = {
     title: 'Categories', new: 'Nova categoria', name: 'Nom', icon: 'Icona', color: 'Color',
     fixed: 'Fix', variable: 'Variable', expected: 'Import esperat', every: 'Cada', anchor: 'Data de referència',
     active: 'Activa', archive: 'Arxiva', days: 'Dies', weeks: 'Setmanes', months: 'Mesos', years: 'Anys',
-    seedSuggested: 'Afegeix les suggerides', empty: 'Cap categoria',
+    empty: 'Cap categoria',
     translations: 'Traduccions', translationsHint: 'Opcional. Cada company veu el nom en el seu idioma; si falta, el de dalt.',
   },
   reports: {
@@ -73,6 +80,7 @@ export const ca: DeepPartial<Messages> = {
     addDocument: 'Afegeix un document', changePassword: 'Canvia la contrasenya', settings: 'Configuració', theme: 'Aparença',
     system: 'Sistema', light: 'Clar', dark: 'Fosc', language: 'Idioma', deleteAccount: 'Elimina el compte',
     switchHouse: 'Canvia de pis', changePhoto: 'Canvia la foto',
+    legal: 'Legal', privacy: 'Política de privadesa', contact: 'Contacte i suport',
   },
   hub: {
     monthTotal: 'Total del mes', noData: 'Encara no hi ha dades', expectedIncome: 'Ingressos esperats',
@@ -96,7 +104,6 @@ export const ca: DeepPartial<Messages> = {
     forgotTitle: 'Recupera la contrasenya', forgotHint: 'Introdueix el teu correu i t’enviarem un enllaç per crear una contrasenya nova.',
     houseNameRequired: 'Introdueix el nom del pis',
     fixedRequired: 'Indica l’aportació mensual', contributionDay: 'Dia de cobrament de l’aportació', creating: 'Creant…',
-    suggestedHint: 'Lloguer, llum, internet, telèfon, gas, neteja, aigua i Netflix, a punt per editar.',
     joinHint: 'Demana el codi de 8 caràcters a l’admin del pis.', codeFormatHint: 'Format XXXX-XXXX',
     profileSaved: 'Perfil actualitzat', emailReadonly: 'El correu no es pot canviar', currentPassword: 'Contrasenya actual',
     newPassword: 'Contrasenya nova', passwordChanged: 'Contrasenya actualitzada', wrongPassword: 'Contrasenya incorrecta',
