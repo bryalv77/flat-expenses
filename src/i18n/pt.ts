@@ -15,7 +15,7 @@ export const pt: DeepPartial<Messages> = {
     name: 'Nome', forgot: 'Esqueceste-te da palavra-passe?', reset: 'Enviar ligação', resetSent: 'Enviámos-te um e-mail para a repor.',
     signOut: 'Terminar sessão',
     invalidEmail: 'E-mail inválido', shortPassword: 'Mínimo de 6 caracteres', nameRequired: 'Introduz o teu nome',
-    wrongCredentials: 'E-mail ou palavra-passe incorretos', emailInUse: 'Este e-mail já está registado',
+    wrongCredentials: 'E-mail ou palavra-passe incorretos', tooManyAttempts: 'Demasiadas tentativas. Espera um minuto e tenta novamente.', emailInUse: 'Este e-mail já está registado',
     noAccount: 'Ainda não tens conta?', haveAccount: 'Já tens conta?',
     useLocal: 'Usar sem conta (apenas neste dispositivo)', localNoticeTitle: 'Os teus dados ficam só neste dispositivo', localNoticeBody: 'Se perderes o dispositivo ou desinstalares a app, os teus dados perdem-se para sempre, a não ser que tenhas exportado uma cópia.',
   },

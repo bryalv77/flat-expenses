@@ -15,7 +15,7 @@ export const ca: DeepPartial<Messages> = {
     name: 'Nom', forgot: 'Has oblidat la contrasenya?', reset: 'Envia l’enllaç', resetSent: 'T’hem enviat un correu per restablir-la.',
     signOut: 'Tanca la sessió',
     invalidEmail: 'Correu no vàlid', shortPassword: 'Mínim 6 caràcters', nameRequired: 'Introdueix el teu nom',
-    wrongCredentials: 'Correu o contrasenya incorrectes', emailInUse: 'Aquest correu ja està registrat',
+    wrongCredentials: 'Correu o contrasenya incorrectes', tooManyAttempts: 'Massa intents. Espera un minut i torna-ho a provar.', emailInUse: 'Aquest correu ja està registrat',
     noAccount: 'No tens compte?', haveAccount: 'Ja tens compte?',
     useLocal: 'Fer servir sense compte (només en aquest dispositiu)', localNoticeTitle: 'Les teves dades només són en aquest dispositiu', localNoticeBody: 'Si perds el dispositiu o desinstal·les l\'app, les teves dades es perden per sempre, tret que n\'hagis exportat una còpia.',
   },

@@ -14,7 +14,7 @@ export const en: Messages = {
     name: 'Name', forgot: 'Forgot your password?', reset: 'Send link', resetSent: 'We sent you an email to reset it.',
     signOut: 'Sign out',
     invalidEmail: 'Invalid email', shortPassword: 'At least 6 characters', nameRequired: 'Enter your name',
-    wrongCredentials: 'Wrong email or password', emailInUse: 'That email is already registered',
+    wrongCredentials: 'Wrong email or password', tooManyAttempts: 'Too many attempts. Wait a minute and try again.', emailInUse: 'That email is already registered',
     noAccount: 'No account yet?', haveAccount: 'Already have an account?',
     useLocal: 'Use without an account (this device only)', localNoticeTitle: 'Your data stays on this device', localNoticeBody: 'Your data exists only on this device. If you lose it or uninstall the app, your data is lost for good unless you exported a copy.',
   },

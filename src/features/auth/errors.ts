@@ -18,6 +18,9 @@ export function authErrorKey(error: unknown): TranslationKey {
       return 'auth.emailInUse';
     case NETWORK_ERROR:
       return 'errors.network';
+    case 'TOO_MANY_REQUESTS': // the Worker's per-IP limit on sign-in, sign-up and password reset
+    case 'http_429':
+      return 'auth.tooManyAttempts';
     case 'INVALID_TOKEN': // reset link expired, used or tampered with
       return 'account.resetLinkInvalid';
     default:

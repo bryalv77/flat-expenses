@@ -5,7 +5,7 @@ info:
   description: |
     The Worker API. This file is the single source of truth for the HTTP contract: `pnpm gen:api` generates
     the zod schemas, TypeScript types and client used by the app (src/lib/api/generated) and the zod schemas and
-    types used by the Worker (worker/src/generated). Edit this file, never the generated output.
+    types used by the Worker (src/lib/api/generated). Edit this file, never the generated output.
 
     Authentication (`/api/auth/*`, Better Auth) is not described here.
     Limits that are also needed outside the API (SQL checks, UI) live in src/lib/limits.ts; a test keeps them equal to this file.

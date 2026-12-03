@@ -1,7 +1,7 @@
 import { and, eq, gt, lt, sql } from 'drizzle-orm';
 import { Hono } from 'hono';
 
-import { zRedeemInviteBody } from './generated/zod.gen';
+import { zRedeemInviteBody } from '../../src/lib/api/generated/zod.gen';
 import { invites, members, user } from './db/schema';
 import { parseJson } from './http';
 import { session, type AppEnv } from './middleware';

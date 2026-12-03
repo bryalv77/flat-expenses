@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 
 import { FILE_RULES, parseFileKey, type FileKind } from '../../src/lib/fileKeys';
 import type { Db } from './db/client';
-import { zSignFileUrlBody } from './generated/zod.gen';
+import { zSignFileUrlBody } from '../../src/lib/api/generated/zod.gen';
 import { isUuid, parseJson } from './http';
 import { membership, session, type AppEnv } from './middleware';
 

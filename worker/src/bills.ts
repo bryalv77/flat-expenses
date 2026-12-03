@@ -6,7 +6,7 @@ import { billFiles, bills, categories } from './db/schema';
 import { MAX_LIST } from './config';
 import { parseFileKey } from '../../src/lib/fileKeys';
 import { deleteObjects } from './files';
-import { zCreateBillBody, zListBillsQuery, zUpdateBillBody } from './generated/zod.gen';
+import { zCreateBillBody, zListBillsQuery, zUpdateBillBody } from '../../src/lib/api/generated/zod.gen';
 import { houseId, notFound, readBody, uuidParam } from './http';
 import { guardAdmin, guardMember, type AppEnv } from './middleware';
 
