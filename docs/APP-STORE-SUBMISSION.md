@@ -12,7 +12,7 @@ This file is the checklist and the copy for App Store Connect. The machine-reada
 | --- | --- |
 | `APPLE-5.1.1-MISSING-PRIVACY-POLICY` | Added a **Legal** section in Settings with the privacy policy and support contact (`app/(app)/settings/index.tsx`, `src/lib/legal.ts`). |
 | Privacy policy did not match runtime | Disclosed Sentry error monitoring in `landing/privacy.html` (ES/EN) and removed the "no third-party tracking" overclaim. |
-| Sentry sent PII and session replays | `sendDefaultPii: false`, no user email/name/house id, and session replay disabled (`src/lib/sentry.ts`). Diagnostics are now **not linked to you**. |
+| Sentry sent PII and session replays | `sendDefaultPii: false`, no user email/name/house id, and session replay disabled (`src/lib/sentry.ts`). Diagnostics are now **not linked to you**. The API Worker had `sendDefaultPii: true`, which also sent IP addresses and headers; it is now `false` and deployed (`worker/src/index.ts`). |
 | `RN-PRIVACY-MANIFEST-MISSING` | Declared `ios.privacyManifests` in `app.json`. Expo's prebuild writes `PrivacyInfo.xcprivacy` into the EAS build, so it no longer depends on the gitignored `ios/` folder. |
 | `APPLE-2.1-STAGING-BACKEND` | The local migration script in `worker/package.json` hardcoded a `127.0.0.1` Postgres URL; it now reads `.dev.vars.local`. No staging URL exists in the app source. |
 | `WEB-GDPR-COMPLIANCE` | False positive from a stale, gitignored `.e2e-dist/` web bundle. Removed. |
@@ -157,19 +157,25 @@ ASC_KEY_ID=... ASC_ISSUER_ID=... APPLE_TEAM_ID=... pnpm release:ios
 Before the first upload after this change, run `npx expo prebuild --clean -p ios` locally and confirm
 `ios/Cuota/PrivacyInfo.xcprivacy` contains the collected data types. EAS does this automatically.
 
+## Store listing automation (2026-12-01)
+
+Everything the listing needs lives in `fastlane/` and is pushed with:
+
+```bash
+fastlane deliver --api_key_path fastlane/api_key.json   # api_key.json and the demo password are gitignored
+```
+
+- `fastlane/metadata/`: name, subtitle, description, keywords, promo text, URLs, release notes (es-ES, en-US), categories,
+  copyright and App Review information (contact, demo account, notes).
+- `fastlane/screenshots/`: iPhone 6.9" and iPad 13" screenshots in both languages.
+- Set through the App Store Connect API: version 1.3.6 with build 2612011855, age rating (all "none", 4+), content rights
+  (no third-party content), price Free, availability in all 175 territories.
+- App Privacy: published in the web UI with the mapping above.
+- Demo account: `appreview@devalv.com` on production, seeded with a flat, 3 roommates, 13 months of bills and payments.
+
 ## Still open (only a person can verify)
 
-These are recorded as `todo` in `.app-review-readiness.json`:
-
-1. Create the demo account against production and paste the credentials into App Review Information.
-2. Paste the review notes above.
-3. Capture iPhone + iPad screenshots from the release build.
-4. Delete a throwaway account on a real device and confirm it is gone.
-5. Fill App Privacy with the mapping above and compare it with real traffic from the release build.
-6. ~~Deploy the landing~~ Done on 2026-12-01: `https://cuota.devalv.com/privacy` now shows the Sentry disclosure and
-   the 1 December 2026 date. Future edits ship with `pnpm deploy:landing` (`wrangler.landing.jsonc`, worker
-   `costos-piso-landing`). If the policy changes, deploy it before submitting, because the app and the listing
-   link there.
+1. Delete a throwaway account on a real device and confirm it is gone.
 
 ## Scan notes
 

@@ -75,3 +75,8 @@ playwright-report/
 .dev.vars*
 !.dev.vars.example
 !.env.example
+
+# App Review demo credentials
+fastlane/metadata/review_information/demo_password.txt
+fastlane/report.xml
+fastlane/api_key.json

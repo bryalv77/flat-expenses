@@ -1,0 +1,20 @@
+Cuota es la forma sencilla de llevar los gastos de un piso compartido.
+
+Alquiler, luz, internet, agua, gas, limpieza… Apunta cada factura una vez y Cuota calcula automáticamente lo que le toca a cada compañero, este mes y a lo largo del año.
+
+QUÉ PUEDES HACER
+• Registrar facturas fijas y variables, con foto o PDF adjunto.
+• Repartir a partes iguales o con una aportación fija por persona.
+• Ver quién ha pagado y quién va con retraso cada mes.
+• Anticipar las próximas facturas según su periodicidad.
+• Consultar informes: gasto por categoría, evolución mensual, estacionalidad y previsión.
+• Exportar tus facturas a CSV.
+
+SOLO O CON TODO EL PISO
+• Modo local: empieza sin cuenta. Todo se guarda en tu teléfono.
+• Modo nube: crea una cuenta, invita a tus compañeros con un código y compartid los mismos datos desde cualquier dispositivo.
+
+PRIVADO POR DISEÑO
+Sin anuncios y sin rastreo. Tus datos se guardan en servidores de la UE y puedes borrar tu cuenta desde la propia app cuando quieras.
+
+Disponible en español, inglés, francés, alemán, italiano, portugués y catalán.

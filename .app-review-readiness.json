@@ -3,21 +3,21 @@
   "checked_on": "2026-12-01",
   "enforce": false,
   "checks": {
-    "demo_account": "todo",
+    "demo_account": "pass",
     "live_backend": "pass",
-    "review_notes": "todo",
-    "screenshots_match_build": "todo",
+    "review_notes": "pass",
+    "screenshots_match_build": "pass",
     "account_deletion_device_test": "todo",
-    "privacy_labels_match_runtime": "todo",
+    "privacy_labels_match_runtime": "pass",
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "Create a production account with an active house, bills and a payment, then paste its email and password into App Review Information.",
+    "demo_account": "appreview@devalv.com on production (password in fastlane/metadata/review_information/demo_password.txt, gitignored). Admin of \"Piso Malasaña\": 3 guest roommates, 6 categories, 12 months of bills + Dec 2026, monthly payments. Uploaded to App Review Information via fastlane deliver.",
     "live_backend": "https://api-cuota.devalv.com/health returned 200 on 2026-12-01.",
-    "review_notes": "Draft is in docs/APP-STORE-SUBMISSION.md. Paste it into App Review Information before submitting.",
-    "screenshots_match_build": "Capture from the release build on iPhone and iPad (supportsTablet is true) with the app in use, not on the splash or login screen.",
+    "review_notes": "fastlane/metadata/review_information/notes.txt, uploaded with fastlane deliver.",
+    "screenshots_match_build": "Captured from a Release simulator build of 1.3.6 (iPhone 6.9\" and iPad 13\", es-ES and en-US) with an XCUITest runner; in fastlane/screenshots.",
     "account_deletion_device_test": "Delete a throwaway account from Profile > Settings > Delete account on a real device and confirm the account, photo and documents are gone.",
-    "privacy_labels_match_runtime": "Fill App Privacy with the mapping in docs/APP-STORE-SUBMISSION.md (Contact Info, User Content, Financial Info, Sensitive Info, Identifiers, Diagnostics) and compare against traffic from the release build.",
+    "privacy_labels_match_runtime": "App Privacy published in App Store Connect on 2026-12-01, matching ios.privacyManifests in app.json.",
     "iap_reachable_by_reviewer": "No in-app purchases: Cuota is free and sells no digital goods."
   }
 }

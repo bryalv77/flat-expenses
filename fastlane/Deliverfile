@@ -1,0 +1,11 @@
+# fastlane deliver: App Store listing for Cuota. Run from the repo root:
+#   fastlane deliver --api_key_path fastlane/api_key.json
+app_identifier "com.devalv.costospiso"
+app_version "1.3.7"
+platform "ios"
+metadata_path "./fastlane/metadata"
+screenshots_path "./fastlane/screenshots"
+skip_binary_upload true
+skip_app_version_update true
+force true
+precheck_include_in_app_purchases false

@@ -23,6 +23,13 @@ if (missing.length) fail(`Missing env var(s): ${missing.join(', ')}`);
 const keyPath = join(homedir(), '.appstoreconnect', 'private_keys', `AuthKey_${keyId}.p8`);
 if (!existsSync(keyPath)) fail(`API key not found at ${keyPath}`);
 
+// This build skips EAS, so eas.json's production env would never reach Metro: without it EXPO_PUBLIC_API_URL is
+// inlined as empty and the store build cannot reach the API (1.3.6 was rejected for exactly that). Shell values win.
+for (const [k, v] of Object.entries(JSON.parse(readFileSync('eas.json', 'utf8')).build?.production?.env ?? {})) process.env[k] ??= v;
+if (!process.env.EXPO_PUBLIC_API_URL?.startsWith('https://')) fail('EXPO_PUBLIC_API_URL must be an https URL for a store build');
+// Metro's transform cache keeps previously inlined EXPO_PUBLIC_* values (an empty API URL included): bundle from scratch.
+process.env.EXTRA_PACKAGER_ARGS = `${process.env.EXTRA_PACKAGER_ARGS ?? ''} --reset-cache`.trim();
+
 const appJsonText = readFileSync('app.json', 'utf8');
 const appJson = JSON.parse(appJsonText);
 const bundleId = appJson.expo?.ios?.bundleIdentifier;

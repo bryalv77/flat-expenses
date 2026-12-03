@@ -1,0 +1,17 @@
+Cuota splits household costs between roommates. It works in two modes:
+
+1. Local mode (no account, default): a fresh install opens straight into "Create flat". You can create a flat, add bills and record payments without signing in. Everything stays on the device.
+
+2. Cloud mode (accounts): on that first screen tap "Log in / Create account" (Spanish UI: "Iniciar sesión / Crear cuenta"), then "Already have an account? Sign in", and use the demo account given in the Sign-In Information fields. It is the admin of the flat "Piso Malasaña" with 3 roommates, 12 months of bills (rent, electricity, internet, gas, water, cleaning) and recorded payments. Reports are in the Reports tab. The invite flow is in the Flat tab > "Invite a roommate".
+
+A short guided tour may appear on first sign-in; tap "Skip" to close it.
+
+Account deletion: Profile tab > Settings > Delete account. Deletion is real and immediate: the account, avatar and identity documents are deleted; flat history is anonymised. The last admin of a flat must first delete or hand over the flat, and the app explains this.
+
+Identity documents (optional): Profile > Identity documents. Only the owner and the flat's admins can see them. They are stored in a private EU bucket behind short-lived signed URLs.
+
+Updates: the app ships JavaScript fixes through Expo Updates (EAS Update). Updates never change the app's purpose or add features that were not reviewed; native changes require a new store build.
+
+No in-app purchases, no subscriptions, no ads. The app is free.
+
+Error diagnostics: Sentry (EU servers) receives crash/performance data with no account email, name or IP address, and no session recording.

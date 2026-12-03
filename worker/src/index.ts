@@ -110,7 +110,9 @@ export default Sentry.withSentry<Env>(
           ? 'development'
           : 'production'),
       release: env?.SENTRY_RELEASE || env?.CF_VERSION_METADATA?.id,
-      sendDefaultPii: true,
+      // No IP addresses, request headers or user identifiers: the app and the privacy policy say diagnostics are not
+      // linked to the person. Error monitoring only.
+      sendDefaultPii: false,
       enableLogs: true,
       tracesSampleRate: 1.0,
       integrations: [

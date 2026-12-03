@@ -1,0 +1,20 @@
+Cuota is the simple way to keep track of shared flat costs.
+
+Rent, electricity, internet, water, gas, cleaning… Add each bill once and Cuota automatically works out each roommate's share, this month and across the whole year.
+
+WHAT YOU CAN DO
+• Log fixed and variable bills, with a photo or PDF attached.
+• Split equally or with a fixed contribution per person.
+• See who has paid and who is behind each month.
+• See upcoming bills before they arrive.
+• Explore reports: spending by category, monthly trends, seasonality and forecast.
+• Export your bills to CSV.
+
+ON YOUR OWN OR WITH THE WHOLE FLAT
+• Local mode: start without an account. Everything stays on your phone.
+• Cloud mode: create an account, invite your roommates with a code and share the same data across all your devices.
+
+PRIVATE BY DESIGN
+No ads and no tracking. Your data is stored on EU servers and you can delete your account from inside the app at any time.
+
+Available in English, Spanish, French, German, Italian, Portuguese and Catalan.
