@@ -7,7 +7,7 @@ import { paymentsApp } from './payments';
 import { houses, invites, members } from './db/schema';
 import { purgePrefix } from './files';
 import { INVITE_ALPHABET, INVITE_CODE_LENGTH, MAX_MEMBERS_LIST, newGuestId } from './config';
-import { zCreateGuestMemberBody, zCreateHouseBody, zCreateInviteBody, zRemoveMemberBody, zSetMemberContributionBody, zUpdateHouseBody } from './generated/zod.gen';
+import { zCreateGuestMemberBody, zCreateHouseBody, zCreateInviteBody, zRemoveMemberBody, zSetMemberContributionBody, zUpdateHouseBody } from '../../src/lib/api/generated/zod.gen';
 import { houseId, parseJson, readBody, rowOr404 } from './http';
 import { guardAdmin, guardMember, session, type AppEnv } from './middleware';
 

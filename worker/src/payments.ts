@@ -3,7 +3,7 @@ import { Hono } from 'hono';
 
 import { members, payments } from './db/schema';
 import { MAX_LIST } from './config';
-import { zListPaymentsQuery, zRecordPaymentBody } from './generated/zod.gen';
+import { zListPaymentsQuery, zRecordPaymentBody } from '../../src/lib/api/generated/zod.gen';
 import { ERR } from '../../src/lib/api/errors';
 import { houseId, noContentOr404, readBody, uuidParam } from './http';
 import { guardAdmin, guardMember, type AppEnv } from './middleware';

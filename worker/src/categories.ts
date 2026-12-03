@@ -3,7 +3,7 @@ import { Hono } from 'hono';
 
 import { fixedNeedsAmount, namesAreValid, trimmed, trimmedNames } from '../../src/lib/api/rules';
 import { MAX_CATEGORIES_LIST } from './config';
-import { zCreateCategoryBody, zUpdateCategoryBody } from './generated/zod.gen';
+import { zCreateCategoryBody, zUpdateCategoryBody } from '../../src/lib/api/generated/zod.gen';
 import { ERR } from '../../src/lib/api/errors';
 import { bills, categories } from './db/schema';
 import { houseId, noContentOr404, notFound, readBody, uuidParam } from './http';

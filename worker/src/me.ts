@@ -4,7 +4,7 @@ import { Hono } from 'hono';
 import { user, userDocuments, members } from './db/schema';
 import { parseFileKey } from '../../src/lib/fileKeys';
 import { deleteObjects } from './files';
-import { zAddMyDocumentBody, zUpdateMeBody } from './generated/zod.gen';
+import { zAddMyDocumentBody, zUpdateMeBody } from '../../src/lib/api/generated/zod.gen';
 import { notFound, readBody, rowOr404, uuidParam } from './http';
 import { session, type AppEnv } from './middleware';
 
