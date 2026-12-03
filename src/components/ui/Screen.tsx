@@ -7,7 +7,7 @@ import { MAX_CONTENT_WIDTH, spacing, useTheme } from '@/theme';
 
 import { LargeTitle, LargeTitleHeader } from './LargeTitleHeader';
 
-export interface ScreenProps {
+export interface ScreenProps<T = unknown> {
   children: ReactNode;
   /** Large collapsing title (tab roots). */
   title?: string;
@@ -15,16 +15,19 @@ export interface ScreenProps {
   scroll?: boolean;
   refreshing?: boolean;
   onRefresh?: () => void;
+  /** Long lists: rows rendered lazily (virtualized) after `children`, each in the content column. */
+  list?: { data: readonly T[]; keyExtractor: (item: T) => string; renderItem: (item: T) => ReactNode };
 }
 
-export function Screen({
+export function Screen<T>({
   children,
   title,
   headerRight,
   scroll = true,
   refreshing,
   onRefresh,
-}: ScreenProps) {
+  list,
+}: ScreenProps<T>) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const scrollY = useSharedValue(0);
@@ -32,6 +35,10 @@ export function Screen({
     scrollY.value = e.contentOffset.y;
   });
   const topPad = title ? 44 + insets.top : spacing.lg;
+
+  const refreshControl = onRefresh ? (
+    <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={colors.secondaryLabel} progressViewOffset={topPad} />
+  ) : undefined;
 
   const inner = (
     <View style={[styles.column, { paddingBottom: insets.bottom + spacing.xxl }]}>
@@ -42,16 +49,33 @@ export function Screen({
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      {scroll ? (
+      {list ? (
+        <Animated.FlatList
+          data={list.data}
+          keyExtractor={list.keyExtractor}
+          renderItem={({ item }) => <View style={styles.column}>{list.renderItem(item)}</View>}
+          ListHeaderComponent={
+            <View style={styles.column}>
+              {title ? <LargeTitle title={title} right={headerRight} /> : null}
+              {children}
+            </View>
+          }
+          ListFooterComponent={<View style={{ height: insets.bottom + spacing.xxl }} />}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
+          contentInsetAdjustmentBehavior="never"
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{ paddingTop: topPad }}
+          refreshControl={refreshControl}
+        />
+      ) : scroll ? (
         <Animated.ScrollView
           onScroll={onScroll}
           scrollEventThrottle={16}
           contentInsetAdjustmentBehavior="never"
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ paddingTop: topPad, alignItems: 'center' }}
-          refreshControl={
-            onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={colors.secondaryLabel} progressViewOffset={topPad} /> : undefined
-          }
+          refreshControl={refreshControl}
         >
           {inner}
         </Animated.ScrollView>
@@ -65,5 +89,5 @@ export function Screen({
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  column: { width: '100%', maxWidth: MAX_CONTENT_WIDTH, paddingHorizontal: spacing.lg, flexGrow: 1 },
+  column: { width: '100%', maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center', paddingHorizontal: spacing.lg, flexGrow: 1 },
 });

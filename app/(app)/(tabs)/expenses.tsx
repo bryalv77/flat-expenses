@@ -59,35 +59,46 @@ export default function ExpensesScreen() {
 
   const catById = useMemo(() => new Map((categories.data ?? []).map((c) => [c.id, c])), [categories.data]);
 
+  // Built once per data load, not per keystroke: formatting every bill on each key press is the slow part of search.
+  const haystacks = useMemo(
+    () =>
+      new Map(
+        (bills.data ?? []).map((b) => [
+          b.id,
+          normalizeText(
+            [
+              catById.get(b.categoryId)?.name,
+              b.notes,
+              ...b.files.map((f) => f.fileName),
+              formatDate(getEffectiveDate(b), locale, 'long'),
+              formatMonth(getEffectiveMonth(b), locale, 'long'),
+              getEffectiveDate(b),
+              formatMoney(b.amountCents, locale),
+              (b.amountCents / 100).toFixed(2),
+            ]
+              .filter(Boolean)
+              .join(' | '),
+          ),
+        ]),
+      ),
+    [bills.data, catById, locale],
+  );
+
   const groups = useMemo(() => {
     const q = normalizeText(search);
     const amountQuery = q.replace(',', '.');
-    const matches = (b: Bill) => {
-      const cat = catById.get(b.categoryId);
-      const haystack = normalizeText(
-        [
-          cat?.name,
-          b.notes,
-          ...b.files.map((f) => f.fileName),
-          formatDate(getEffectiveDate(b), locale, 'long'),
-          formatMonth(getEffectiveMonth(b), locale, 'long'),
-          getEffectiveDate(b),
-          formatMoney(b.amountCents, locale),
-          (b.amountCents / 100).toFixed(2),
-        ]
-          .filter(Boolean)
-          .join(' | '),
-      );
-      return haystack.includes(q) || (/^[\d.]+$/.test(amountQuery) && (b.amountCents / 100).toFixed(2).includes(amountQuery));
-    };
+    const isAmount = /^[\d.]+$/.test(amountQuery);
+    const matches = (b: Bill) => haystacks.get(b.id)!.includes(q) || (isAmount && (b.amountCents / 100).toFixed(2).includes(amountQuery));
     const filtered = (bills.data ?? []).filter((b) => !q || matches(b));
     const byMonth = new Map<string, Bill[]>();
     for (const b of filtered) {
       const key = getEffectiveMonth(b);
-      byMonth.set(key, [...(byMonth.get(key) ?? []), b]);
+      const list = byMonth.get(key);
+      if (list) list.push(b);
+      else byMonth.set(key, [b]);
     }
     return [...byMonth.entries()].sort(([a], [b]) => b.localeCompare(a));
-  }, [bills.data, search, catById, locale]);
+  }, [bills.data, search, haystacks]);
 
   const rangeOptions: { key: RangeKey; label: string }[] = [
     { key: 'month', label: t('billsUi.rangeMonth') },
@@ -125,6 +136,32 @@ export default function ExpensesScreen() {
       headerRight={addButton}
       refreshing={bills.isRefetching}
       onRefresh={() => void bills.refetch()}
+      // shortcut: virtualized per month, so one month with hundreds of bills still renders at once; split rows if that happens.
+      list={{
+        data: houseLoading || bills.isLoading || bills.isError ? [] : groups,
+        keyExtractor: ([month]) => month,
+        renderItem: ([month, items]) => (
+          <Section header={`${formatMonth(month, locale, 'long')} · ${formatMoney(sumCents(items), locale)}`}>
+            {items.map((b) => {
+              const cat = catById.get(b.categoryId);
+              return (
+                <ListRow
+                  key={b.id}
+                  title={cat?.name ?? '—'}
+                  subtitle={[formatDate(getEffectiveDate(b), locale, 'medium'), b.notes].filter(Boolean).join(' · ')}
+                  value={formatMoney(b.amountCents, locale)}
+                  icon={cat && isIconName(cat.icon) ? (cat.icon as IconName) : 'document'}
+                  iconColor={cat?.color}
+                  trailing={b.files.length ? <View accessible accessibilityLabel={t('billsUi.hasFile')}><Icon name="attach" size={16} color={colors.secondaryLabel} /></View> : undefined}
+                  chevron
+                  onPress={() => router.push(`/bills/${b.id}`)}
+                  swipeActions={isAdmin ? [{ label: t('common.delete'), destructive: true, onPress: () => setToDelete(b) }] : undefined}
+                />
+              );
+            })}
+          </Section>
+        ),
+      }}
     >
       <View style={styles.filters}>
         <TextField
@@ -166,29 +203,7 @@ export default function ExpensesScreen() {
           actionLabel={isAdmin && !search ? t('expenses.newBill') : undefined}
           onAction={isAdmin ? () => router.push('/bills/new') : undefined}
         />
-      ) : (
-        groups.map(([month, items]) => (
-          <Section key={month} header={`${formatMonth(month, locale, 'long')} · ${formatMoney(sumCents(items), locale)}`}>
-            {items.map((b) => {
-              const cat = catById.get(b.categoryId);
-              return (
-                <ListRow
-                  key={b.id}
-                  title={cat?.name ?? '—'}
-                  subtitle={[formatDate(getEffectiveDate(b), locale, 'medium'), b.notes].filter(Boolean).join(' · ')}
-                  value={formatMoney(b.amountCents, locale)}
-                  icon={cat && isIconName(cat.icon) ? (cat.icon as IconName) : 'document'}
-                  iconColor={cat?.color}
-                  trailing={b.files.length ? <View accessible accessibilityLabel={t('billsUi.hasFile')}><Icon name="attach" size={16} color={colors.secondaryLabel} /></View> : undefined}
-                  chevron
-                  onPress={() => router.push(`/bills/${b.id}`)}
-                  swipeActions={isAdmin ? [{ label: t('common.delete'), destructive: true, onPress: () => setToDelete(b) }] : undefined}
-                />
-              );
-            })}
-          </Section>
-        ))
-      )}
+      ) : null}
 
       <ConfirmSheet
         visible={toDelete !== null}

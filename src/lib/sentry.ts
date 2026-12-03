@@ -45,7 +45,8 @@ export function initSentry() {
     sendDefaultPii: false,
     enableLogs: true,
     tracesSampleRate: 1.0,
-    profilesSampleRate: isWeb ? undefined : 1.0,
+    // Profiling costs CPU on the device; a 10% sample is enough to find slow screens.
+    profilesSampleRate: isWeb ? undefined : 0.1,
     enableNativeFramesTracking: isNativeBuild,
     enableAutoSessionTracking: true,
     tracePropagationTargets,
