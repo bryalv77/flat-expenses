@@ -24,6 +24,8 @@ export interface Env {
   RESEND_API_KEY?: string;
   EMAIL_FROM?: string;
   EMAIL_MODE?: string;
+  /** Cloudflare rate-limit binding (wrangler.jsonc `ratelimits`); absent in unit tests and `dev:local`. */
+  AUTH_LIMITER?: RateLimit;
 }
 
 export const app = new Hono<{ Bindings: Env }>();
@@ -85,6 +87,18 @@ app.use('/api/*', (c, next) =>
 );
 
 app.get('/health', (c) => c.json({ ok: true }));
+
+// Brute-force guard on the endpoints that take a password or send email. Better Auth's own limiter is off on Workers
+// (no NODE_ENV) and cannot see the client IP, so it never applied. The IP is only a counter key here, never stored.
+const CREDENTIAL_PATH = /^\/api\/auth\/(sign-in|sign-up|request-password-reset|reset-password|change-password|delete-user)(\/|$)/;
+app.post('/api/auth/*', async (c, next) => {
+  if (!c.env.AUTH_LIMITER || !CREDENTIAL_PATH.test(c.req.path)) return next();
+  // Fail open: a limiter outage must never block sign-in.
+  const success = await c.env.AUTH_LIMITER.limit({ key: c.req.header('cf-connecting-ip') ?? 'unknown' }).then((r) => r.success, () => true);
+  if (success) return next();
+  Sentry.logger.warn('Auth rate limit hit', { path: c.req.path });
+  return c.json({ code: 'TOO_MANY_REQUESTS', message: 'Too many attempts. Try again in a minute.' }, 429, { 'Retry-After': '60' });
+});
 
 app.on(['GET', 'POST'], '/api/auth/*', (c) => createAuth(createDb(c.env.DATABASE_URL), c.env, (p) => {
     try {
