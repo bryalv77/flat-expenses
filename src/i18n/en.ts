@@ -35,9 +35,9 @@ export const en: Messages = {
   },
   tabs: { home: 'Overview', expenses: 'Expenses', reports: 'Reports', house: 'Flat', profile: 'Profile' },
   home: {
-    greeting: 'Hi', vsPrevious: 'vs. previous month', yourShare: 'Your share', perPerson: 'Per person',
+    greeting: 'Hi', vsPrevious: 'vs. previous month', yourShare: 'Your share', perPerson: 'Per person', eachMember: 'Each of {{n}} members',
     byCategory: 'By category', upcoming: 'Upcoming charges', addBill: 'Add bill', noUpcoming: 'Nothing in the next 30 days',
-    docsBanner: 'Upload your ID document (national ID or passport).', contribution: 'Your contribution', paid: 'Paid', pending: 'Pending',
+    contribution: 'Your contribution', paid: 'Paid', pending: 'Pending',
     noHouse: 'No active flat',
   },
   expenses: {

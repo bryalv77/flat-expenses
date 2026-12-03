@@ -13,7 +13,7 @@ import { useMyMember } from '@/features/houses/useMyMember';
 import { useBills } from '@/features/bills/hooks';
 import { useCategories } from '@/features/categories/hooks';
 import { usePayments } from '@/features/payments/hooks';
-import { useMe, useMyDocuments } from '@/features/profile/hooks';
+import { useMe } from '@/features/profile/hooks';
 import { categoryBreakdown, computeDelta, filterBills, sumCents } from '@/features/reports';
 import { describeSchedule } from '@/features/schedule/occurrences';
 import { getSmartUpcoming } from '@/features/schedule/smartUpcoming';
@@ -34,7 +34,6 @@ export default function HomeScreen() {
   const { me: myMember, members } = useMyMember(house?.id);
   const { data: user } = useMe();
   const { data: avatarUrl } = useFileUrl(user?.photoPath);
-  const { data: docs, isSuccess: docsLoaded } = useMyDocuments();
   const { data: categories = [] } = useCategories(house?.id);
   const [refreshing, setRefreshing] = useState(false);
   const backup = useBackupActions();
@@ -98,12 +97,6 @@ export default function HomeScreen() {
 
         <ExportReminderBanner onExport={backup.onExport} />
 
-        {docsLoaded && (docs?.length ?? 0) === 0 ? (
-          <Card>
-            <ListRow icon="document" iconColor={colors.orange} title={t('home.docsBanner')} chevron onPress={() => router.push('/profile/documents')} />
-          </Card>
-        ) : null}
-
         {!view || billsLoading ? (
           <Skeleton height={140} radius={16} />
         ) : (
@@ -126,7 +119,7 @@ export default function HomeScreen() {
           <Section header={t('home.perPerson')}>
             <ListRow icon="person" title={t('home.yourShare')} value={formatMoney(view.myShare, locale)} />
             {view.shares.memberIds.length > 0 ? (
-              <ListRow icon="people" title={`${view.shares.memberIds.length} ${t('hub.members')}`} value={formatMoney(view.shares.perMember[0]?.cents ?? 0, locale)} />
+              <ListRow icon="people" title={t('home.eachMember', { n: view.shares.memberIds.length })} value={formatMoney(view.shares.perMember[0]?.cents ?? 0, locale)} />
             ) : null}
           </Section>
         ) : null}

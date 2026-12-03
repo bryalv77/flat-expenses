@@ -36,9 +36,9 @@ export const ca: DeepPartial<Messages> = {
   },
   tabs: { home: 'Resum', expenses: 'Despeses', reports: 'Informes', house: 'Pis', profile: 'Perfil' },
   home: {
-    greeting: 'Hola', vsPrevious: 'vs. mes anterior', yourShare: 'La teva part', perPerson: 'Per persona',
+    greeting: 'Hola', vsPrevious: 'vs. mes anterior', yourShare: 'La teva part', perPerson: 'Per persona', eachMember: 'Cadascun dels {{n}} membres',
     byCategory: 'Per categoria', upcoming: 'Propers cobraments', addBill: 'Afegeix factura', noUpcoming: 'Res en els propers 30 dies',
-    docsBanner: 'Puja el teu document d’identitat (DNI o passaport).', contribution: 'La teva aportació', paid: 'Pagat', pending: 'Pendent',
+    contribution: 'La teva aportació', paid: 'Pagat', pending: 'Pendent',
     noHouse: 'Cap pis actiu',
   },
   expenses: {

@@ -36,9 +36,9 @@ export const it: DeepPartial<Messages> = {
   },
   tabs: { home: 'Riepilogo', expenses: 'Spese', reports: 'Report', house: 'Appartamento', profile: 'Profilo' },
   home: {
-    greeting: 'Ciao', vsPrevious: 'vs. mese scorso', yourShare: 'La tua quota', perPerson: 'A persona',
+    greeting: 'Ciao', vsPrevious: 'vs. mese scorso', yourShare: 'La tua quota', perPerson: 'A persona', eachMember: 'Ciascuno dei {{n}} membri',
     byCategory: 'Per categoria', upcoming: 'Prossimi addebiti', addBill: 'Aggiungi bolletta', noUpcoming: 'Niente nei prossimi 30 giorni',
-    docsBanner: 'Carica il tuo documento d’identità (carta d’identità o passaporto).', contribution: 'Il tuo contributo', paid: 'Pagato', pending: 'In sospeso',
+    contribution: 'Il tuo contributo', paid: 'Pagato', pending: 'In sospeso',
     noHouse: 'Nessun appartamento attivo',
   },
   expenses: {

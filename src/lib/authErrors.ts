@@ -13,7 +13,7 @@ export const toAuthError = (error: { code?: string; message?: string; status?: n
 export const orNetworkError = async <T>(call: () => Promise<T>): Promise<T> => {
   try {
     return await call();
-  } catch {
-    throw toAuthError(undefined);
+  } catch (cause) {
+    throw Object.assign(toAuthError(undefined), { cause }); // keep the real reason (e.g. "Invalid URL") for logging
   }
 };

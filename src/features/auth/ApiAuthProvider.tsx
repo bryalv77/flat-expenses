@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 
 import { getPendingSync } from '@/features/sync/pending';
 import { getApiAuth, signOutOfCloud } from '@/lib/apiAuth';
-import { orNetworkError, toAuthError } from '@/lib/authErrors';
+import { orNetworkError as toNetworkError, toAuthError } from '@/lib/authErrors';
 import { api } from '@/lib/db';
 import { WEB_URL } from '@/lib/http';
 import { qk } from '@/lib/queryKeys';
@@ -17,6 +17,13 @@ import { startInLocalMode } from './appModeSwitch';
 
 /** Startup session restore must not hang forever on a slow/unreachable Worker: cap it, then fall back to local. */
 const SESSION_TIMEOUT_MS = 8000;
+
+/** Every auth call: a request that never got an answer is logged with its real cause (1.3.6 failed silently on an empty API URL). */
+const orNetworkError = <T,>(call: () => Promise<T>): Promise<T> =>
+  toNetworkError(call).catch((e: { cause?: unknown }) => {
+    appLog.error('Auth request failed before reaching the Worker', { error: e.cause instanceof Error ? e.cause.message : String(e.cause) });
+    throw e;
+  });
 
 export function ApiAuthProvider({ children }: { children: ReactNode }) {
   const qc = useQueryClient();
@@ -32,7 +39,7 @@ export function ApiAuthProvider({ children }: { children: ReactNode }) {
    *  Resolves `true` when a user is signed in, `false` otherwise. */
   const refresh = useCallback(async (): Promise<boolean> => {
     // Offline at startup: keep the token for next time and show the signed-out screens meanwhile.
-    const { data, error } = await orNetworkError(() => withTimeout(client.getSession(), SESSION_TIMEOUT_MS)).catch(
+    const { data, error } = await toNetworkError(() => withTimeout(client.getSession(), SESSION_TIMEOUT_MS)).catch(
       () => ({ data: null, error: { status: 0 } }),
     );
     if (data?.user) {

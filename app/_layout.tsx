@@ -26,6 +26,7 @@ import { ThemeProvider, spacing, useTheme } from '@/theme';
 initSentry();
 
 void SplashScreen.preventAutoHideAsync();
+let splashHidden = false; // so the safety net only reports a splash that really got stuck
 
 /** Covers the navigator while the gate is deciding where the user belongs (prevents any flicker). */
 function GateOverlay({ settled, onRetry }: { settled: boolean; onRetry?: () => void }) {
@@ -33,7 +34,10 @@ function GateOverlay({ settled, onRetry }: { settled: boolean; onRetry?: () => v
   const { t } = useT();
 
   useEffect(() => {
-    if (settled) void SplashScreen.hideAsync();
+    if (settled) {
+      splashHidden = true;
+      void SplashScreen.hideAsync();
+    }
   }, [settled]);
 
   if (settled) return null;
@@ -170,6 +174,7 @@ function RootLayout() {
   // Last-resort safety net: even if a gate never settles, never leave the splash image up forever.
   useEffect(() => {
     const id = setTimeout(() => {
+      if (splashHidden) return;
       appLog.warn('SplashScreen safety-net timeout reached (9000ms)');
       void SplashScreen.hideAsync();
     }, 9000);

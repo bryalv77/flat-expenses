@@ -1,7 +1,7 @@
 import type { TranslationKey } from '@/i18n';
 import { NETWORK_ERROR } from '@/lib/authErrors';
 
-const errorCode = (error: unknown): string =>
+export const errorCode = (error: unknown): string =>
   typeof error === 'object' && error !== null && 'code' in error ? String((error as { code: unknown }).code) : '';
 
 /** Maps an auth error code (Better Auth's code, see lib/authErrors.ts) to a translation key. */

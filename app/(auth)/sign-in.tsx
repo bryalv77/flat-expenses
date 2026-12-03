@@ -7,7 +7,7 @@ import { z } from 'zod';
 
 import { Button, Screen, Text, TextField } from '@/components/ui';
 import { useAuth } from '@/features/auth';
-import { authErrorKey } from '@/features/auth/errors';
+import { authErrorKey, errorCode } from '@/features/auth/errors';
 import { useT } from '@/i18n';
 import { haptics } from '@/lib/haptics';
 import { spacing } from '@/theme';
@@ -39,7 +39,9 @@ export default function SignInScreen() {
       await signIn(email, password);
     } catch (e) {
       haptics.error();
-      setFormError(t(authErrorKey(e)));
+      const key = authErrorKey(e);
+      // An unexpected failure shows its code, so a screenshot (e.g. from App Review) says what went wrong.
+      setFormError(key === 'errors.generic' && errorCode(e) ? `${t(key)} (${errorCode(e)})` : t(key));
     }
   });
 

@@ -33,9 +33,9 @@ export const es = {
   },
   tabs: { home: 'Resumen', expenses: 'Gastos', reports: 'Informes', house: 'Piso', profile: 'Perfil' },
   home: {
-    greeting: 'Hola', vsPrevious: 'vs. mes anterior', yourShare: 'Tu parte', perPerson: 'Por persona',
+    greeting: 'Hola', vsPrevious: 'vs. mes anterior', yourShare: 'Tu parte', perPerson: 'Por persona', eachMember: 'Cada uno de los {{n}} miembros',
     byCategory: 'Por categoría', upcoming: 'Próximos cobros', addBill: 'Añadir factura', noUpcoming: 'Nada en los próximos 30 días',
-    docsBanner: 'Sube tu documento de identidad (DNI o pasaporte).', contribution: 'Tu aportación', paid: 'Pagado', pending: 'Pendiente',
+    contribution: 'Tu aportación', paid: 'Pagado', pending: 'Pendiente',
     noHouse: 'Sin piso activo',
   },
   expenses: {

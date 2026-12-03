@@ -25,4 +25,9 @@ describe('orNetworkError', () => {
     await expect(orNetworkError(async () => 42)).resolves.toBe(42);
     await expect(orNetworkError(async () => { throw new TypeError('fetch failed'); })).rejects.toMatchObject({ code: NETWORK_ERROR });
   });
+
+  it('keeps the original failure as the cause, so it can be logged', async () => {
+    const cause = new TypeError('Invalid URL: /api/auth/sign-in/email');
+    await expect(orNetworkError(async () => { throw cause; })).rejects.toMatchObject({ code: NETWORK_ERROR, cause });
+  });
 });

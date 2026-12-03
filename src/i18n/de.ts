@@ -36,9 +36,9 @@ export const de: DeepPartial<Messages> = {
   },
   tabs: { home: 'Übersicht', expenses: 'Ausgaben', reports: 'Berichte', house: 'Wohnung', profile: 'Profil' },
   home: {
-    greeting: 'Hallo', vsPrevious: 'ggü. Vormonat', yourShare: 'Dein Anteil', perPerson: 'Pro Person',
+    greeting: 'Hallo', vsPrevious: 'ggü. Vormonat', yourShare: 'Dein Anteil', perPerson: 'Pro Person', eachMember: 'Jedes der {{n}} Mitglieder',
     byCategory: 'Nach Kategorie', upcoming: 'Anstehende Abbuchungen', addBill: 'Rechnung hinzufügen', noUpcoming: 'Nichts in den nächsten 30 Tagen',
-    docsBanner: 'Lade deinen Ausweis hoch (Personalausweis oder Reisepass).', contribution: 'Dein Beitrag', paid: 'Bezahlt', pending: 'Ausstehend',
+    contribution: 'Dein Beitrag', paid: 'Bezahlt', pending: 'Ausstehend',
     noHouse: 'Keine aktive Wohnung',
   },
   expenses: {
