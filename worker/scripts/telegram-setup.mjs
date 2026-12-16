@@ -1,4 +1,4 @@
-// One-time setup of the Telegram assistant: asks for the bot token and the Anthropic key (hidden input), stores the four
+// One-time setup of the Telegram assistant: asks for the bot token (hidden input), stores the three
 // Worker secrets, registers the webhook and checks it. Nothing secret is printed or written to disk.
 //
 //   cd worker && node scripts/telegram-setup.mjs
@@ -37,12 +37,9 @@ const put = (name, value) => {
 
 const token = await hidden('Bot token (from BotFather)');
 if (!/^\d+:[\w-]{30,}$/.test(token)) { console.error('That does not look like a bot token.'); process.exit(1); }
-const apiKey = await hidden('Anthropic API key');
-if (!apiKey.startsWith('sk-ant-')) { console.error('That does not look like an Anthropic API key.'); process.exit(1); }
 const secret = randomBytes(24).toString('hex');
 
 put('TELEGRAM_BOT_TOKEN', token);
-put('ANTHROPIC_API_KEY', apiKey);
 put('TELEGRAM_BOT_USERNAME', USERNAME);
 put('TELEGRAM_WEBHOOK_SECRET', secret);
 

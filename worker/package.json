@@ -13,7 +13,6 @@
     "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.21.0",
     "@neondatabase/serverless": "^1.2.0",
     "@noble/hashes": "^2.4.0",
     "@sentry/cloudflare": "^11.21.0",

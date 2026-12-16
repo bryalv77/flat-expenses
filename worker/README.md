@@ -40,16 +40,12 @@ Without them nothing is sent and the link is never logged. `EMAIL_MODE=log` (in 
 
 ## Telegram assistant
 
-A Telegram chat linked to a user can send bills (PDF/photo) and ask about spending; Claude reads the file and calls the same tools as `mcp/` (`src/assistant.ts`, `src/assistantApi.ts`, `src/telegram.ts`). Without the secrets below the routes simply answer 401/503.
+A Telegram chat linked to a user can send bills (PDF/photo) and ask about spending. A Workers AI model (`@cf/google/gemma-4-26b-a4b-it`: vision + function calling, free daily allocation, no API key) calls the same tools as `mcp/` (`src/assistant.ts`, `src/assistantApi.ts`, `src/telegram.ts`). PDFs are turned into text with `env.AI.toMarkdown` (a scanned PDF has no text: the bot asks for a photo). Without the secrets below the routes simply answer 401/503.
 
-Setup (once): create a bot with @BotFather, then
+Setup (once): create a bot with @BotFather, then in a real terminal (hidden prompt):
 ```
-wrangler secret put TELEGRAM_BOT_TOKEN --env=""
-wrangler secret put TELEGRAM_WEBHOOK_SECRET --env=""   # any random string, 1-256 chars [A-Za-z0-9_-]
-wrangler secret put TELEGRAM_BOT_USERNAME --env=""     # without the @
-wrangler secret put ANTHROPIC_API_KEY --env=""
-DATABASE_URL=<neon url> pnpm db:migrate                # 0003: telegram_links, telegram_link_codes
+cd worker && node scripts/telegram-setup.mjs   # token -> secrets TELEGRAM_BOT_TOKEN/USERNAME/WEBHOOK_SECRET + setWebhook
+DATABASE_URL=<neon url> pnpm db:migrate        # 0003: telegram_links, telegram_link_codes
 pnpm deploy
-curl "https://api.telegram.org/bot<TOKEN>/setWebhook" -d url=https://api-cuota.devalv.com/api/telegram/webhook -d secret_token=<WEBHOOK_SECRET>
 ```
-Optional `ASSISTANT_MODEL` (default `claude-opus-5-5`). Linking: app → Profile → Telegram → Connect (one-time code, 10 min). Limit: 50 assistant turns per user per day.
+Optional `ASSISTANT_MODEL` (any Workers AI chat model with function calling). Linking: app → Profile → Telegram → Connect (one-time code, 10 min). Limit: 50 assistant turns per user per day. Beyond the 10,000 free Neurons/day the AI calls fail (the bot answers with a generic error) unless the account is on Workers Paid.

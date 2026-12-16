@@ -28,7 +28,8 @@ export interface Env {
   /** Cloudflare rate-limit binding (wrangler.jsonc `ratelimits`); absent in unit tests and `dev:local`. */
   AUTH_LIMITER?: RateLimit;
   /** Telegram assistant (all optional: without them the bot is simply off). */
-  ANTHROPIC_API_KEY?: string;
+  /** Workers AI binding (wrangler.jsonc `ai`); absent in unit tests and `dev:local`. */
+  AI?: Ai;
   ASSISTANT_MODEL?: string;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_BOT_USERNAME?: string;
