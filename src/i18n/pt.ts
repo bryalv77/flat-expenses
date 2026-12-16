@@ -38,6 +38,7 @@ export const pt: DeepPartial<Messages> = {
   home: {
     greeting: 'Olá', vsPrevious: 'vs. mês anterior', yourShare: 'A tua parte', perPerson: 'Por pessoa', eachMember: 'Cada um dos {{n}} membros',
     byCategory: 'Por categoria', upcoming: 'Próximas cobranças', addBill: 'Adicionar fatura', noUpcoming: 'Nada nos próximos 30 dias',
+    lastEntry: 'Último registo', missingThisMonth: 'Em falta este mês', allEntered: 'Tudo em dia este mês',
     contribution: 'A tua contribuição', paid: 'Pago', pending: 'Pendente',
     noHouse: 'Sem apartamento ativo',
   },
@@ -76,7 +77,7 @@ export const pt: DeepPartial<Messages> = {
     dataLossNotice: "Modo local: os teus dados ficam apenas neste dispositivo. Se desinstalares a app ou apagares os seus dados, perdes tudo. Exporta uma cópia de segurança com regularidade.",
   },
   profile: {
-    telegram: 'Assistente no Telegram', telegramHelp: 'Envie uma fatura (PDF ou foto) a um bot do Telegram e ela é adicionada sozinha, ou pergunte quanto gastaram. Toque em Conectar e abra o link no Telegram.', telegramConnect: 'Conectar Telegram', telegramConnected: 'Conectado ao Telegram', telegramDisconnect: 'Desconectar', telegramDisabled: 'O assistente do Telegram ainda não está disponível.',
+    telegramOpen: 'Abrir Telegram', telegram: 'Assistente no Telegram', telegramHelp: 'Envie uma fatura (PDF ou foto) a um bot do Telegram e ela é adicionada sozinha, ou pergunte quanto gastaram. Toque em Conectar e abra o link no Telegram.', telegramConnect: 'Conectar Telegram', telegramConnected: 'Conectado ao Telegram', telegramDisconnect: 'Desconectar', telegramDisabled: 'O assistente do Telegram ainda não está disponível.',
     edit: 'Editar perfil', documents: 'Documentos de identificação', passport: 'Passaporte', nationalId: 'Cartão de cidadão',
     addDocument: 'Adicionar documento', changePassword: 'Alterar palavra-passe', settings: 'Definições', theme: 'Aparência',
     system: 'Sistema', light: 'Claro', dark: 'Escuro', language: 'Idioma', deleteAccount: 'Eliminar conta',

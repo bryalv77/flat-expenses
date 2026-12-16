@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
+import { useState } from 'react';
 import { View } from 'react-native';
 
 import { Button, Screen, Section, Text } from '@/components/ui';
@@ -19,13 +20,13 @@ export default function TelegramScreen() {
   const { t } = useT();
   const qc = useQueryClient();
   const status = useQuery({ queryKey: ['telegram'], queryFn: () => call<{ linked: boolean; enabled: boolean }>('GET', '') });
-  const connect = useMutation({
-    mutationFn: () => call<{ url: string }>('POST', '/link'),
-    onSuccess: async (r) => {
-      await WebBrowser.openBrowserAsync(r.url);
-      void qc.invalidateQueries({ queryKey: ['telegram'] });
-    },
-  });
+  // The link is opened by a second tap: browsers block a window opened after awaiting the API (it is no longer a user gesture).
+  const [url, setUrl] = useState<string | null>(null);
+  const connect = useMutation({ mutationFn: () => call<{ url: string }>('POST', '/link'), onSuccess: (r) => setUrl(r.url) });
+  const open = () => {
+    void WebBrowser.openBrowserAsync(url!);
+    void qc.invalidateQueries({ queryKey: ['telegram'] });
+  };
   const disconnect = useMutation({ mutationFn: () => call('DELETE', ''), onSuccess: () => qc.invalidateQueries({ queryKey: ['telegram'] }) });
 
   return (
@@ -42,7 +43,14 @@ export default function TelegramScreen() {
             </View>
           ) : (
             <View style={{ padding: spacing.md }}>
-              <Button title={t('profile.telegramConnect')} disabled={!status.data?.enabled} loading={connect.isPending} onPress={() => connect.mutate()} />
+              {url ? (
+                <View style={{ gap: spacing.sm }}>
+                  <Button title={t('profile.telegramOpen')} onPress={open} />
+                  <Text variant="footnote" color="secondaryLabel" selectable>{url}</Text>
+                </View>
+              ) : (
+                <Button title={t('profile.telegramConnect')} disabled={!status.data?.enabled} loading={connect.isPending} onPress={() => connect.mutate()} />
+              )}
             </View>
           )}
         </Section>

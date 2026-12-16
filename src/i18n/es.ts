@@ -35,6 +35,7 @@ export const es = {
   home: {
     greeting: 'Hola', vsPrevious: 'vs. mes anterior', yourShare: 'Tu parte', perPerson: 'Por persona', eachMember: 'Cada uno de los {{n}} miembros',
     byCategory: 'Por categoría', upcoming: 'Próximos cobros', addBill: 'Añadir factura', noUpcoming: 'Nada en los próximos 30 días',
+    lastEntry: 'Último ingreso', missingThisMonth: 'Faltan este mes', allEntered: 'Todo al día este mes',
     contribution: 'Tu aportación', paid: 'Pagado', pending: 'Pendiente',
     noHouse: 'Sin piso activo',
   },
@@ -73,7 +74,7 @@ export const es = {
     dataLossNotice: "Modo local: tus datos viven solo en este dispositivo. Si desinstalas la app o borras sus datos lo perderás todo. Exporta una copia de seguridad con regularidad.",
   },
   profile: {
-    telegram: 'Asistente en Telegram', telegramHelp: 'Manda una factura (PDF o foto) a un bot de Telegram y se añade sola, o pregúntale cuánto habéis gastado. Pulsa Conectar y abre el enlace en Telegram.', telegramConnect: 'Conectar Telegram', telegramConnected: 'Conectado a Telegram', telegramDisconnect: 'Desconectar', telegramDisabled: 'El asistente de Telegram no está disponible todavía.',
+    telegramOpen: 'Abrir Telegram', telegram: 'Asistente en Telegram', telegramHelp: 'Manda una factura (PDF o foto) a un bot de Telegram y se añade sola, o pregúntale cuánto habéis gastado. Pulsa Conectar y abre el enlace en Telegram.', telegramConnect: 'Conectar Telegram', telegramConnected: 'Conectado a Telegram', telegramDisconnect: 'Desconectar', telegramDisabled: 'El asistente de Telegram no está disponible todavía.',
     edit: 'Editar perfil', documents: 'Documentos de identidad', passport: 'Pasaporte', nationalId: 'DNI',
     addDocument: 'Añadir documento', changePassword: 'Cambiar contraseña', settings: 'Ajustes', theme: 'Apariencia',
     system: 'Sistema', light: 'Claro', dark: 'Oscuro', language: 'Idioma', deleteAccount: 'Eliminar cuenta',

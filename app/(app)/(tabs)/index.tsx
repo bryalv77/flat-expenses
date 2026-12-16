@@ -42,7 +42,7 @@ export default function HomeScreen() {
   const month = monthKey(today);
   const prevMonth = addMonthsToKey(month, -1);
   // 3 years of history feed the smart upcoming-charges predictor (cadence + seasonality + growth).
-  const { data: bills = [], isLoading: billsLoading } = useBills(house?.id, { from: monthStart(addMonthsToKey(month, -35)), to: monthEnd(month) });
+  const { data: bills = [], isLoading: billsLoading } = useBills(house?.id, { from: monthStart(addMonthsToKey(month, -35)), to: monthEnd(addMonthsToKey(month, 12)) }); // +12 months: so "last entry" also sees bills dated in the future
   const { data: payments = [] } = usePayments(house?.id, { from: monthStart(month), to: monthEnd(month) });
 
   const view = useMemo(() => {
@@ -58,7 +58,9 @@ export default function HomeScreen() {
     const paymentSummary = computePaymentStatus(house, members, payments, month);
     const myPayment = paymentSummary.perMember.find((p) => p.memberId === myMember?.id);
     const upcoming = getSmartUpcoming(categories, bills, today, 1);
-    return { total, delta, breakdown, shares, myShare, balance, paymentSummary, myPayment, upcoming };
+    const missing = getSmartUpcoming(categories, bills, today, 0).filter((u) => u.month === month);
+    const lastBill = bills.reduce<(typeof bills)[number] | null>((a, b) => (!a || b.createdAt > a.createdAt ? b : a), null);
+    return { missing, lastBill, total, delta, breakdown, shares, myShare, balance, paymentSummary, myPayment, upcoming };
   }, [house, bills, members, month, prevMonth, payments, categories, today, myMember?.id]);
 
   const categoryById = useMemo(() => new Map(categories.map((c) => [c.id, c])), [categories]);
@@ -114,6 +116,45 @@ export default function HomeScreen() {
             </Card>
           </AttachStep>
         )}
+
+        {view ? (
+          <Section header={t('home.lastEntry')}>
+            {view.lastBill ? (
+              <ListRow
+                icon={categoryById.get(view.lastBill.categoryId)?.icon as never}
+                iconColor={categoryById.get(view.lastBill.categoryId)?.color}
+                title={categoryById.get(view.lastBill.categoryId)?.name ?? '—'}
+                subtitle={formatDate(view.lastBill.createdAt.slice(0, 10), locale, 'medium')}
+                value={formatMoney(view.lastBill.amountCents, locale)}
+                chevron
+                onPress={() => router.push(`/bills/${view.lastBill!.id}`)}
+              />
+            ) : (
+              <ListRow title={t('hub.noData')} />
+            )}
+          </Section>
+        ) : null}
+
+        {view ? (
+          <Section header={t('home.missingThisMonth')}>
+            {view.missing.length > 0 ? (
+              view.missing.map((u) => (
+                <ListRow
+                  key={u.category.id}
+                  icon={u.category.icon as never}
+                  iconColor={u.category.color}
+                  title={u.category.name}
+                  subtitle={u.date ? formatDate(u.date, locale, 'medium') : undefined}
+                  value={u.estimateCents ? `~${formatMoney(u.estimateCents, locale)}` : t('hub.variable')}
+                  chevron={isAdmin}
+                  onPress={isAdmin ? () => router.push('/bills/new') : undefined}
+                />
+              ))
+            ) : (
+              <ListRow icon="checkCircle" iconColor={colors.green} title={t('home.allEntered')} />
+            )}
+          </Section>
+        ) : null}
 
         {view && !isFixed ? (
           <Section header={t('home.perPerson')}>

@@ -37,6 +37,7 @@ export const en: Messages = {
   home: {
     greeting: 'Hi', vsPrevious: 'vs. previous month', yourShare: 'Your share', perPerson: 'Per person', eachMember: 'Each of {{n}} members',
     byCategory: 'By category', upcoming: 'Upcoming charges', addBill: 'Add bill', noUpcoming: 'Nothing in the next 30 days',
+    lastEntry: 'Last entry', missingThisMonth: 'Still missing this month', allEntered: 'All caught up this month',
     contribution: 'Your contribution', paid: 'Paid', pending: 'Pending',
     noHouse: 'No active flat',
   },
@@ -75,7 +76,7 @@ export const en: Messages = {
     dataLossNotice: "Local mode: your data lives only on this device. If you uninstall the app or clear its data you will lose everything. Export a backup regularly.",
   },
   profile: {
-    telegram: 'Telegram assistant', telegramHelp: 'Send a bill (PDF or photo) to a Telegram bot and it is added for you, or ask it how much you have spent. Tap Connect and open the link in Telegram.', telegramConnect: 'Connect Telegram', telegramConnected: 'Connected to Telegram', telegramDisconnect: 'Disconnect', telegramDisabled: 'The Telegram assistant is not available yet.',
+    telegramOpen: 'Open Telegram', telegram: 'Telegram assistant', telegramHelp: 'Send a bill (PDF or photo) to a Telegram bot and it is added for you, or ask it how much you have spent. Tap Connect and open the link in Telegram.', telegramConnect: 'Connect Telegram', telegramConnected: 'Connected to Telegram', telegramDisconnect: 'Disconnect', telegramDisabled: 'The Telegram assistant is not available yet.',
     edit: 'Edit profile', documents: 'Identity documents', passport: 'Passport', nationalId: 'National ID',
     addDocument: 'Add document', changePassword: 'Change password', settings: 'Settings', theme: 'Appearance',
     system: 'System', light: 'Light', dark: 'Dark', language: 'Language', deleteAccount: 'Delete account',
