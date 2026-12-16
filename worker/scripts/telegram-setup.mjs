@@ -9,6 +9,10 @@ const USERNAME = process.env.TELEGRAM_BOT_USERNAME ?? 'cuota_devalv_bot';
 const WEBHOOK = 'https://api-cuota.devalv.com/api/telegram/webhook';
 
 const hidden = (label) => new Promise((resolve) => {
+  if (!process.stdin.isTTY) {
+    console.error('No interactive terminal. Run this in your own terminal window (not through Claude Code\'s "!"):\n  cd worker && node scripts/telegram-setup.mjs');
+    process.exit(1);
+  }
   process.stderr.write(`${label}: `);
   const { stdin } = process;
   stdin.setRawMode?.(true);
