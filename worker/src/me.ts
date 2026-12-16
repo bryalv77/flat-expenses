@@ -1,12 +1,13 @@
 import { and, desc, eq } from 'drizzle-orm';
 import { Hono } from 'hono';
 
-import { user, userDocuments, members } from './db/schema';
+import { user, userDocuments, members, telegramLinks } from './db/schema';
 import { parseFileKey } from '../../src/lib/fileKeys';
 import { deleteObjects } from './files';
 import { zAddMyDocumentBody, zUpdateMeBody } from '../../src/lib/api/generated/zod.gen';
 import { notFound, readBody, rowOr404, uuidParam } from './http';
 import { session, type AppEnv } from './middleware';
+import { createLinkCode } from './telegram';
 
 export const meApp = new Hono<AppEnv>();
 meApp.use('*', session);
@@ -57,5 +58,20 @@ meApp.delete('/documents/:id', uuidParam('id'), async (c) => {
   const rows = await c.var.db.delete(userDocuments).where(and(eq(userDocuments.id, c.req.param('id')), eq(userDocuments.userId, c.var.uid))).returning();
   if (!rows.length) return notFound(c);
   await deleteObjects(c.env.BUCKET, [rows[0]!.objectKey]);
+  return c.body(null, 204);
+});
+
+// Telegram assistant: the app asks for a one-time code, the user opens t.me/<bot>?start=<code>, and that chat then acts as them.
+meApp.get('/telegram', async (c) =>
+  c.json({ linked: (await c.var.db.select({ id: telegramLinks.chatId }).from(telegramLinks).where(eq(telegramLinks.userId, c.var.uid))).length > 0, enabled: !!c.env.TELEGRAM_BOT_USERNAME }));
+
+meApp.post('/telegram/link', async (c) => {
+  if (!c.env.TELEGRAM_BOT_USERNAME) return c.json({ error: 'telegram_disabled' }, 503);
+  const { code, expiresAt } = await createLinkCode(c.var.db, c.var.uid);
+  return c.json({ code, url: `https://t.me/${c.env.TELEGRAM_BOT_USERNAME}?start=${code}`, expiresAt });
+});
+
+meApp.delete('/telegram', async (c) => {
+  await c.var.db.delete(telegramLinks).where(eq(telegramLinks.userId, c.var.uid));
   return c.body(null, 204);
 });

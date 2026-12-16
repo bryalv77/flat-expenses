@@ -9,6 +9,7 @@ import { filesApp } from './files';
 import { housesApp } from './houses';
 import { invitesApp } from './invites';
 import { meApp } from './me';
+import { telegramApp } from './telegram';
 
 const DEFAULT_SENTRY_DSN = 'https://26b1b50fc0fb0cef809915c60647d6b0@o4512526793703424.ingest.de.sentry.io/4512526866841680';
 
@@ -26,6 +27,12 @@ export interface Env {
   EMAIL_MODE?: string;
   /** Cloudflare rate-limit binding (wrangler.jsonc `ratelimits`); absent in unit tests and `dev:local`. */
   AUTH_LIMITER?: RateLimit;
+  /** Telegram assistant (all optional: without them the bot is simply off). */
+  ANTHROPIC_API_KEY?: string;
+  ASSISTANT_MODEL?: string;
+  TELEGRAM_BOT_TOKEN?: string;
+  TELEGRAM_BOT_USERNAME?: string;
+  TELEGRAM_WEBHOOK_SECRET?: string;
 }
 
 export const app = new Hono<{ Bindings: Env }>();
@@ -112,6 +119,7 @@ app.route('/api/houses', housesApp);
 app.route('/api/me', meApp);
 app.route('/api/invites', invitesApp);
 app.route('/api/files', filesApp);
+app.route('/api/telegram', telegramApp);
 
 export default Sentry.withSentry<Env>(
   (env) => {

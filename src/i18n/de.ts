@@ -76,6 +76,7 @@ export const de: DeepPartial<Messages> = {
     dataLossNotice: "Lokaler Modus: Deine Daten liegen nur auf diesem Gerät. Wenn du die App deinstallierst oder ihre Daten löschst, geht alles verloren. Exportiere regelmäßig eine Sicherung.",
   },
   profile: {
+    telegram: 'Telegram-Assistent', telegramHelp: 'Schick eine Rechnung (PDF oder Foto) an einen Telegram-Bot und sie wird automatisch hinzugefügt, oder frag, wie viel ihr ausgegeben habt. Tippe auf Verbinden und öffne den Link in Telegram.', telegramConnect: 'Telegram verbinden', telegramConnected: 'Mit Telegram verbunden', telegramDisconnect: 'Trennen', telegramDisabled: 'Der Telegram-Assistent ist noch nicht verfügbar.',
     edit: 'Profil bearbeiten', documents: 'Ausweisdokumente', passport: 'Reisepass', nationalId: 'Personalausweis',
     addDocument: 'Dokument hinzufügen', changePassword: 'Passwort ändern', settings: 'Einstellungen', theme: 'Darstellung',
     system: 'System', light: 'Hell', dark: 'Dunkel', language: 'Sprache', deleteAccount: 'Konto löschen',

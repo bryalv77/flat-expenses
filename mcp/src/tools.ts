@@ -1,5 +1,3 @@
-import { basename, extname } from 'node:path';
-
 import { z } from 'zod';
 
 export interface House { id: string; name: string; role: string }
@@ -55,6 +53,9 @@ export const schemas = {
 const FILE_TYPES: Record<string, string> = { '.pdf': 'application/pdf', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
 
 // Same rules as src/lib/fileKeys.ts sanitizeFileName (the Worker validates keys against them); duplicated because this package is standalone.
+// Plain string helpers (no node:path) so the Worker can import this file too.
+const basename = (p: string) => p.split(/[\\/]/).pop() ?? '';
+const extname = (p: string) => { const b = basename(p); const i = b.lastIndexOf('.'); return i > 0 ? b.slice(i) : ''; };
 const safeName = (name: string) => {
   const base = basename(name).normalize('NFKD').replace(/[̀-ͯ]/g, '');
   const ext = extname(base).slice(1).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);

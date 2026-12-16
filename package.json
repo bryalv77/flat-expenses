@@ -107,6 +107,7 @@
       "/node_modules/",
       "/dist/",
       "/worker/",
+      "/mcp/",
       "\\.e2e\\.test\\.ts$",
       "/.claude/"
     ]

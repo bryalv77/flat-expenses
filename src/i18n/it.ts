@@ -76,6 +76,7 @@ export const it: DeepPartial<Messages> = {
     dataLossNotice: "Modalità locale: i tuoi dati restano solo su questo dispositivo. Se disinstalli l'app o ne cancelli i dati perderai tutto. Esporta regolarmente un backup.",
   },
   profile: {
+    telegram: 'Assistente Telegram', telegramHelp: 'Invia una bolletta (PDF o foto) a un bot Telegram e viene aggiunta da sola, oppure chiedi quanto avete speso. Tocca Collega e apri il link in Telegram.', telegramConnect: 'Collega Telegram', telegramConnected: 'Collegato a Telegram', telegramDisconnect: 'Scollega', telegramDisabled: 'L\'assistente Telegram non è ancora disponibile.',
     edit: 'Modifica profilo', documents: 'Documenti d’identità', passport: 'Passaporto', nationalId: 'Carta d’identità',
     addDocument: 'Aggiungi documento', changePassword: 'Cambia password', settings: 'Impostazioni', theme: 'Aspetto',
     system: 'Sistema', light: 'Chiaro', dark: 'Scuro', language: 'Lingua', deleteAccount: 'Elimina account',

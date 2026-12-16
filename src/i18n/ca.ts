@@ -76,6 +76,7 @@ export const ca: DeepPartial<Messages> = {
     dataLossNotice: "Mode local: les teves dades viuen només en aquest dispositiu. Si desinstal·les l'app o n'esborres les dades ho perdràs tot. Exporta una còpia de seguretat sovint.",
   },
   profile: {
+    telegram: 'Assistent a Telegram', telegramHelp: 'Envia una factura (PDF o foto) a un bot de Telegram i s\'afegeix sola, o pregunta-li quant heu gastat. Prem Connectar i obre l\'enllaç a Telegram.', telegramConnect: 'Connectar Telegram', telegramConnected: 'Connectat a Telegram', telegramDisconnect: 'Desconnectar', telegramDisabled: 'L\'assistent de Telegram encara no està disponible.',
     edit: 'Edita el perfil', documents: 'Documents d’identitat', passport: 'Passaport', nationalId: 'DNI',
     addDocument: 'Afegeix un document', changePassword: 'Canvia la contrasenya', settings: 'Configuració', theme: 'Aparença',
     system: 'Sistema', light: 'Clar', dark: 'Fosc', language: 'Idioma', deleteAccount: 'Elimina el compte',

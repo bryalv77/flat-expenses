@@ -42,6 +42,7 @@ export default function ProfileScreen() {
               onPress={() => router.push('/profile/documents')}
             />
           ) : null}
+          {isCloud ? <ListRow icon="document" title={t('profile.telegram')} chevron onPress={() => router.push('/profile/telegram')} /> : null}
         </Section>
         {!isCloud ? <ExportReminderBanner onExport={backup.onExport} /> : null}
         {!isCloud ? (
