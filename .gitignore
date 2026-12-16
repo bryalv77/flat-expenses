@@ -80,3 +80,5 @@ playwright-report/
 fastlane/metadata/review_information/demo_password.txt
 fastlane/report.xml
 fastlane/api_key.json
+# Added by code-review-graph
+.code-review-graph/
