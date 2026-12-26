@@ -1,7 +1,7 @@
 # Logic API (pure, unit-tested)
 
 All money is **integer cents**. Dates are `YYYY-MM-DD`, months are `YYYY-MM`; everything is timezone-safe
-(no `Date` parsing of ISO strings). Import with the `@/` alias. Run tests with `npm test`.
+(no `Date` parsing of ISO strings). Import with the `@/` alias. Run tests with `pnpm test`.
 
 ## `@/lib/dates`
 - `parseISODate(iso): {y,m,d}` · `toISODate({y,m,d}): string` · `todayISO(now?): string`

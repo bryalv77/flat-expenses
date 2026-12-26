@@ -154,7 +154,7 @@ Local build + TestFlight upload:
 ASC_KEY_ID=... ASC_ISSUER_ID=... APPLE_TEAM_ID=... pnpm release:ios
 ```
 
-Before the first upload after this change, run `npx expo prebuild --clean -p ios` locally and confirm
+Before the first upload after this change, run `pnpm exec expo prebuild --clean -p ios` locally and confirm
 `ios/Cuota/PrivacyInfo.xcprivacy` contains the collected data types. EAS does this automatically.
 
 ## Store listing automation (2026-12-01)

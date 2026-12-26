@@ -13,7 +13,7 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   // The dev server cannot bundle expo-sqlite's web worker, so test the static export (what ships to Hosting).
   webServer: {
-    command: `CI=1 npx expo export --platform web --output-dir .e2e-dist && node e2e/serve.mjs .e2e-dist ${PORT}`,
+    command: `CI=1 pnpm exec expo export --platform web --output-dir .e2e-dist && node e2e/serve.mjs .e2e-dist ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI, // locally: rebuild by stopping the old server first
     timeout: 300_000,

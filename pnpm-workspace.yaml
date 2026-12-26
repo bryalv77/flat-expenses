@@ -1,0 +1,7 @@
+allowBuilds:
+  "@sentry/cli": true
+  dtrace-provider: true
+  esbuild: true
+  protobufjs: true
+  workerd: true
+  better-sqlite3: true
