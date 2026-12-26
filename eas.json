@@ -7,26 +7,31 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "channel": "development"
+      "channel": "development",
+      "pnpm": "12.18.0"
     },
     "preview": {
       "distribution": "internal",
       "channel": "preview",
       "env": {
         "EXPO_PUBLIC_API_URL": "https://api-cuota.devalv.com"
-      }
+      },
+      "pnpm": "12.18.0"
     },
     "production": {
       "channel": "production",
       "autoIncrement": true,
       "env": {
         "EXPO_PUBLIC_API_URL": "https://api-cuota.devalv.com"
-      }
+      },
+      "pnpm": "12.18.0"
     }
   },
   "submit": {
     "production": {
-      "ios": { "ascAppId": "6834542662" }
+      "ios": {
+        "ascAppId": "6834542662"
+      }
     }
   }
 }
