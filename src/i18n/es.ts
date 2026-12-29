@@ -12,7 +12,7 @@ export const es = {
     name: 'Nombre', forgot: '¿Olvidaste tu contraseña?', reset: 'Enviar enlace', resetSent: 'Te hemos enviado un correo para restablecerla.',
     signOut: 'Cerrar sesión',
     invalidEmail: 'Correo no válido', shortPassword: 'Mínimo 6 caracteres', nameRequired: 'Introduce tu nombre',
-    wrongCredentials: 'Correo o contraseña incorrectos', tooManyAttempts: 'Demasiados intentos. Espera un minuto y vuelve a intentarlo.', emailInUse: 'Ese correo ya está registrado',
+    wrongCredentials: 'Correo o contraseña incorrectos', tooManyAttempts: 'Demasiados intentos. Espera un minuto y vuelve a intentarlo.', captchaFailed: 'No pudimos verificar que no eres un robot. Inténtalo de nuevo.', emailInUse: 'Ese correo ya está registrado',
     noAccount: '¿No tienes cuenta?', haveAccount: '¿Ya tienes cuenta?',
     useLocal: 'Usar sin cuenta (solo en este dispositivo)', localNoticeTitle: 'Tus datos solo están en este dispositivo', localNoticeBody: 'Si pierdes el dispositivo o desinstalas la app, tus datos se pierden para siempre, salvo que hayas exportado una copia.',
   },
@@ -26,6 +26,7 @@ export const es = {
   },
   tour: {
     next: 'Siguiente', skip: 'Saltar',
+    totalTitle: 'Total del mes', upcomingTitle: 'Próximos cobros', addBillTitle: 'Añadir factura', openCategories: 'Configurar categorías',
     total: 'Esto es lo que lleva gastado el piso este mes, comparado con el anterior.',
     upcomingAdmin: 'Empieza aquí: en Piso → Categorías de gastos, añade cada factura recurrente (alquiler, luz…) con su importe y fechas. Sus próximos cargos aparecerán aquí.',
     upcoming: 'Aquí aparecen las próximas facturas del piso, con su fecha e importe previsto.',

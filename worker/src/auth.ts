@@ -1,6 +1,6 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { bearer } from 'better-auth/plugins';
+import { bearer, captcha } from 'better-auth/plugins';
 
 import { deleteAccountData } from './account';
 import { WEB_ORIGINS, devWebOrigins } from './config';
@@ -12,10 +12,12 @@ interface AuthEnv extends EmailEnv {
   BUCKET: R2Bucket;
   BETTER_AUTH_SECRET: string;
   BETTER_AUTH_URL: string;
+  TURNSTILE_SECRET_KEY?: string;
 }
 
-/** `waitUntil` keeps the Worker alive for background work (sending the reset email) after the response is sent. */
-export const createAuth = (db: Db, env: AuthEnv, waitUntil?: (p: Promise<unknown>) => void) =>
+/** `waitUntil` keeps the Worker alive for background work (sending the reset email) after the response is sent.
+ *  `requireCaptcha` turns on Turnstile (sign-up, sign-in, password reset) for web-origin requests; it needs TURNSTILE_SECRET_KEY. */
+export const createAuth = (db: Db, env: AuthEnv, waitUntil?: (p: Promise<unknown>) => void, options?: { requireCaptcha?: boolean }) =>
   betterAuth({
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
@@ -44,6 +46,11 @@ export const createAuth = (db: Db, env: AuthEnv, waitUntil?: (p: Promise<unknown
         photoKey: { type: 'string', required: false },
       },
     },
-    plugins: [bearer()], // the Expo client sends the session token as a Bearer header
+    plugins: [
+      bearer(), // the Expo client sends the session token as a Bearer header
+      ...(options?.requireCaptcha && env.TURNSTILE_SECRET_KEY
+        ? [captcha({ provider: 'cloudflare-turnstile', secretKey: env.TURNSTILE_SECRET_KEY })]
+        : []),
+    ],
     trustedOrigins: ['costospiso://', ...WEB_ORIGINS, ...devWebOrigins(env)],
   });

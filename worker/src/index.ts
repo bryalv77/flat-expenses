@@ -27,6 +27,8 @@ export interface Env {
   EMAIL_MODE?: string;
   /** Cloudflare rate-limit binding (wrangler.jsonc `ratelimits`); absent in unit tests and `dev:local`. */
   AUTH_LIMITER?: RateLimit;
+  /** Cloudflare Turnstile secret (wrangler secret put TURNSTILE_SECRET_KEY). Without it the captcha stays off. */
+  TURNSTILE_SECRET_KEY?: string;
   /** Telegram assistant (all optional: without them the bot is simply off). */
   /** Workers AI binding (wrangler.jsonc `ai`); absent in unit tests and `dev:local`. */
   AI?: Ai;
@@ -87,7 +89,7 @@ app.use('/api/*', (c, next) =>
   cors({
     origin: (origin) => ([...WEB_ORIGINS, ...devWebOrigins(c.env)].includes(origin) ? origin : null),
     allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowHeaders: ['authorization', 'content-type', 'sentry-trace', 'baggage'],
+    allowHeaders: ['authorization', 'content-type', 'x-captcha-response', 'sentry-trace', 'baggage'],
     exposeHeaders: ['set-auth-token'],
     credentials: true,
     maxAge: 86_400,
@@ -108,13 +110,20 @@ app.post('/api/auth/*', async (c, next) => {
   return c.json({ code: 'TOO_MANY_REQUESTS', message: 'Too many attempts. Try again in a minute.' }, 429, { 'Retry-After': '60' });
 });
 
-app.on(['GET', 'POST'], '/api/auth/*', (c) => createAuth(createDb(c.env.DATABASE_URL), c.env, (p) => {
+// Turnstile guards the browser app only: the native app cannot solve the widget, so it relies on AUTH_LIMITER.
+// Also off when no secret is configured (tests, local dev).
+const isWebOrigin = (origin: string | undefined, env: Env): boolean => !!origin && [...WEB_ORIGINS, ...devWebOrigins(env)].includes(origin);
+
+app.on(['GET', 'POST'], '/api/auth/*', (c) => {
+  const requireCaptcha = !!c.env.TURNSTILE_SECRET_KEY && isWebOrigin(c.req.header('origin'), c.env);
+  return createAuth(createDb(c.env.DATABASE_URL), c.env, (p) => {
     try {
       c.executionCtx.waitUntil(p);
     } catch {
       void p; // no ExecutionContext (unit tests): just let it run
     }
-  }).handler(c.req.raw));
+  }, { requireCaptcha }).handler(c.req.raw);
+});
 
 app.route('/api/houses', housesApp);
 app.route('/api/me', meApp);

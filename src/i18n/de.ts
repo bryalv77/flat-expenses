@@ -15,7 +15,7 @@ export const de: DeepPartial<Messages> = {
     name: 'Name', forgot: 'Passwort vergessen?', reset: 'Link senden', resetSent: 'Wir haben dir eine E-Mail zum Zurücksetzen geschickt.',
     signOut: 'Abmelden',
     invalidEmail: 'Ungültige E-Mail', shortPassword: 'Mindestens 6 Zeichen', nameRequired: 'Gib deinen Namen ein',
-    wrongCredentials: 'E-Mail oder Passwort falsch', tooManyAttempts: 'Zu viele Versuche. Warte eine Minute und versuche es erneut.', emailInUse: 'Diese E-Mail ist bereits registriert',
+    wrongCredentials: 'E-Mail oder Passwort falsch', tooManyAttempts: 'Zu viele Versuche. Warte eine Minute und versuche es erneut.', captchaFailed: 'Wir konnten nicht bestätigen, dass du kein Roboter bist. Versuche es erneut.', emailInUse: 'Diese E-Mail ist bereits registriert',
     noAccount: 'Noch kein Konto?', haveAccount: 'Schon ein Konto?',
     useLocal: 'Ohne Konto nutzen (nur auf diesem Gerät)', localNoticeTitle: 'Deine Daten bleiben auf diesem Gerät', localNoticeBody: 'Wenn du das Gerät verlierst oder die App deinstallierst, gehen deine Daten für immer verloren, außer du hast eine Kopie exportiert.',
   },
@@ -29,6 +29,7 @@ export const de: DeepPartial<Messages> = {
   },
   tour: {
     next: 'Weiter', skip: 'Überspringen',
+    totalTitle: 'Monatssumme', upcomingTitle: 'Anstehende Abbuchungen', addBillTitle: 'Rechnung hinzufügen', openCategories: 'Kategorien einrichten',
     total: 'So viel hat die Wohnung diesen Monat ausgegeben, verglichen mit dem Vormonat.',
     upcomingAdmin: 'Starte hier: Lege unter Wohnung → Ausgabenkategorien jede wiederkehrende Rechnung (Miete, Strom…) mit Betrag und Terminen an. Die nächsten Abbuchungen erscheinen dann hier.',
     upcoming: 'Hier erscheinen die nächsten Rechnungen der Wohnung, mit Datum und erwartetem Betrag.',

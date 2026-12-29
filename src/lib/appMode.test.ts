@@ -1,4 +1,4 @@
-import { getAppMode, loadAppMode, saveAppMode } from './appMode';
+import { getAppMode, loadAppMode, localModeAllowed, saveAppMode } from './appMode';
 
 const mockStore = new Map<string, string>();
 let mockFailing = false;
@@ -55,5 +55,12 @@ describe('appMode', () => {
     mockFailing = true;
     expect(await loadAppMode()).toBe('local');
     expect(getAppMode()).toBe('local');
+  });
+
+  it('blocks local mode only on the web when a cloud API is configured', () => {
+    expect(localModeAllowed('ios', 'https://api.example')).toBe(true);
+    expect(localModeAllowed('android', 'https://api.example')).toBe(true);
+    expect(localModeAllowed('web', 'https://api.example')).toBe(false);
+    expect(localModeAllowed('web', '')).toBe(true); // web without API (e2e / offline dev) has no login to fall back on
   });
 });

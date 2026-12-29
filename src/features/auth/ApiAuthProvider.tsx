@@ -4,12 +4,14 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 
 import { getPendingSync } from '@/features/sync/pending';
 import { getApiAuth, signOutOfCloud } from '@/lib/apiAuth';
+import { localModeAllowed } from '@/lib/appMode';
 import { orNetworkError as toNetworkError, toAuthError } from '@/lib/authErrors';
 import { api } from '@/lib/db';
 import { WEB_URL } from '@/lib/http';
 import { qk } from '@/lib/queryKeys';
 import { Sentry, appLog } from '@/lib/sentry';
 import { withTimeout } from '@/lib/timeout';
+import { getCaptchaToken } from '@/lib/turnstile';
 import { useUiStore } from '@/lib/uiStore';
 
 import { AuthContext, type AuthContextValue, type AuthUser, type SignUpInput } from './AuthContext';
@@ -24,6 +26,12 @@ const orNetworkError = <T,>(call: () => Promise<T>): Promise<T> =>
     appLog.error('Auth request failed before reaching the Worker', { error: e.cause instanceof Error ? e.cause.message : String(e.cause) });
     throw e;
   });
+
+/** Per-request options for Better Auth's captcha plugin: header `x-captcha-response` with a fresh web token (none on native). */
+const captchaOptions = async (): Promise<{ headers: Record<string, string> } | undefined> => {
+  const token = await getCaptchaToken();
+  return token ? { headers: { 'x-captcha-response': token } } : undefined;
+};
 
 export function ApiAuthProvider({ children }: { children: ReactNode }) {
   const qc = useQueryClient();
@@ -65,10 +73,14 @@ export function ApiAuthProvider({ children }: { children: ReactNode }) {
       if (signedIn || getPendingSync()) {
         // Signed in, or the user explicitly navigated here to log in (pending sync): show the UI.
         setInitializing(false);
-      } else {
-        // No valid session at startup: open in local mode rather than a login screen (or a stuck spinner).
+      } else if (localModeAllowed()) {
+        // Mobile: no valid session at startup opens in local mode rather than a login screen (or a stuck spinner).
         appLog.info('No active cloud session at startup; falling back to local mode');
         await startInLocalMode();
+      } else {
+        // Web: signing in is required; the route guard sends the signed-out user to the auth screens.
+        appLog.info('No active cloud session at startup; showing sign-in');
+        setInitializing(false);
       }
     })();
     return () => {
@@ -100,7 +112,8 @@ export function ApiAuthProvider({ children }: { children: ReactNode }) {
 
   const signIn = useCallback(
     async (email: string, password: string) => {
-      const { error } = await orNetworkError(() => client.signIn.email({ email: email.trim(), password }));
+      const captcha = await captchaOptions();
+      const { error } = await orNetworkError(() => client.signIn.email({ email: email.trim(), password }, captcha));
       if (error) {
         appLog.warn('Cloud sign-in failed', { code: error.code ?? 'unknown', status: error.status ?? 0 });
         throw toAuthError(error);
@@ -115,7 +128,8 @@ export function ApiAuthProvider({ children }: { children: ReactNode }) {
     async ({ email, password, displayName, accountRole }: SignUpInput) => {
       signingUp.current = true;
       try {
-        const { error } = await orNetworkError(() => client.signUp.email({ email: email.trim(), password, name: displayName.trim() }));
+        const captcha = await captchaOptions();
+        const { error } = await orNetworkError(() => client.signUp.email({ email: email.trim(), password, name: displayName.trim() }, captcha));
         if (error) {
           appLog.warn('Cloud sign-up failed', { code: error.code ?? 'unknown', status: error.status ?? 0 });
           throw toAuthError(error);
@@ -149,7 +163,8 @@ export function ApiAuthProvider({ children }: { children: ReactNode }) {
   // Worker has RESEND_API_KEY + EMAIL_FROM; the link opens `${WEB_URL}/reset-password?token=…`, which calls confirmPasswordReset.
   const resetPassword = useCallback(
     async (email: string) => {
-      const { error } = await orNetworkError(() => client.requestPasswordReset({ email: email.trim(), redirectTo: `${WEB_URL}/reset-password` }));
+      const captcha = await captchaOptions();
+      const { error } = await orNetworkError(() => client.requestPasswordReset({ email: email.trim(), redirectTo: `${WEB_URL}/reset-password` }, captcha));
       if (error) throw toAuthError(error);
     },
     [client],

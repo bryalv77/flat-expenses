@@ -34,3 +34,40 @@ it('lets the request through when the limiter itself fails', async () => {
   const res = await Promise.resolve(app.request('/api/auth/sign-in/email', { method: 'POST', body: '{}' }, broken)).catch(() => null);
   expect(res?.status).not.toBe(429);
 });
+
+it('allows the Turnstile header on CORS preflight', async () => {
+  const res = await app.request(
+    '/api/auth/sign-in/email',
+    {
+      method: 'OPTIONS',
+      headers: {
+        origin: 'https://app-cuota.devalv.com',
+        'access-control-request-method': 'POST',
+        'access-control-request-headers': 'content-type, x-captcha-response',
+      },
+    },
+    env,
+  );
+  expect(res.headers.get('access-control-allow-origin')).toBe('https://app-cuota.devalv.com');
+  expect(res.headers.get('access-control-allow-headers')?.toLowerCase()).toContain('x-captcha-response');
+});
+
+it('requires Turnstile for web-origin auth requests only when the secret is set', async () => {
+  const secret = { ...env, TURNSTILE_SECRET_KEY: 'turnstile-secret' };
+  const post = (origin: string, e: typeof env) =>
+    Promise.resolve(
+      app.request('/api/auth/sign-in/email', { method: 'POST', headers: { 'content-type': 'application/json', origin }, body: '{}' }, e),
+    ).catch(() => null);
+  const code = async (r: Response | null): Promise<string | undefined> => (r ? ((await r.json()) as { code?: string }).code : undefined);
+
+  // Web origin without the token: rejected by the captcha plugin before Better Auth touches the database.
+  const web = await post('https://app-cuota.devalv.com', secret);
+  expect(web?.status).toBe(400);
+  expect(await code(web)).toBe('MISSING_RESPONSE');
+
+  // Native origin is never challenged: it reaches Better Auth (no database here, so it may throw or fail validation).
+  expect(await code(await post('costospiso://', secret))).not.toBe('MISSING_RESPONSE');
+
+  // No secret configured: the captcha plugin is off even for the web origin.
+  expect(await code(await post('https://app-cuota.devalv.com', env))).not.toBe('MISSING_RESPONSE');
+});

@@ -15,7 +15,7 @@ export const it: DeepPartial<Messages> = {
     name: 'Nome', forgot: 'Hai dimenticato la password?', reset: 'Invia link', resetSent: 'Ti abbiamo inviato un’e-mail per reimpostarla.',
     signOut: 'Esci',
     invalidEmail: 'E-mail non valida', shortPassword: 'Almeno 6 caratteri', nameRequired: 'Inserisci il tuo nome',
-    wrongCredentials: 'E-mail o password errate', tooManyAttempts: 'Troppi tentativi. Attendi un minuto e riprova.', emailInUse: 'Questa e-mail è già registrata',
+    wrongCredentials: 'E-mail o password errate', tooManyAttempts: 'Troppi tentativi. Attendi un minuto e riprova.', captchaFailed: 'Non siamo riusciti a verificare che non sei un robot. Riprova.', emailInUse: 'Questa e-mail è già registrata',
     noAccount: 'Non hai un account?', haveAccount: 'Hai già un account?',
     useLocal: 'Usa senza account (solo su questo dispositivo)', localNoticeTitle: 'I tuoi dati restano su questo dispositivo', localNoticeBody: 'Se perdi il dispositivo o disinstalli l\'app, i dati vanno persi per sempre, a meno che tu non abbia esportato una copia.',
   },
@@ -29,6 +29,7 @@ export const it: DeepPartial<Messages> = {
   },
   tour: {
     next: 'Avanti', skip: 'Salta',
+    totalTitle: 'Totale del mese', upcomingTitle: 'Prossimi addebiti', addBillTitle: 'Aggiungi una bolletta', openCategories: 'Configura le categorie',
     total: 'Ecco quanto ha speso l’appartamento questo mese, rispetto al mese precedente.',
     upcomingAdmin: 'Inizia da qui: in Appartamento → Categorie di spesa, aggiungi ogni bolletta ricorrente (affitto, luce…) con importo e date. I prossimi addebiti appariranno qui.',
     upcoming: 'Qui compaiono le prossime bollette dell’appartamento, con data e importo previsto.',

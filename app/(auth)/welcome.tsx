@@ -7,6 +7,7 @@ import { HeaderControls } from '@/components/HeaderControls';
 import { ActionSheet, Button, Icon, Screen, Text } from '@/components/ui';
 import { enterLocalMode } from '@/features/auth/appModeSwitch';
 import { useT } from '@/i18n';
+import { localModeAllowed } from '@/lib/appMode';
 import { radii, spacing, useTheme } from '@/theme';
 
 const NOTICE_KEY = 'localNoticeSeen';
@@ -45,7 +46,7 @@ export default function WelcomeScreen() {
       <View style={styles.actions}>
         <Button title={t('auth.signUp')} onPress={() => router.push('/(auth)/sign-up')} />
         <Button title={t('auth.signIn')} variant="tinted" onPress={() => router.push('/(auth)/sign-in')} />
-        <Button title={t('auth.useLocal')} variant="plain" onPress={() => void startLocal()} />
+        {localModeAllowed() ? <Button title={t('auth.useLocal')} variant="plain" onPress={() => void startLocal()} /> : null}
       </View>
       <ActionSheet
         visible={notice}

@@ -4,3 +4,5 @@ BETTER_AUTH_URL=http://localhost:8787
 # Optional Sentry overrides (defaults to devalv/costos-piso-api DSN in src/index.ts)
 # SENTRY_DSN=
 # SENTRY_ENVIRONMENT=development
+# Cloudflare Turnstile secret for web auth (sign-in, sign-up, password reset). Leave unset to disable the captcha.
+# TURNSTILE_SECRET_KEY=

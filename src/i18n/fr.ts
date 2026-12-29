@@ -15,7 +15,7 @@ export const fr: DeepPartial<Messages> = {
     name: 'Nom', forgot: 'Mot de passe oublié ?', reset: 'Envoyer le lien', resetSent: 'Nous vous avons envoyé un e-mail pour le réinitialiser.',
     signOut: 'Se déconnecter',
     invalidEmail: 'E-mail invalide', shortPassword: '6 caractères minimum', nameRequired: 'Saisissez votre nom',
-    wrongCredentials: 'E-mail ou mot de passe incorrect', tooManyAttempts: 'Trop de tentatives. Attendez une minute et réessayez.', emailInUse: 'Cet e-mail est déjà utilisé',
+    wrongCredentials: 'E-mail ou mot de passe incorrect', tooManyAttempts: 'Trop de tentatives. Attendez une minute et réessayez.', captchaFailed: 'Impossible de vérifier que vous n’êtes pas un robot. Réessayez.', emailInUse: 'Cet e-mail est déjà utilisé',
     noAccount: 'Pas encore de compte ?', haveAccount: 'Déjà un compte ?',
     useLocal: 'Utiliser sans compte (uniquement sur cet appareil)', localNoticeTitle: 'Vos données restent sur cet appareil', localNoticeBody: 'Si vous perdez l\'appareil ou désinstallez l\'app, vos données sont perdues définitivement, sauf si vous avez exporté une copie.',
   },
@@ -29,6 +29,7 @@ export const fr: DeepPartial<Messages> = {
   },
   tour: {
     next: 'Suivant', skip: 'Passer',
+    totalTitle: 'Total du mois', upcomingTitle: 'Prochains prélèvements', addBillTitle: 'Ajouter une facture', openCategories: 'Configurer les catégories',
     total: 'Voici ce que l’appartement a dépensé ce mois-ci, comparé au mois précédent.',
     upcomingAdmin: 'Commencez ici : dans Appartement → Catégories de dépenses, ajoutez chaque facture récurrente (loyer, électricité…) avec son montant et ses dates. Les prochains prélèvements apparaîtront ici.',
     upcoming: 'Les prochaines factures de l’appartement apparaissent ici, avec leur date et leur montant prévu.',

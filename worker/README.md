@@ -38,6 +38,19 @@ wrangler secret put EMAIL_FROM --env=""     # e.g. Cuota <noreply@yourdomain.com
 
 Without them nothing is sent and the link is never logged. `EMAIL_MODE=log` (in `.dev.vars.local`) prints the email to the console for local development.
 
+### Turnstile (web sign-in, sign-up, password reset)
+
+The browser app sends a Cloudflare Turnstile token (`x-captcha-response`); the Worker verifies it with Better Auth's captcha plugin. Native requests (`origin: costospiso://`) are never challenged and stay on the `AUTH_LIMITER` rate limit. Off until the secret exists:
+
+```
+# 1) Create the Turnstile widget in the Cloudflare dashboard (hostnames: app-cuota.devalv.com, costos-piso.bryalv77.workers.dev)
+#    Site key    -> EXPO_PUBLIC_TURNSTILE_SITE_KEY in .env/CI, then deploy the web app (pnpm deploy:web) first
+#    Secret key  -> Worker secret:
+cd worker && wrangler secret put TURNSTILE_SECRET_KEY --env=""
+```
+
+Order matters: once the secret is set, web builds without the site key are rejected with 400 `MISSING_RESPONSE`.
+
 ## Telegram assistant
 
 A Telegram chat linked to a user can send bills (PDF/photo) and ask about spending. A Workers AI model (`@cf/google/gemma-4-26b-a4b-it`: vision + function calling, free daily allocation, no API key) calls the same tools as `mcp/` (`src/assistant.ts`, `src/assistantApi.ts`, `src/telegram.ts`). PDFs are turned into text with `env.AI.toMarkdown` (a scanned PDF has no text: the bot asks for a photo). Without the secrets below the routes simply answer 401/503.

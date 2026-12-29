@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { localModeAllowed } from '@/lib/appMode';
 import { createSubscribers } from '@/lib/subscribers';
 
 /**
@@ -22,6 +23,16 @@ function setPending(value: boolean) {
 
 /** Reads the persisted flag once at startup (before the first render, like `loadAppMode`). */
 export async function loadPendingSync(): Promise<void> {
+  if (!localModeAllowed()) {
+    // The web has no local mode: drop a flag left behind by an old local-mode visit so login goes straight to the app.
+    pending = false;
+    try {
+      await AsyncStorage.removeItem(KEY);
+    } catch {
+      /* ignore */
+    }
+    return;
+  }
   try {
     pending = (await AsyncStorage.getItem(KEY)) === '1';
   } catch {
@@ -31,6 +42,7 @@ export async function loadPendingSync(): Promise<void> {
 
 /** Called when the user taps "Log in" from local mode. */
 export async function markPendingSync(): Promise<void> {
+  if (!localModeAllowed()) return;
   setPending(true);
   try {
     await AsyncStorage.setItem(KEY, '1');

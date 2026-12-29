@@ -21,6 +21,10 @@ export function authErrorKey(error: unknown): TranslationKey {
     case 'TOO_MANY_REQUESTS': // the Worker's per-IP limit on sign-in, sign-up and password reset
     case 'http_429':
       return 'auth.tooManyAttempts';
+    case 'MISSING_RESPONSE': // Better Auth captcha plugin: no Turnstile token sent
+    case 'VERIFICATION_FAILED': // Better Auth captcha plugin: Cloudflare rejected the token
+    case 'CAPTCHA_ERROR': // the widget failed to load or timed out on the device
+      return 'auth.captchaFailed';
     case 'INVALID_TOKEN': // reset link expired, used or tampered with
       return 'account.resetLinkInvalid';
     default:

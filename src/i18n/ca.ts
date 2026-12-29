@@ -15,7 +15,7 @@ export const ca: DeepPartial<Messages> = {
     name: 'Nom', forgot: 'Has oblidat la contrasenya?', reset: 'Envia l’enllaç', resetSent: 'T’hem enviat un correu per restablir-la.',
     signOut: 'Tanca la sessió',
     invalidEmail: 'Correu no vàlid', shortPassword: 'Mínim 6 caràcters', nameRequired: 'Introdueix el teu nom',
-    wrongCredentials: 'Correu o contrasenya incorrectes', tooManyAttempts: 'Massa intents. Espera un minut i torna-ho a provar.', emailInUse: 'Aquest correu ja està registrat',
+    wrongCredentials: 'Correu o contrasenya incorrectes', tooManyAttempts: 'Massa intents. Espera un minut i torna-ho a provar.', captchaFailed: 'No hem pogut verificar que no ets un robot. Torna-ho a provar.', emailInUse: 'Aquest correu ja està registrat',
     noAccount: 'No tens compte?', haveAccount: 'Ja tens compte?',
     useLocal: 'Fer servir sense compte (només en aquest dispositiu)', localNoticeTitle: 'Les teves dades només són en aquest dispositiu', localNoticeBody: 'Si perds el dispositiu o desinstal·les l\'app, les teves dades es perden per sempre, tret que n\'hagis exportat una còpia.',
   },
@@ -29,6 +29,7 @@ export const ca: DeepPartial<Messages> = {
   },
   tour: {
     next: 'Següent', skip: 'Omet',
+    totalTitle: 'Total del mes', upcomingTitle: 'Propers cobraments', addBillTitle: 'Afegir factura', openCategories: 'Configura les categories',
     total: 'Això és el que porta gastat el pis aquest mes, comparat amb l’anterior.',
     upcomingAdmin: 'Comença aquí: a Pis → Categories de despeses, afegeix cada factura recurrent (lloguer, llum…) amb el seu import i dates. Els propers càrrecs apareixeran aquí.',
     upcoming: 'Aquí apareixen les properes factures del pis, amb la data i l’import previst.',
