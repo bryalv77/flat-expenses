@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { useMemo, useRef, useState } from 'react';
+import { View, type ScrollView } from 'react-native';
 
 import { DonutChart } from '@/components/charts';
 import { Avatar, Button, Card, EmptyState, ListRow, Screen, Section, Skeleton, Text } from '@/components/ui';
@@ -17,7 +17,7 @@ import { useMe } from '@/features/profile/hooks';
 import { categoryBreakdown, computeDelta, filterBills, sumCents } from '@/features/reports';
 import { describeSchedule } from '@/features/schedule/occurrences';
 import { getSmartUpcoming } from '@/features/schedule/smartUpcoming';
-import { AttachStep, HOME_TOUR, StartHomeTour } from '@/features/tour/HomeTour';
+import { HomeTour } from '@/features/tour/HomeTour';
 import { useT } from '@/i18n';
 import { addMonthsToKey, monthEnd, monthKey, monthStart, todayISO } from '@/lib/dates';
 import { formatDate, formatMoney, formatMonth, formatPercent } from '@/lib/format';
@@ -37,6 +37,11 @@ export default function HomeScreen() {
   const { data: categories = [] } = useCategories(house?.id);
   const [refreshing, setRefreshing] = useState(false);
   const backup = useBackupActions();
+  const scrollRef = useRef<ScrollView>(null);
+  const contentRef = useRef<View>(null);
+  const totalRef = useRef<View>(null);
+  const upcomingRef = useRef<View>(null);
+  const addBillRef = useRef<View>(null);
 
   const today = todayISO();
   const month = monthKey(today);
@@ -86,8 +91,16 @@ export default function HomeScreen() {
   const statusColor = view?.balance.status === 'INSUFFICIENT' ? 'red' : 'green';
 
   return (
-    <Screen title={t('tabs.home')} refreshing={refreshing} onRefresh={onRefresh}>
-      <StartHomeTour ready={!!view && !billsLoading} />
+    <Screen title={t('tabs.home')} refreshing={refreshing} onRefresh={onRefresh} scrollRef={scrollRef} contentRef={contentRef}>
+      <HomeTour
+        ready={!!view && !billsLoading}
+        isAdmin={isAdmin}
+        scrollRef={scrollRef}
+        contentRef={contentRef}
+        totalRef={totalRef}
+        upcomingRef={upcomingRef}
+        addBillRef={addBillRef}
+      />
       <View style={{ gap: spacing.lg }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
           <Avatar name={name} uri={avatarUrl ?? undefined} size={48} />
@@ -102,7 +115,7 @@ export default function HomeScreen() {
         {!view || billsLoading ? (
           <Skeleton height={140} radius={16} />
         ) : (
-          <AttachStep index={HOME_TOUR.TOTAL} fill>
+          <View ref={totalRef} collapsable={false}>
             <Card>
               <Text variant="footnote" color="secondaryLabel">{t('hub.monthTotal')}</Text>
               <Text variant="largeTitle">{formatMoney(view.total, locale)}</Text>
@@ -114,7 +127,7 @@ export default function HomeScreen() {
                 <Text variant="subhead" color="secondaryLabel">{t('hub.noData')}</Text>
               )}
             </Card>
-          </AttachStep>
+          </View>
         )}
 
         {view ? (
@@ -209,7 +222,7 @@ export default function HomeScreen() {
           </Card>
         ) : null}
 
-        <AttachStep index={HOME_TOUR.UPCOMING} fill>
+        <View ref={upcomingRef} collapsable={false}>
           <Section header={t('home.upcoming')}>
             {view && view.upcoming.length > 0 ? (
               view.upcoming.map((u) => {
@@ -231,12 +244,12 @@ export default function HomeScreen() {
               <ListRow title={t('home.noUpcoming')} />
             )}
           </Section>
-        </AttachStep>
+        </View>
 
         {isAdmin ? (
-          <AttachStep index={HOME_TOUR.ADD_BILL} fill>
+          <View ref={addBillRef} collapsable={false}>
             <Button title={t('home.addBill')} icon="plus" onPress={() => router.push('/bills/new')} />
-          </AttachStep>
+          </View>
         ) : null}
       </View>
     </Screen>

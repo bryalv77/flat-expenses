@@ -1,5 +1,5 @@
-import { type ReactNode } from 'react';
-import { RefreshControl, StyleSheet, View } from 'react-native';
+import { type ReactNode, type RefObject } from 'react';
+import { RefreshControl, type ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -17,6 +17,10 @@ export interface ScreenProps<T = unknown> {
   onRefresh?: () => void;
   /** Long lists: rows rendered lazily (virtualized) after `children`, each in the content column. */
   list?: { data: readonly T[]; keyExtractor: (item: T) => string; renderItem: (item: T) => ReactNode };
+  /** Scroll container ref, for screens that scroll programmatically (the Overview tour). */
+  scrollRef?: RefObject<ScrollView | null>;
+  /** Content column ref, for measuring children in content coordinates. */
+  contentRef?: RefObject<View | null>;
 }
 
 export function Screen<T>({
@@ -27,6 +31,8 @@ export function Screen<T>({
   refreshing,
   onRefresh,
   list,
+  scrollRef,
+  contentRef,
 }: ScreenProps<T>) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -41,7 +47,7 @@ export function Screen<T>({
   ) : undefined;
 
   const inner = (
-    <View style={[styles.column, { paddingBottom: insets.bottom + spacing.xxl }]}>
+    <View ref={contentRef} collapsable={false} style={[styles.column, { paddingBottom: insets.bottom + spacing.xxl }]}>
       {title ? <LargeTitle title={title} right={headerRight} /> : null}
       {children}
     </View>
@@ -70,6 +76,7 @@ export function Screen<T>({
         />
       ) : scroll ? (
         <Animated.ScrollView
+          ref={scrollRef}
           onScroll={onScroll}
           scrollEventThrottle={16}
           contentInsetAdjustmentBehavior="never"

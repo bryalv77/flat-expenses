@@ -1,7 +1,8 @@
 import { expect, test as base, type Locator, type Page } from '@playwright/test';
 
 /** Every test fails on uncaught page errors, which is what surfaced the `localApi.then` NotImplementedError. */
-export const test = base.extend<{ errors: string[] }>({
+export const test = base.extend<{ errors: string[]; skipTour: boolean; _setupTour: void }>({
+  skipTour: [true, { option: true }],
   errors: [
     async ({ page }, use) => {
       const errors: string[] = [];
@@ -11,6 +12,24 @@ export const test = base.extend<{ errors: string[] }>({
       });
       await use(errors);
       expect(errors, 'uncaught page errors').toEqual([]);
+    },
+    { auto: true },
+  ],
+  // Most tests start from a fresh flat: mark the first-run tour as seen so its modal does not cover the screen.
+  _setupTour: [
+    async ({ page, skipTour }, use) => {
+      if (skipTour) {
+        await page.addInitScript(() => {
+          try {
+            if (!localStorage.getItem('costos-piso-ui')) {
+              localStorage.setItem('costos-piso-ui', JSON.stringify({ state: { tourSeen: true }, version: 1 }));
+            }
+          } catch {
+            // localStorage is unavailable before an origin exists
+          }
+        });
+      }
+      await use();
     },
     { auto: true },
   ],
