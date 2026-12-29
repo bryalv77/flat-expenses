@@ -20,15 +20,17 @@ declare global {
 }
 
 const fail = () => Object.assign(new Error(CAPTCHA_ERROR), { code: CAPTCHA_ERROR });
+const TOKEN_TIMEOUT_MS = 15_000;
 
 let loading: Promise<TurnstileApi> | null = null;
 let widget: { id: string; api: TurnstileApi } | null = null;
-let waiting: { resolve: (token: string) => void; reject: (error: Error) => void } | null = null;
+let waiting: { resolve: (token: string) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> } | null = null;
 
 function settle(token: string | null) {
   const w = waiting;
   waiting = null;
   if (!w) return;
+  clearTimeout(w.timer);
   if (token) w.resolve(token);
   else w.reject(fail());
 }
@@ -83,7 +85,8 @@ export async function getCaptchaToken(): Promise<string | undefined> {
   }
   const id = ensureWidget(api);
   return new Promise<string>((resolve, reject) => {
-    waiting = { resolve, reject };
+    const timer = setTimeout(() => settle(null), TOKEN_TIMEOUT_MS);
+    waiting = { resolve, reject, timer };
     api.reset(id);
     api.execute(id);
   });
