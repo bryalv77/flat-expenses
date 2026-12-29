@@ -9,7 +9,9 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, rmSync } from 'node:fs';
 
 // Inlined at bundle time and overriding .env: a deploy must never ship a build pointing anywhere else.
-const PROD_ENV = { EXPO_PUBLIC_API_URL: 'https://api-cuota.devalv.com', EXPO_PUBLIC_WEB_URL: 'https://app-cuota.devalv.com' };
+// The Turnstile site key is public (not the secret): pin it so a deploy without env vars keeps web sign-in working.
+const TURNSTILE_SITE_KEY = '0x4AAAAAAHH2ZUxXvqGOW1Tt';
+const PROD_ENV = { EXPO_PUBLIC_API_URL: 'https://api-cuota.devalv.com', EXPO_PUBLIC_WEB_URL: 'https://app-cuota.devalv.com', EXPO_PUBLIC_TURNSTILE_SITE_KEY: TURNSTILE_SITE_KEY };
 
 const run = (cmd, args, extraEnv = {}) => {
   console.log(`\n$ ${cmd} ${args.join(' ')}`);
@@ -26,6 +28,10 @@ const webJsDir = 'dist/_expo/static/js/web';
 const bundle = readdirSync(webJsDir).filter((f) => f.startsWith('entry-') && f.endsWith('.js'));
 if (!bundle.some((f) => readFileSync(`${webJsDir}/${f}`, 'utf8').includes(PROD_ENV.EXPO_PUBLIC_API_URL))) {
   console.error('\n✖ The exported bundle does not contain the API URL; refusing to deploy a build that cannot reach the API.');
+  process.exit(1);
+}
+if (!bundle.some((f) => readFileSync(`${webJsDir}/${f}`, 'utf8').includes(TURNSTILE_SITE_KEY))) {
+  console.error('\n✖ The exported bundle does not contain the Turnstile site key; refusing to deploy a build where web sign-in cannot pass the captcha.');
   process.exit(1);
 }
 
