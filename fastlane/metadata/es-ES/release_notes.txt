@@ -1,1 +1,5 @@
-Primera versión en el App Store.
+Nuevo diseño monocromo, más limpio y coherente.
+Asistente en Telegram: añade facturas desde el chat y pregunta cuánto habéis gastado.
+Tour guiado renovado en Resumen para empezar en tres pasos.
+Búsqueda e informes más rápidos, y copia de seguridad más robusta.
+La web ya requiere iniciar sesión para mantener tus datos sincronizados.

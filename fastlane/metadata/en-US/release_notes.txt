@@ -1,1 +1,5 @@
-First App Store release.
+Fresh, cleaner monochrome design.
+Telegram assistant: add bills from chat and ask how much you spent.
+Renovated guided tour on Overview to get started in three steps.
+Faster search and reports, more robust backups.
+The web app now requires signing in to keep your data synced.
