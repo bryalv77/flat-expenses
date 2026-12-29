@@ -17,6 +17,8 @@ export interface ChipProps {
 export function Chip({ label, selected, onPress, icon, color }: ChipProps) {
   const { colors } = useTheme();
   const accent = color ?? colors.tint;
+  // White always reads on a user-picked category color; the black/white primary uses its own foreground.
+  const onAccent = color ? '#FFFFFF' : colors.tintOnFilled;
   return (
     <Pressable
       accessibilityRole="button"
@@ -33,11 +35,13 @@ export function Chip({ label, selected, onPress, icon, color }: ChipProps) {
         gap: spacing.xs,
         paddingHorizontal: spacing.md,
         borderRadius: 999,
-        backgroundColor: selected ? accent : colors.secondaryFill,
+        borderWidth: 1,
+        borderColor: selected ? accent : colors.separator,
+        backgroundColor: selected ? accent : colors.grouped,
       }}
     >
-      {icon ? <Icon name={icon} size={14} color={selected ? colors.tintOnFilled : accent} /> : null}
-      <Text variant="subhead" style={{ color: selected ? colors.tintOnFilled : colors.label, fontWeight: selected ? '600' : '400' }}>
+      {icon ? <Icon name={icon} size={14} color={selected ? onAccent : accent} /> : null}
+      <Text variant="subhead" style={{ color: selected ? onAccent : colors.label, fontWeight: '500' }}>
         {label}
       </Text>
     </Pressable>

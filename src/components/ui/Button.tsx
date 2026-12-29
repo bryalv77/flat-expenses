@@ -21,8 +21,9 @@ export interface ButtonProps {
 export function Button({ title, onPress, variant = 'filled', destructive, loading, disabled, icon, fullWidth = true, style }: ButtonProps) {
   const { colors } = useTheme();
   const base = destructive ? colors.red : colors.tint;
-  const bg = variant === 'filled' ? base : variant === 'tinted' ? `${base}26` : 'transparent';
-  const fg = variant === 'filled' ? colors.tintOnFilled : base;
+  // filled = primary, tinted = secondary (muted fill with a border; red-tinted when destructive), plain = ghost.
+  const bg = variant === 'filled' ? base : variant === 'tinted' ? (destructive ? `${colors.red}26` : colors.secondaryFill) : 'transparent';
+  const fg = variant === 'filled' ? colors.tintOnFilled : variant === 'tinted' && !destructive ? colors.label : base;
   const inactive = disabled || loading;
 
   return (
@@ -36,6 +37,7 @@ export function Button({ title, onPress, variant = 'filled', destructive, loadin
       }}
       style={({ pressed }) => [
         styles.base,
+        variant === 'tinted' && !destructive && { borderWidth: 1, borderColor: colors.separator },
         { backgroundColor: bg, opacity: inactive ? 0.45 : pressed ? 0.7 : 1, alignSelf: fullWidth ? 'stretch' : 'flex-start' },
         variant === 'plain' && { paddingHorizontal: spacing.sm },
         style,
@@ -45,8 +47,8 @@ export function Button({ title, onPress, variant = 'filled', destructive, loadin
         <ActivityIndicator color={fg} />
       ) : (
         <>
-          {icon ? <Icon name={icon} size={18} color={fg} /> : null}
-          <Text variant="headline" style={{ color: fg }}>
+          {icon ? <Icon name={icon} size={16} color={fg} /> : null}
+          <Text variant="subhead" style={{ color: fg, fontWeight: '500' }}>
             {title}
           </Text>
         </>
@@ -56,5 +58,5 @@ export function Button({ title, onPress, variant = 'filled', destructive, loadin
 }
 
 const styles = StyleSheet.create({
-  base: { minHeight: MIN_TOUCH + 6, borderRadius: radii.md, paddingHorizontal: spacing.xl, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
+  base: { minHeight: MIN_TOUCH, borderRadius: radii.md, paddingHorizontal: spacing.lg, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
 });

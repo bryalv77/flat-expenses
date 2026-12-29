@@ -24,7 +24,7 @@ export function Badge({ label, tone = 'neutral', icon, color, small }: { label: 
       }}
     >
       {icon ? <Icon name={icon} size={12} color={base} /> : null}
-      <Text variant="caption" style={{ color: base, fontWeight: '600', ...(small ? { fontSize: 10, lineHeight: 14 } : null) }}>
+      <Text variant="caption" style={{ color: base, fontWeight: '500', ...(small ? { fontSize: 10, lineHeight: 14 } : null) }}>
         {label}
       </Text>
     </View>

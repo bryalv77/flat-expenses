@@ -95,7 +95,7 @@ export function FilePickerField({ value, onChange, label, error, imageOnly }: Fi
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={() => setSheet(true)}
-        style={[styles.box, { backgroundColor: colors.grouped, borderColor: error ? colors.red : 'transparent' }]}
+        style={[styles.box, { backgroundColor: colors.grouped, borderColor: error ? colors.red : colors.separator }]}
       >
         {value ? (
           <>
@@ -140,6 +140,6 @@ export function FilePickerField({ value, onChange, label, error, imageOnly }: Fi
 }
 
 const styles = StyleSheet.create({
-  box: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, borderRadius: radii.md, borderWidth: 1.5, padding: spacing.md, minHeight: MIN_TOUCH + 12 },
+  box: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, borderRadius: radii.md, borderWidth: 1, padding: spacing.md, minHeight: MIN_TOUCH + 12 },
   thumb: { width: 48, height: 48, borderRadius: radii.sm - 2 },
 });

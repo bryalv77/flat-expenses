@@ -48,7 +48,8 @@ export const TextField = forwardRef<TextInput, TextFieldProps>(function TextFiel
       <View
         style={[
           styles.box,
-          { backgroundColor: colors.grouped, borderColor: error ? colors.red : focused ? colors.tint : 'transparent' },
+          // `inline` is a settings row inside a Section (already bordered), so it stays seamless.
+          { backgroundColor: colors.grouped, borderColor: error ? colors.red : focused ? colors.label : inline ? 'transparent' : colors.separator },
           inline && styles.inlineBox,
         ]}
       >
@@ -73,10 +74,10 @@ export const TextField = forwardRef<TextInput, TextFieldProps>(function TextFiel
 });
 
 const styles = StyleSheet.create({
-  box: { borderRadius: radii.md, borderWidth: 1.5, paddingHorizontal: spacing.lg, paddingTop: spacing.sm, minHeight: MIN_TOUCH + 12 },
+  box: { borderRadius: radii.md, borderWidth: 1, paddingHorizontal: spacing.lg, paddingTop: spacing.sm, minHeight: MIN_TOUCH + 12 },
   inlineBox: { flexDirection: 'row', alignItems: 'center', paddingTop: 0 },
   label: { marginBottom: 0 },
   inlineLabel: { marginRight: spacing.md },
-  input: { fontSize: 17, minHeight: MIN_TOUCH - 8, paddingVertical: spacing.xs, flex: 1 },
+  input: { fontSize: 16, minHeight: MIN_TOUCH - 8, paddingVertical: spacing.xs, flex: 1 },
   msg: { marginTop: spacing.xs, marginHorizontal: spacing.lg },
 });

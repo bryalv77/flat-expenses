@@ -14,7 +14,7 @@ export interface SegmentedControlProps<T extends string> {
 export function SegmentedControl<T extends string>({ options, value, onChange }: SegmentedControlProps<T>) {
   const { colors, scheme } = useTheme();
   return (
-    <View style={[styles.track, { backgroundColor: scheme === 'dark' ? colors.grouped : '#7676801F' }]} accessibilityRole="tablist">
+    <View style={[styles.track, { backgroundColor: colors.secondaryFill }]} accessibilityRole="tablist">
       {options.map((o) => {
         const selected = o.value === value;
         return (
@@ -28,9 +28,9 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
                 onChange(o.value);
               }
             }}
-            style={[styles.seg, selected && { backgroundColor: scheme === 'dark' ? colors.elevated : '#FFFFFF', boxShadow: '0 1px 3px rgba(0,0,0,0.12)' }]}
+            style={[styles.seg, selected && { backgroundColor: scheme === 'dark' ? colors.elevated : colors.grouped, borderWidth: 1, borderColor: colors.separator }]}
           >
-            <Text variant="subhead" style={{ fontWeight: selected ? '600' : '400' }} numberOfLines={1}>
+            <Text variant="subhead" style={{ fontWeight: '500', color: selected ? colors.label : colors.secondaryLabel }} numberOfLines={1}>
               {o.label}
             </Text>
           </Pressable>
@@ -41,6 +41,6 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
 }
 
 const styles = StyleSheet.create({
-  track: { flexDirection: 'row', borderRadius: radii.sm - 2, padding: 2 },
-  seg: { flex: 1, minHeight: MIN_TOUCH - 12, alignItems: 'center', justifyContent: 'center', borderRadius: radii.sm - 4, paddingHorizontal: spacing.sm },
+  track: { flexDirection: 'row', borderRadius: radii.sm, padding: 2 },
+  seg: { flex: 1, minHeight: MIN_TOUCH - 12, alignItems: 'center', justifyContent: 'center', borderRadius: radii.sm - 2, paddingHorizontal: spacing.sm },
 });

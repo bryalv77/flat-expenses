@@ -68,7 +68,7 @@ export function DatePickerField({ value, onChange, label, error, clearable }: Da
             onChange: (e: { target: { value: string } }) => onChange(e.target.value || null),
             style: {
               fontFamily,
-              fontSize: 17,
+              fontSize: 16,
               color: colors.label,
               background: 'transparent',
               border: 'none',
@@ -133,7 +133,7 @@ export function DatePickerField({ value, onChange, label, error, clearable }: Da
 }
 
 const styles = StyleSheet.create({
-  box: { borderRadius: radii.md, borderWidth: 1.5, paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xs, minHeight: MIN_TOUCH + 12 },
+  box: { borderRadius: radii.md, borderWidth: 1, paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xs, minHeight: MIN_TOUCH + 12 },
   valueRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: MIN_TOUCH - 8 },
   msg: { marginTop: spacing.xs, marginHorizontal: spacing.lg },
 });

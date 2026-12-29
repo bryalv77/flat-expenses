@@ -50,7 +50,7 @@ export function CategoryForm({ initial, submitLabel, onSubmit }: Props) {
     defaultValues: {
       name: initial?.baseName ?? initial?.name ?? '',
       icon: initial?.icon ?? 'home',
-      color: initial?.color ?? '#007AFF',
+      color: initial?.color ?? '#8E8E93',
       amountType: initial?.amountType ?? 'VARIABLE',
       expectedAmountCents: initial?.expectedAmountCents ?? null,
       intervalCount: initial?.intervalCount ?? 1,

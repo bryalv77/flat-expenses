@@ -50,7 +50,8 @@ export function ListRow({ title, subtitle, value, icon, iconColor, leading, trai
     >
       {leading ?? (icon ? (
         <View style={[styles.bubble, { backgroundColor: iconColor ?? colors.tint }]}>
-          <Icon name={icon} size={18} color="#FFFFFF" />
+          {/* White always reads on a user-picked category color; the black/white primary uses its own foreground. */}
+          <Icon name={icon} size={18} color={iconColor ? '#FFFFFF' : colors.tintOnFilled} />
         </View>
       ) : null)}
       <View style={styles.texts}>
@@ -109,7 +110,7 @@ export function ListRow({ title, subtitle, value, icon, iconColor, leading, trai
 
 const styles = StyleSheet.create({
   row: { minHeight: MIN_TOUCH + 4, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  bubble: { width: 30, height: 30, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
+  bubble: { width: 30, height: 30, borderRadius: radii.sm, alignItems: 'center', justifyContent: 'center' },
   texts: { flex: 1, justifyContent: 'center' },
   meta: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 3 },
   value: { maxWidth: '45%', textAlign: 'right' },

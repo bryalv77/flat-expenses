@@ -5,16 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cuota — los gastos del piso, sin dramas</title>
 <meta name="description" content="Facturas, quién debe qué y un año de informes para tu piso. Funciona sin conexión en un solo móvil o compartida con todo el piso.">
-<meta name="theme-color" content="#F4F1EA">
+<meta name="theme-color" content="#F7F8F8">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{
-  --paper:#F4F1EA; --paper-2:#EBE6DA; --ink:#14161A; --ink-2:#4B4F57; --line:rgba(20,22,26,.12);
-  --blue:#0A6CF0; --blue-ink:#0753BC; --amber:#FF9500; --violet:#5856D6; --green:#1F9D4A;
-  --r:28px; --ease:cubic-bezier(.22,1,.36,1);
+  --paper:#F7F8F8; --paper-2:#F3F4F5; --ink:#0A0A0A; --ink-2:#6F6E77; --ink-3:#3A3D44; --line:#E6E6E6;
+  --r:12px; --ease:cubic-bezier(.22,1,.36,1);
   --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; --body:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
@@ -28,9 +27,8 @@ h1{font-size:clamp(2.9rem,12.5vw,6.6rem)}
 h2{font-size:clamp(2.1rem,8vw,4rem)}
 h3{font-size:1.4rem;letter-spacing:-.02em;line-height:1.15}
 p{text-wrap:pretty}
-.eyebrow{font:600 .8rem/1 var(--body);letter-spacing:.02em;color:var(--blue-ink);display:flex;align-items:center;gap:.6rem;margin-bottom:1.1rem}
-.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.eyebrow{font:500 .85rem/1.2 var(--body);color:var(--ink-2);margin-bottom:1.1rem}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
 
 /* nav */
 nav{position:fixed;inset:0 0 auto;z-index:50;padding:max(12px,env(safe-area-inset-top)) 0 12px;transition:background .3s,box-shadow .3s}
@@ -38,43 +36,42 @@ nav.stuck{background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-fi
 nav .wrap{display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:.6rem;font:700 1.05rem var(--display);text-decoration:none;letter-spacing:-.02em}
 .brand img{width:34px;height:34px;border-radius:9px}
-.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:0 1.4rem;border-radius:999px;background:var(--ink);color:var(--paper);font:600 1rem var(--body);text-decoration:none;transition:transform .35s var(--ease),background .2s}
-.btn:hover{transform:translateY(-2px);background:var(--blue-ink)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 1.2rem;border:1px solid transparent;border-radius:8px;background:var(--ink);color:#fff;font:500 .95rem var(--body);text-decoration:none;transition:transform .35s var(--ease),background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--ink-3)}
 .btn:active{transform:scale(.97)}
-.btn.blue{background:var(--blue)} .btn.blue:hover{background:var(--blue-ink)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)} .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)} .btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 nav .btn{min-height:42px;padding:0 1.1rem;font-size:.92rem}
 .navr{display:flex;align-items:center;gap:.6rem}
-.lang{min-height:42px;min-width:46px;padding:0 .8rem;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 .85rem var(--body);cursor:pointer;transition:background .2s,color .2s}
-.lang:hover{background:var(--ink);color:var(--paper)}
+.lang{min-height:42px;min-width:46px;padding:0 .8rem;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 .85rem var(--body);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.lang:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 /* hero */
 .hero{padding:112px 0 72px;position:relative}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
 .hero h1 .l>span{display:block;transform:translateY(105%);animation:rise 1s var(--ease) forwards}
 .hero h1 .l:nth-child(2)>span{animation-delay:.12s}
-.hero h1 em{font-style:normal;color:var(--blue);position:relative;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--ink);position:relative;white-space:nowrap}
 .hero h1 em svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.28em;overflow:visible}
-.hero h1 em path{stroke:var(--amber);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s .9s var(--ease) forwards}
+.hero h1 em path{stroke:var(--ink);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s .9s var(--ease) forwards}
 @keyframes rise{to{transform:none}} @keyframes draw{to{stroke-dashoffset:0}}
 .hero .lede{max-width:30rem;margin:1.6rem 0 2rem;font-size:1.2rem;color:var(--ink-2);opacity:0;animation:fade .9s .35s var(--ease) forwards}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem;opacity:0;animation:fade .9s .5s var(--ease) forwards}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .stage{position:relative;margin-top:3.5rem;display:grid;place-items:center;min-height:620px}
-.stage::before{content:"";position:absolute;width:min(560px,100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#CFE1FF 0,#CFE1FF00 72%);transform:translateY(8%)}
-.phone{--w:min(300px,78vw);width:var(--w);border-radius:calc(var(--w)*.15);background:#0B0C0F;padding:calc(var(--w)*.032);box-shadow:0 0 0 1.5px #2A2D33 inset,0 50px 80px -30px rgba(10,40,100,.45),0 18px 30px -18px rgba(0,0,0,.4);position:relative;will-change:transform}
+.phone{--w:min(300px,78vw);width:var(--w);border-radius:calc(var(--w)*.15);background:#0B0C0F;padding:calc(var(--w)*.032);box-shadow:0 0 0 1.5px #2A2D33 inset,0 50px 80px -30px rgba(0,0,0,.35),0 18px 30px -18px rgba(0,0,0,.4);position:relative;will-change:transform}
 .phone .scr{width:100%;aspect-ratio:1170/2640;border-radius:calc(var(--w)*.12);overflow:hidden;position:relative;background:#F9F9F9}
 .phone .scr img{position:absolute;inset:0 0 auto;width:100%;height:auto}
 .phone .scr::after{content:"";position:absolute;bottom:calc(var(--w)*.022);left:50%;width:34%;height:calc(var(--w)*.014);min-height:3px;border-radius:99px;background:#14161A;opacity:.85;transform:translateX(-50%)}
 .phone::after{content:"";position:absolute;top:calc(var(--w)*.055);left:50%;width:30%;height:calc(var(--w)*.075);background:#0B0C0F;border-radius:99px;transform:translateX(-50%)}
 .hero .phone{animation:float 6s ease-in-out infinite;transform:rotate(-3deg)}
 @keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
-.chip{position:absolute;display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem .7rem .7rem;background:#fff;border-radius:18px;box-shadow:0 18px 40px -18px rgba(20,30,60,.35);font:600 .95rem var(--body);opacity:0;animation:pop .8s var(--ease) forwards}
-.chip i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-style:normal;color:#fff;font-size:1.1rem}
+.chip{position:absolute;display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem .7rem .7rem;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px -18px rgba(0,0,0,.25);font:500 .9rem var(--body);opacity:0;animation:pop .8s var(--ease) forwards}
+.chip i{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font-style:normal;color:#fff;background:var(--ink)}
+.chip svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .chip small{display:block;font:400 .75rem var(--body);color:var(--ink-2)}
-.chip.a{left:0;top:18%;animation-delay:1.2s}.chip.a i{background:var(--amber)}
-.chip.b{right:0;top:48%;animation-delay:1.5s}.chip.b i{background:var(--green)}
-.chip.c{left:2%;bottom:12%;animation-delay:1.8s}.chip.c i{background:var(--violet)}
+.chip.a{left:0;top:18%;animation-delay:1.2s}
+.chip.b{right:0;top:48%;animation-delay:1.5s}
+.chip.c{left:2%;bottom:12%;animation-delay:1.8s}
 @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
 .chip{animation-fill-mode:forwards}
 .chip.a,.chip.b,.chip.c{--d:0s}
@@ -86,7 +83,7 @@ nav .btn{min-height:42px;padding:0 1.1rem;font-size:.92rem}
 .ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--paper-2);padding:1.1rem 0}
 .ticker .row{display:flex;gap:3rem;width:max-content;animation:slide 38s linear infinite;font:700 1.5rem var(--display);letter-spacing:-.02em}
 .ticker .row span{display:flex;align-items:center;gap:3rem;white-space:nowrap}
-.ticker .row span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--amber)}
+.ticker .row span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 section{padding:96px 0}
@@ -97,11 +94,10 @@ section{padding:96px 0}
 .split{display:grid;gap:2.5rem}
 .split .cap{color:var(--ink-2);max-width:30rem;margin-top:1.1rem;font-size:1.08rem}
 .modes{display:grid;gap:.85rem;margin-top:1.8rem}
-.mode{display:flex;gap:1rem;align-items:flex-start;padding:1.15rem 1.25rem;background:#fff;border-radius:20px;box-shadow:0 12px 30px -22px rgba(20,30,60,.28);opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.mode{display:flex;gap:1rem;align-items:flex-start;padding:1.15rem 1.25rem;background:#fff;border:1px solid var(--line);border-radius:var(--r);opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .in .mode{opacity:1;transform:none}
 .mode:nth-child(2){transition-delay:.12s}
-.mode i{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-style:normal;font:700 1.35rem var(--display);color:#fff;background:var(--blue)}
-.mode.fixed i{background:var(--green)}
+.mode i{flex:none;width:44px;height:44px;border-radius:8px;display:grid;place-items:center;font-style:normal;font:700 1.35rem var(--display);color:#fff;background:var(--ink)}
 .mode strong{display:block;font:700 1.05rem/1.2 var(--display);letter-spacing:-.015em;margin-bottom:.25rem}
 .mode p{color:var(--ink-2);font-size:.95rem;line-height:1.45}
 .split .phone{margin-inline:auto}
@@ -114,29 +110,29 @@ html[lang=es] h1{font-size:clamp(2.6rem,9.2vw,4.7rem)}
 .steps{position:relative;display:grid;gap:0}
 .step{min-height:46svh;display:flex;flex-direction:column;justify-content:center;padding-block:1.5rem;opacity:.28;transition:opacity .5s}
 .step.on{opacity:1}
-.step .n{font:700 .85rem var(--body);color:var(--amber);margin-bottom:.8rem}
+.step .n{font:500 .85rem var(--body);color:#8A8F98;margin-bottom:.8rem}
 .step h3{font-size:clamp(1.8rem,7vw,2.8rem);margin-bottom:.8rem}
-.step p{color:#B6BAC2;max-width:26rem}
+.step p{color:#8A8F98;max-width:26rem}
 .pin{position:sticky;top:0;height:64svh;padding-top:64px;display:grid;place-items:center;background:var(--ink);box-shadow:0 22px 22px -2px var(--ink);z-index:2;pointer-events:none}
-.pin .phone{--w:min(250px,24svh);box-shadow:0 0 0 1.5px #2A2D33 inset,0 40px 90px -20px rgba(10,108,240,.55)}
+.pin .phone{--w:min(250px,24svh);box-shadow:0 0 0 1.5px #2A2D33 inset,0 40px 90px -20px rgba(0,0,0,.5)}
 .pin .scr img{opacity:0;transition:opacity .5s,transform .8s var(--ease);transform:scale(1.04)}
 .pin .scr img.on{opacity:1;transform:none}
 .scrolly .foot{height:12svh}
 
 /* bento */
 .bento{display:grid;gap:14px;margin-top:2.6rem}
-.card{background:#fff;border-radius:var(--r);padding:1.7rem;position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
-.card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(20,30,60,.35)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.7rem;position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(0,0,0,.25)}
 .card p{color:var(--ink-2);margin-top:.6rem}
-.card.dark{background:var(--ink);color:var(--paper)}.card.dark p{color:#B6BAC2}
-.card.blue{background:var(--blue);color:#fff}.card.blue p{color:#DCE9FF}
+.card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.card.dark p{color:#8A8F98}
+.card.soft{background:var(--paper-2)}.card.soft p{color:var(--ink-2)}
 .card .k{font:800 3.6rem/1 var(--display);letter-spacing:-.04em;margin-bottom:.6rem}
 .card .langs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.1rem}
-.card .langs span{padding:.35rem .8rem;border-radius:99px;background:rgba(255,255,255,.16);font:600 .85rem var(--body)}
-.code{font:700 2.1rem var(--display);letter-spacing:.12em;margin-top:1rem;padding:.7rem 1rem;border:2px dashed var(--line);border-radius:16px;display:inline-block}
+.card .langs span{padding:.35rem .8rem;border-radius:8px;background:#fff;border:1px solid var(--line);font:500 .85rem var(--body)}
+.code{font:700 2.1rem var(--display);letter-spacing:.12em;margin-top:1rem;padding:.7rem 1rem;border:1px dashed var(--ink-2);border-radius:8px;display:inline-block}
 .bars{display:flex;align-items:flex-end;gap:7px;height:96px;margin-top:1.2rem}
-.bars i{flex:1;background:#CFE1FF;border-radius:6px;height:0;transition:height 1s var(--ease)}
-.bars i:last-child{background:var(--blue)}
+.bars i{flex:1;background:var(--line);border-radius:4px;height:0;transition:height 1s var(--ease)}
+.bars i:last-child{background:var(--ink)}
 .in .bars i{height:var(--h)}
 
 /* privacy */
@@ -144,13 +140,13 @@ html[lang=es] h1{font-size:clamp(2.6rem,9.2vw,4.7rem)}
 .privacy .grid{display:grid;gap:2rem}
 .ticks{list-style:none;padding:0;display:grid;gap:.9rem;margin-top:1.4rem}
 .ticks li{display:flex;gap:.8rem;align-items:flex-start}
-.ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/70% no-repeat}
+.ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/70% no-repeat}
 
 /* final */
 .final{text-align:center;padding:110px 0 70px;position:relative;overflow:hidden}
 .final h2{font-size:clamp(2.8rem,12vw,6rem);max-width:12ch;margin:0 auto 1.6rem}
 .final .cta{justify-content:center;animation:none;opacity:1}
-.final .icon{width:96px;height:96px;border-radius:26px;margin:0 auto 1.8rem;box-shadow:0 24px 40px -18px rgba(10,108,240,.55);animation:float 6s ease-in-out infinite}
+.final .icon{width:96px;height:96px;border-radius:26px;margin:0 auto 1.8rem;box-shadow:0 24px 40px -18px rgba(0,0,0,.25);animation:float 6s ease-in-out infinite}
 .note{margin-top:1.4rem;font-size:.9rem;color:var(--ink-2)}
 footer{padding:28px 0 max(28px,env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:.9rem;color:var(--ink-2)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
@@ -184,13 +180,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
     <p class="eyebrow"><span data-i18n="eyebrowHero">Para compañeros de piso</span></p>
     <h1><span class="l"><span><span data-i18n="h1a">Cuentas claras.</span></span></span><span class="l"><span><span data-i18n="h1b">Amistades</span> <em><span data-i18n="h1c">largas.</span><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 70 3, 200 3, 297 11"/></svg></em></span></span></h1>
     <p class="lede"><span data-i18n="lede">Alquiler, luz, internet. Añade cada factura una vez y mira exactamente cuánto debe cada uno, este mes y en todo el año.</span></p>
-    <div class="cta"><a class="btn blue" href="#get"><span data-i18n="cta">Descarga la app</span></a><a class="btn ghost" href="#how"><span data-i18n="see">Mira cómo funciona</span></a></div>
+    <div class="cta"><a class="btn" href="#get"><span data-i18n="cta">Descarga la app</span></a><a class="btn ghost" href="#how"><span data-i18n="see">Mira cómo funciona</span></a></div>
   </div>
   <div class="stage" id="stage">
     <div class="phone" id="heroPhone"><div class="scr"><img src="img/es/overview.webp" data-img="overview" alt="Resumen de Cuota con el total del mes y la parte de cada persona" data-alt="overviewHero" width="390" height="844" fetchpriority="high"></div></div>
-    <div class="chip a"><span class="f" style="display:flex;gap:.7rem;align-items:center"><i>⚡</i><span data-i18n="chipA">Cada factura<small>Fija o variable</small></span></span></div>
-    <div class="chip b"><span class="f" style="display:flex;gap:.7rem;align-items:center"><i>✓</i><span data-i18n="chipB">Tu parte<small>Calculada al momento</small></span></span></div>
-    <div class="chip c"><span class="f" style="display:flex;gap:.7rem;align-items:center"><i>⌁</i><span data-i18n="chipC">Próximos cobros<small>Sin sorpresas</small></span></span></div>
+    <div class="chip a"><span class="f" style="display:flex;gap:.7rem;align-items:center"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></i><span data-i18n="chipA">Cada factura<small>Fija o variable</small></span></span></div>
+    <div class="chip b"><span class="f" style="display:flex;gap:.7rem;align-items:center"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><span data-i18n="chipB">Tu parte<small>Calculada al momento</small></span></span></div>
+    <div class="chip c"><span class="f" style="display:flex;gap:.7rem;align-items:center"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span data-i18n="chipC">Próximos cobros<small>Sin sorpresas</small></span></span></div>
   </div>
 </div></header>
 
@@ -210,16 +206,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
 </div></section>
 
 <section class="scrolly" id="how"><div class="wrap">
-  <p class="eyebrow" style="color:var(--amber)"><span data-i18n="eyebrowHow">Cómo funciona</span></p>
+  <p class="eyebrow" style="color:#8A8F98"><span data-i18n="eyebrowHow">Cómo funciona</span></p>
   <h2><span data-i18n="h2How">De un montón de facturas a un mes tranquilo.</span></h2>
   <div class="steps" id="steps">
     <div class="pin" aria-hidden="true"><div class="phone"><div class="scr" id="pinImgs">
       <img class="on" src="img/es/flat.webp" data-img="flat" alt="" loading="lazy"><img src="img/es/expenses.webp" data-img="expenses" alt="" loading="lazy"><img src="img/es/reports2.webp" data-img="reports2" alt="" loading="lazy"><img src="img/es/overview.webp" data-img="overview" alt="" loading="lazy">
     </div></div></div>
-    <article class="step on"><span class="n">01</span><h3><span data-i18n="s1h">Monta el piso</span></h3><p><span data-i18n="s1p">Ponle nombre, añade a tus compañeros (con o sin cuenta) y elige categorías sugeridas como alquiler, luz e internet.</span></p></article>
-    <article class="step"><span class="n">02</span><h3><span data-i18n="s2h">Apunta cada factura</span></h3><p><span data-i18n="s2p">Elige la categoría, escribe el importe y adjunta la factura. Filtra por mes, categoría o notas cuando necesites encontrar una.</span></p></article>
-    <article class="step"><span class="n">03</span><h3><span data-i18n="s3h">Mira cómo evoluciona el año</span></h3><p><span data-i18n="s3p">Barras mensuales por categoría, estacionalidad, previsiones y exportación a CSV para quien lleve las cuentas del piso.</span></p></article>
-    <article class="step"><span class="n">04</span><h3><span data-i18n="s4h">Ten claro quién debe qué</span></h3><p><span data-i18n="s4p">El resumen siempre muestra el total del mes, tu parte y lo que viene en los próximos 30 días.</span></p></article>
+    <article class="step on"><span class="n">1</span><h3><span data-i18n="s1h">Monta el piso</span></h3><p><span data-i18n="s1p">Ponle nombre, añade a tus compañeros (con o sin cuenta) y elige categorías sugeridas como alquiler, luz e internet.</span></p></article>
+    <article class="step"><span class="n">2</span><h3><span data-i18n="s2h">Apunta cada factura</span></h3><p><span data-i18n="s2p">Elige la categoría, escribe el importe y adjunta la factura. Filtra por mes, categoría o notas cuando necesites encontrar una.</span></p></article>
+    <article class="step"><span class="n">3</span><h3><span data-i18n="s3h">Mira cómo evoluciona el año</span></h3><p><span data-i18n="s3p">Barras mensuales por categoría, estacionalidad, previsiones y exportación a CSV para quien lleve las cuentas del piso.</span></p></article>
+    <article class="step"><span class="n">4</span><h3><span data-i18n="s4h">Ten claro quién debe qué</span></h3><p><span data-i18n="s4p">El resumen siempre muestra el total del mes, tu parte y lo que viene en los próximos 30 días.</span></p></article>
     <div class="foot"></div>
   </div>
 </div></section>
@@ -230,11 +226,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
     <div class="card dark w4 reveal"><div class="k"><span data-i18n="k0">0 cuentas</span></div><h3><span data-i18n="b1h">Empieza al instante</span></h3><p><span data-i18n="b1p">Abre la app y ya estás dentro. Sin registro ni correo. Crea una cuenta más tarde y tu piso se viene contigo.</span></p></div>
     <div class="card w2 reveal" style="--d:.08s"><h3><span data-i18n="b2h">Invita con un código</span></h3><p><span data-i18n="b2p">Comparte un código de 8 caracteres. Tus compañeros entran y ven los gastos.</span></p><div class="code" aria-hidden="true">••••-••••</div></div>
     <div class="card w3 reveal"><h3><span data-i18n="b3h">Un año de un vistazo</span></h3><p><span data-i18n="b3p">Detecta el pico de calefacción del invierno antes de que llegue.</span></p><div class="bars" aria-hidden="true"><i style="--h:76%"></i><i style="--h:84%"></i><i style="--h:68%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:44%"></i><i style="--h:52%"></i><i style="--h:58%"></i><i style="--h:62%"></i><i style="--h:66%"></i><i style="--h:74%"></i><i style="--h:92%"></i></div></div>
-    <div class="card blue w3 reveal" style="--d:.08s"><h3><span data-i18n="b4h">Habla tu idioma</span></h3><p><span data-i18n="b4p">Siete idiomas, elegidos según tu dispositivo.</span></p><div class="langs"><span>Español</span><span>English</span><span>Français</span><span>Deutsch</span><span>Português</span><span>Italiano</span><span>Català</span></div></div>
+    <div class="card soft w3 reveal" style="--d:.08s"><h3><span data-i18n="b4h">Habla tu idioma</span></h3><p><span data-i18n="b4p">Siete idiomas, elegidos según tu dispositivo.</span></p><div class="langs"><span>Español</span><span>English</span><span>Français</span><span>Deutsch</span><span>Português</span><span>Italiano</span><span>Català</span></div></div>
     <div class="card w2 reveal"><h3><span data-i18n="b5h">Facturas adjuntas</span></h3><p><span data-i18n="b5p">Foto o PDF, justo en la factura.</span></p></div>
     <div class="card w2 reveal" style="--d:.08s"><h3><span data-i18n="b6h">Claro y oscuro</span></h3><p><span data-i18n="b6p">Se adapta a tu móvil y se ve nativa en iOS.</span></p></div>
     <div class="card w2 reveal" style="--d:.16s"><h3><span data-i18n="b7h">Exporta a CSV</span></h3><p><span data-i18n="b7p">Llévate tus números donde quieras.</span></p></div>
-    <div class="card blue reveal" style="grid-column:1/-1"><h3><span data-i18n="b8h">Asistente en Telegram</span></h3><p><span data-i18n="b8p">Mándale la foto o el PDF de una factura y la apunta por ti. O pregúntale cuánto habéis gastado.</span></p></div>
+    <div class="card soft reveal" style="grid-column:1/-1"><h3><span data-i18n="b8h">Asistente en Telegram</span></h3><p><span data-i18n="b8p">Mándale la foto o el PDF de una factura y la apunta por ti. O pregúntale cuánto habéis gastado.</span></p></div>
   </div>
 </div></section>
 

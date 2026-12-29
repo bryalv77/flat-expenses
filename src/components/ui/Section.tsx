@@ -19,10 +19,10 @@ export function Section({ header, footer, children }: SectionProps) {
     <View style={styles.wrap}>
       {header ? (
         <Text variant="footnote" color="secondaryLabel" style={styles.header} accessibilityRole="header">
-          {header.toUpperCase()}
+          {header}
         </Text>
       ) : null}
-      <View style={[styles.card, { backgroundColor: colors.grouped }]}>
+      <View style={[styles.card, { backgroundColor: colors.grouped, borderWidth: 1, borderColor: colors.separator }]}>
         {items.map((child, i) => (
           <View key={child.key ?? i}>
             {child}
@@ -41,7 +41,7 @@ export function Section({ header, footer, children }: SectionProps) {
 
 const styles = StyleSheet.create({
   wrap: { marginBottom: spacing.xxl },
-  header: { marginLeft: spacing.lg, marginBottom: spacing.sm },
+  header: { marginLeft: spacing.lg, marginBottom: spacing.sm, fontWeight: '500' },
   footer: { marginHorizontal: spacing.lg, marginTop: spacing.sm },
   card: { borderRadius: radii.md, overflow: 'hidden' },
   sep: { height: StyleSheet.hairlineWidth, marginLeft: spacing.lg },
