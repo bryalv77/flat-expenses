@@ -107,7 +107,7 @@ const UNIT_KEYS: Record<IntervalUnit, PluralKey> = {
 export interface ScheduleDescription {
   interval: string; // "Cada 4 semanas"
   amount: string; // "15,00 €" | "variable"
-  full: string; // "Cada 4 semanas · 15,00 €"
+  full: string; // "Cada 4 semanas, 15,00 €"
 }
 
 export function describeSchedule(
@@ -123,5 +123,5 @@ export function describeSchedule(
     const money = formatMoney(category.expectedAmountCents, locale);
     amount = category.amountType === 'FIXED' ? money : `~${money}`;
   }
-  return { interval, amount, full: `${interval} · ${amount}` };
+  return { interval, amount, full: `${interval}, ${amount}` };
 }

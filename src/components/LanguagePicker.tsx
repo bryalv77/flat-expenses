@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Modal, Pressable, useWindowDimensions, View } from 'react-native';
+import { Modal, Pressable, useWindowDimensions, View, type ViewInstance } from 'react-native';
 
 import { Icon, Text } from '@/components/ui';
 import { LOCALES, useT } from '@/i18n';
@@ -14,7 +14,7 @@ export function LanguagePicker() {
   const locale = useUiStore((s) => s.locale);
   const setLocale = useUiStore((s) => s.setLocale);
   const { width: screenWidth } = useWindowDimensions();
-  const trigger = useRef<View>(null);
+  const trigger = useRef<ViewInstance>(null);
   const [anchor, setAnchor] = useState<{ top: number; right: number } | null>(null);
 
   const open = () =>

@@ -62,7 +62,7 @@ export function WhoPaysSection({ data }: { data: ReportData }) {
           accessibilityLabel={t('reportsUi.whoPays')}
         />
         ) : null}
-        <Text variant="footnote" color="secondaryLabel">{`${r.monthsAdminMore} ${t('reportsUi.monthsYou')} · ${r.monthsRoommatesMore} ${t('reportsUi.monthsRoomies')}`}</Text>
+        <Text variant="footnote" color="secondaryLabel">{`${r.monthsAdminMore} ${t('reportsUi.monthsYou')}, ${r.monthsRoommatesMore} ${t('reportsUi.monthsRoomies')}`}</Text>
         <Text variant="footnote" color="secondaryLabel">{t('reportsUi.whoNote')}</Text>
       </Card>
 
@@ -71,7 +71,7 @@ export function WhoPaysSection({ data }: { data: ReportData }) {
           <ListRow
             key={x.month}
             title={formatMonth(x.month, locale, 'long')}
-            subtitle={`${t('reportsUi.youAdmin')}: ${money(x.adminCents)} · ${t('reportsUi.roommates')}: ${money(x.roommatesCents)}`}
+            subtitle={`${t('reportsUi.youAdmin')}: ${money(x.adminCents)}\n${t('reportsUi.roommates')}: ${money(x.roommatesCents)}`}
             value={money(x.totalCents)}
             trailing={<Badge label={x.adminCents >= x.roommatesCents ? t('reportsUi.youPayMore') : t('reportsUi.roommatesPayMore')} tone={x.adminCents >= x.roommatesCents ? 'blue' : 'green'} />}
           />

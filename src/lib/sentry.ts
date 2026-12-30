@@ -49,6 +49,7 @@ export function initSentry() {
     profilesSampleRate: isWeb ? undefined : 0.1,
     enableNativeFramesTracking: isNativeBuild,
     enableAutoSessionTracking: true,
+    initialScope: { tags: { service: 'costos-piso-app' } },
     tracePropagationTargets,
     integrations,
   });

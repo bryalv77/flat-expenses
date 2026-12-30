@@ -106,7 +106,7 @@ export default function DocumentsScreen() {
               key={doc.id}
               icon={doc.mimeType === 'application/pdf' ? 'document' : 'photo'}
               title={t(TYPE_LABEL[doc.type])}
-              subtitle={`${doc.fileName} · ${formatFileSize(doc.sizeBytes)} · ${formatDate(doc.uploadedAt, locale)}`}
+              subtitle={[doc.fileName, formatFileSize(doc.sizeBytes), formatDate(doc.uploadedAt, locale)].join('\n')}
               chevron
               onPress={() => void view(doc)}
               accessibilityLabel={`${t('account.view')} ${t(TYPE_LABEL[doc.type])}`}

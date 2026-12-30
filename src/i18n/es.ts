@@ -7,7 +7,7 @@ export const es = {
     all: 'Todas', copy: 'Copiar', copied: 'Copiado', share: 'Compartir', back: 'Atrás',
   },
   auth: {
-    welcomeTitle: 'Cuota', welcomeSubtitle: 'Gestiona los gastos compartidos de tu piso sin dramas.',
+    welcomeTitle: 'Cuota', welcomeSubtitle: 'Gestiona los gastos compartidos de tu piso.',
     signIn: 'Iniciar sesión', signUp: 'Crear cuenta', email: 'Correo electrónico', password: 'Contraseña',
     name: 'Nombre', forgot: '¿Olvidaste tu contraseña?', reset: 'Enviar enlace', resetSent: 'Te hemos enviado un correo para restablecerla.',
     signOut: 'Cerrar sesión',

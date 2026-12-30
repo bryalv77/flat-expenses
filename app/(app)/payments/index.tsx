@@ -81,7 +81,7 @@ export default function PaymentsScreen() {
         </ScrollView>
 
         {summary ? (
-          <Section header={formatMonth(month, locale, 'long')} footer={`${t('hub.due')} ${formatMoney(summary.totalDueCents, locale)} · ${t('hub.paidTotal')} ${formatMoney(summary.totalPaidCents, locale)} · ${t('hub.pendingTotal')} ${formatMoney(summary.totalPendingCents, locale)}`}>
+          <Section header={formatMonth(month, locale, 'long')} footer={`${t('hub.due')} ${formatMoney(summary.totalDueCents, locale)}\n${t('hub.paidTotal')} ${formatMoney(summary.totalPaidCents, locale)}\n${t('hub.pendingTotal')} ${formatMoney(summary.totalPendingCents, locale)}`}>
             {summary.perMember.length === 0 ? <ListRow title={t('hub.noRoommates')} /> : null}
             {summary.perMember.map((p) => {
               const m = byId.get(p.memberId);
@@ -107,7 +107,7 @@ export default function PaymentsScreen() {
               key={p.id}
               icon="card"
               title={byId.get(p.memberId)?.displayName ?? '—'}
-              subtitle={`${formatDate(p.paidAt, locale, 'medium')}${p.note ? ` · ${p.note}` : ''}`}
+              subtitle={[formatDate(p.paidAt, locale, 'medium'), p.note].filter(Boolean).join('\n')}
               value={formatMoney(p.amountCents, locale)}
               swipeActions={[{ label: t('common.delete'), destructive: true, onPress: () => del.mutate(p.id, { onError: toast.fail }) }]}
             />

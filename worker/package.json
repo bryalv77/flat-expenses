@@ -13,24 +13,24 @@
     "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.2.0",
-    "@noble/hashes": "^2.4.0",
-    "@sentry/cloudflare": "^11.21.0",
-    "better-auth": "^1.7.22",
+    "@neondatabase/serverless": "^1.2.2",
+    "@noble/hashes": "^2.5.1",
+    "@sentry/cloudflare": "^11.30.0",
+    "better-auth": "^1.7.32",
     "drizzle-orm": "^0.45.4",
-    "hono": "^4.13.18",
+    "hono": "^5.0.6",
     "pg": "^8.23.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261112.1",
+    "@cloudflare/workers-types": "^5.20261225.1",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.31.11",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.0",
-    "wrangler": "^4.161.0"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   },
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.31.0",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",

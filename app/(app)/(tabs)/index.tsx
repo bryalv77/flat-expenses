@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
-import { View, type ScrollView } from 'react-native';
+import { View, type ScrollViewInstance, type ViewInstance } from 'react-native';
 
 import { DonutChart } from '@/components/charts';
 import { Avatar, Button, Card, EmptyState, ListRow, Screen, Section, Skeleton, Text } from '@/components/ui';
@@ -37,11 +37,11 @@ export default function HomeScreen() {
   const { data: categories = [] } = useCategories(house?.id);
   const [refreshing, setRefreshing] = useState(false);
   const backup = useBackupActions();
-  const scrollRef = useRef<ScrollView>(null);
-  const contentRef = useRef<View>(null);
-  const totalRef = useRef<View>(null);
-  const upcomingRef = useRef<View>(null);
-  const addBillRef = useRef<View>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const contentRef = useRef<ViewInstance>(null);
+  const totalRef = useRef<ViewInstance>(null);
+  const upcomingRef = useRef<ViewInstance>(null);
+  const addBillRef = useRef<ViewInstance>(null);
 
   const today = todayISO();
   const month = monthKey(today);
@@ -228,7 +228,7 @@ export default function HomeScreen() {
               view.upcoming.map((u) => {
                 const range = u.lowCents != null && u.highCents != null && u.lowCents !== u.highCents ? ` (${formatMoney(u.lowCents, locale)}–${formatMoney(u.highCents, locale)})` : '';
                 const when = u.date ? (u.date === today ? t('hub.today') : formatDate(u.date, locale, 'medium')) : formatMonth(u.month, locale, 'long');
-                const every = u.everyMonths ? ` · ${describeSchedule({ intervalUnit: 'MONTH', intervalCount: u.everyMonths, amountType: 'VARIABLE', expectedAmountCents: null }, locale).interval}` : '';
+                const every = u.everyMonths ? `, ${describeSchedule({ intervalUnit: 'MONTH', intervalCount: u.everyMonths, amountType: 'VARIABLE', expectedAmountCents: null }, locale).interval}` : '';
                 return (
                   <ListRow
                     key={`${u.category.id}-${u.month}`}

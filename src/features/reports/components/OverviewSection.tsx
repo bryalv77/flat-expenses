@@ -67,7 +67,7 @@ export function OverviewSection({ data }: { data: ReportData }) {
   return (
     <View style={styles.wrap}>
       <View style={styles.stats}>
-        <Stat inRow label={t('reportsUi.avgMonthly')} value={formatMoney(avgAll, locale)} hint={`${t('reportsUi.allTime')} · ${monthsWithBills.length}`} />
+        <Stat inRow label={t('reportsUi.avgMonthly')} value={formatMoney(avgAll, locale)} hint={`${t('reportsUi.allTime')} (${monthsWithBills.length})`} />
         <Stat inRow label={t('reportsUi.avgLast12')} value={formatMoney(avg12, locale)} />
       </View>
       <Stat label={t('reportsUi.totalSpent')} value={formatMoney(allTotal, locale)} hint={t('reportsUi.allTime')} />
@@ -93,7 +93,7 @@ export function OverviewSection({ data }: { data: ReportData }) {
         />
       </Card>
 
-      <Section header={`${formatMonth(selected, locale, 'long')} · ${formatMoney(drill.totalCents, locale)}`}>
+      <Section header={`${formatMonth(selected, locale, 'long')}: ${formatMoney(drill.totalCents, locale)}`}>
         {drill.bills.length === 0 ? (
           <ListRow title={t('reportsUi.noBills')} />
         ) : (

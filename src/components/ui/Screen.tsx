@@ -1,5 +1,5 @@
 import { type ReactNode, type RefObject } from 'react';
-import { RefreshControl, type ScrollView, StyleSheet, View } from 'react-native';
+import { RefreshControl, StyleSheet, View, type ScrollViewInstance, type ViewInstance } from 'react-native';
 import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -18,9 +18,9 @@ export interface ScreenProps<T = unknown> {
   /** Long lists: rows rendered lazily (virtualized) after `children`, each in the content column. */
   list?: { data: readonly T[]; keyExtractor: (item: T) => string; renderItem: (item: T) => ReactNode };
   /** Scroll container ref, for screens that scroll programmatically (the Overview tour). */
-  scrollRef?: RefObject<ScrollView | null>;
+  scrollRef?: RefObject<ScrollViewInstance | null>;
   /** Content column ref, for measuring children in content coordinates. */
-  contentRef?: RefObject<View | null>;
+  contentRef?: RefObject<ViewInstance | null>;
 }
 
 export function Screen<T>({

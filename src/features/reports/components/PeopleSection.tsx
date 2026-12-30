@@ -51,11 +51,11 @@ export function PeopleSection({ data }: { data: ReportData }) {
             <ListRow
               key={row.month}
               title={formatMonth(row.month, locale, 'long')}
-              subtitle={row.shares.map((s) => `${memberName(s.memberId)}: ${money(s.cents)}`).join(' · ') || t('reportsUi.noPeople')}
+              subtitle={row.shares.map((s) => `${memberName(s.memberId)}: ${money(s.cents)}`).join('\n') || t('reportsUi.noPeople')}
               value={money(row.totalCents)}
             />
           ))}
-          <ListRow title={t('reports.total')} subtitle={Object.entries(table.cumulativeByMember).map(([id, c]) => `${memberName(id)}: ${money(c)}`).join(' · ')} />
+          <ListRow title={t('reports.total')} subtitle={Object.entries(table.cumulativeByMember).map(([id, c]) => `${memberName(id)}: ${money(c)}`).join('\n')} />
         </Section>
       )}
 
@@ -94,7 +94,7 @@ export function PeopleSection({ data }: { data: ReportData }) {
                 <ListRow
                   key={r.month}
                   title={formatMonth(r.month, locale, 'long')}
-                  subtitle={`${t('reportsUi.spent')}: ${money(r.totalSpentCents)} · ${t('reportsUi.expectedIncome')}: ${money(r.expectedIncomeCents)}`}
+                  subtitle={`${t('reportsUi.spent')}: ${money(r.totalSpentCents)}\n${t('reportsUi.expectedIncome')}: ${money(r.expectedIncomeCents)}`}
                   value={money(r.balanceCents)}
                   trailing={<Badge label={r.status === 'INSUFFICIENT' ? t('reportsUi.short') : r.status === 'SURPLUS' ? t('reportsUi.surplus') : t('reportsUi.sufficient')} tone={r.status === 'INSUFFICIENT' ? 'red' : r.status === 'SURPLUS' ? 'green' : 'neutral'} />}
                 />

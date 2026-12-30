@@ -97,8 +97,8 @@ describe('getUpcomingCharges', () => {
 
 describe('describeSchedule', () => {
   it('describes fixed and variable schedules', () => {
-    expect(plain(describeSchedule(NETFLIX, 'es').full)).toBe('Cada 4 semanas · 15,00 €');
-    expect(describeSchedule(GAS, 'es').full).toBe('Cada 2 meses · variable');
+    expect(plain(describeSchedule(NETFLIX, 'es').full)).toBe('Cada 4 semanas, 15,00 €');
+    expect(describeSchedule(GAS, 'es').full).toBe('Cada 2 meses, variable');
     expect(describeSchedule(RENT, 'es').interval).toBe('Cada mes');
     expect(describeSchedule(NETFLIX, 'en').interval).toBe('Every 4 weeks');
     expect(describeSchedule(ELECTRICITY, 'es').amount).toBe('variable');

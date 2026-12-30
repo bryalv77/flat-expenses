@@ -147,6 +147,7 @@ export default Sentry.withSentry<Env>(
       sendDefaultPii: false,
       enableLogs: true,
       tracesSampleRate: 1.0,
+      initialScope: { tags: { service: 'costos-piso-worker' } },
       integrations: [
         Sentry.consoleLoggingIntegration({ levels: ['log', 'warn', 'error'] }),
         Sentry.zodErrorsIntegration(),

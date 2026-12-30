@@ -9,7 +9,7 @@ export const en: Messages = {
     all: 'All', copy: 'Copy', copied: 'Copied', share: 'Share', back: 'Back',
   },
   auth: {
-    welcomeTitle: 'Cuota', welcomeSubtitle: 'Manage your flat’s shared costs without the drama.',
+    welcomeTitle: 'Cuota', welcomeSubtitle: 'Manage your flat’s shared costs.',
     signIn: 'Sign in', signUp: 'Create account', email: 'Email', password: 'Password',
     name: 'Name', forgot: 'Forgot your password?', reset: 'Send link', resetSent: 'We sent you an email to reset it.',
     signOut: 'Sign out',

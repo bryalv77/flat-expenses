@@ -1,3 +1,4 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -23,7 +24,8 @@ export default function ReportsScreen() {
   const { colors } = useTheme();
   const toast = useToast();
   const data = useReportData();
-  const [section, setSection] = useState<SectionKey>('overview');
+  const router = useRouter();
+  const params = useLocalSearchParams<{ section?: string }>();
   const [exporting, setExporting] = useState(false);
 
   const options: { value: SectionKey; label: string }[] = [
@@ -35,6 +37,9 @@ export default function ReportsScreen() {
     { value: 'forecast', label: t('reports.forecast') },
     { value: 'people', label: data.house?.splitMode === 'FIXED_CONTRIBUTION' ? t('reports.balance') : t('reports.people') },
   ];
+
+  const section: SectionKey = options.some((o) => o.value === params.section) ? (params.section as SectionKey) : 'overview';
+  const setSection = (value: SectionKey) => router.setParams({ section: value === 'overview' ? '' : value });
 
   const exportCsv = async () => {
     if (exporting) return;

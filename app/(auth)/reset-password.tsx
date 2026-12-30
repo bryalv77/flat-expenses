@@ -67,7 +67,7 @@ export default function ResetPasswordScreen() {
               secureTextEntry
               autoComplete="new-password"
               textContentType="newPassword"
-              onSubmitEditing={onSubmit}
+              onSubmitEditing={() => onSubmit()}
             />
           )}
         />

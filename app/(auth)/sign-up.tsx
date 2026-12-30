@@ -93,7 +93,7 @@ export default function SignUpScreen() {
               secureTextEntry
               autoComplete="new-password"
               textContentType="newPassword"
-              onSubmitEditing={onSubmit}
+              onSubmitEditing={() => onSubmit()}
             />
           )}
         />

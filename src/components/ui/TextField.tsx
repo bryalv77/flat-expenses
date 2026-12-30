@@ -1,5 +1,5 @@
 import { forwardRef, useState } from 'react';
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { StyleSheet, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
 
 import { MIN_TOUCH, fontFamily, radii, spacing, useTheme } from '@/theme';
 
@@ -14,7 +14,7 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style'> {
 }
 
 /** Works with react-hook-form via `<Controller render={({field}) => <TextField value={field.value} onChangeText={field.onChange} onBlur={field.onBlur} />}`. */
-export const TextField = forwardRef<TextInput, TextFieldProps>(function TextField({ label, error, hint, inline, multiline, ...rest }, ref) {
+export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function TextField({ label, error, hint, inline, multiline, ...rest }, ref) {
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
   const input = (

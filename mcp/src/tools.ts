@@ -1,3 +1,4 @@
+import * as Sentry from '@sentry/node';
 import { z } from 'zod';
 
 export interface House { id: string; name: string; role: string }
@@ -91,6 +92,8 @@ export const createTools = (api: Api, readFile: (path: string) => Promise<Uint8A
     try {
       return await run();
     } catch (e) {
+      Sentry.captureException(e);
+      Sentry.logger.warn('MCP tool execution failed', { error: e instanceof Error ? e.message : String(e) });
       const status = (e as { status?: number }).status;
       if (status === 403) return fail('Only house admins can add bills. This user is a regular member.');
       return fail(e instanceof Error ? e.message : String(e));

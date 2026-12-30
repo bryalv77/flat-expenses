@@ -30,7 +30,7 @@ export function LookupSection({ data }: { data: ReportData }) {
 
       <Card>
         <Text variant="footnote" color="secondaryLabel">
-          {`${name} · ${formatMonth(month, locale, 'long')}`}
+          {`${name}, ${formatMonth(month, locale, 'long')}`}
         </Text>
         <Text variant="largeTitle" accessibilityLiveRegion="polite">
           {formatMoney(result.totalCents, locale)}

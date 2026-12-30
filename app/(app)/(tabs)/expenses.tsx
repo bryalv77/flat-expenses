@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -44,8 +44,11 @@ export default function ExpensesScreen() {
   const router = useRouter();
   const toast = useToast();
   const { house, isAdmin, isLoading: houseLoading } = useActiveHouse();
-  const [range, setRange] = useState<RangeKey>('3');
-  const [categoryId, setCategoryId] = useState<string | undefined>();
+  const params = useLocalSearchParams<{ range?: string; category?: string }>();
+  const range: RangeKey = (['month', '3', '12', 'year', 'all'] as const).includes(params.range as RangeKey) ? (params.range as RangeKey) : '3';
+  const categoryId = params.category || undefined;
+  const setRange = (key: RangeKey) => router.setParams({ range: key });
+  const setCategoryId = (id: string | undefined) => router.setParams({ category: id ?? '' });
   const [search, setSearch] = useState('');
   const [toDelete, setToDelete] = useState<Bill | null>(null);
 
@@ -141,14 +144,14 @@ export default function ExpensesScreen() {
         data: houseLoading || bills.isLoading || bills.isError ? [] : groups,
         keyExtractor: ([month]) => month,
         renderItem: ([month, items]) => (
-          <Section header={`${formatMonth(month, locale, 'long')} · ${formatMoney(sumCents(items), locale)}`}>
+          <Section header={`${formatMonth(month, locale, 'long')}: ${formatMoney(sumCents(items), locale)}`}>
             {items.map((b) => {
               const cat = catById.get(b.categoryId);
               return (
                 <ListRow
                   key={b.id}
                   title={cat?.name ?? '—'}
-                  subtitle={[formatDate(getEffectiveDate(b), locale, 'medium'), b.notes].filter(Boolean).join(' · ')}
+                  subtitle={[formatDate(getEffectiveDate(b), locale, 'medium'), b.notes].filter(Boolean).join('\n')}
                   value={formatMoney(b.amountCents, locale)}
                   icon={cat && isIconName(cat.icon) ? (cat.icon as IconName) : 'document'}
                   iconColor={cat?.color}

@@ -1,6 +1,6 @@
 import { type ReactNode, useRef } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { Swipeable } from 'react-native-gesture-handler';
+import ReanimatedSwipeable, { type SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 import { haptics } from '@/lib/haptics';
 import { MIN_TOUCH, radii, spacing, useTheme } from '@/theme';
@@ -35,7 +35,7 @@ export interface ListRowProps {
 
 export function ListRow({ title, subtitle, value, icon, iconColor, leading, trailing, meta, chevron, destructive, onPress, swipeActions, accessibilityLabel }: ListRowProps) {
   const { colors } = useTheme();
-  const ref = useRef<Swipeable>(null);
+  const ref = useRef<SwipeableMethods>(null);
 
   const row = (
     <Pressable
@@ -78,7 +78,7 @@ export function ListRow({ title, subtitle, value, icon, iconColor, leading, trai
   if (!swipeActions?.length) return row;
 
   return (
-    <Swipeable
+    <ReanimatedSwipeable
       ref={ref}
       overshootRight={false}
       onSwipeableOpen={() => haptics.medium()}
@@ -104,7 +104,7 @@ export function ListRow({ title, subtitle, value, icon, iconColor, leading, trai
       )}
     >
       {row}
-    </Swipeable>
+    </ReanimatedSwipeable>
   );
 }
 

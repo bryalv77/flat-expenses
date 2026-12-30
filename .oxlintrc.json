@@ -1,0 +1,3 @@
+{
+  "ignorePatterns": ["dist/**", ".expo/**", "worker/**", "mcp/**", "landing/**", "src/lib/api/generated/**", "playwright-report/**", "test-results/**"]
+}

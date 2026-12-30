@@ -68,7 +68,7 @@ export function ForecastSection({ data }: { data: ReportData }) {
             <ListRow
               key={p.categoryId}
               title={nameOf(p.categoryId)}
-              subtitle={`${basisLabel[p.basis]} · ${money(p.lowCents)} – ${money(p.highCents)}`}
+              subtitle={`${basisLabel[p.basis]}: ${money(p.lowCents)} – ${money(p.highCents)}`}
               value={money(p.estimateCents)}
             />
           ))

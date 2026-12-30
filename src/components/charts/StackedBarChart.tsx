@@ -67,7 +67,7 @@ export function StackedBarChart({ data, height = 220, selectedKey, onSelect, acc
                     const h = scale(s.value);
                     const yy = PAD.top + plotH - scale(acc) - h;
                     acc += s.value;
-                    return <Rect key={s.key} x={x} y={yy} width={barW} height={Math.max(1, h - 1)} fill={s.color} rx={2} />;
+                    return <Rect key={s.key} x={x} y={yy} width={barW} height={Math.max(1, h - 1)} fill={s.color} />;
                   })}
                 {(data.length - 1 - i) % labelEvery === 0 ? (
                   <SvgText x={x + barW / 2} y={height - 8} fontSize={10} fontFamily={fontFamily} fill={colors.secondaryLabel} textAnchor="middle">

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cuota — Política de privacidad / Privacy policy</title>
-<meta name="description" content="Qué datos trata Cuota, dónde se guardan y cómo borrarlos. / What data Cuota handles, where it is stored and how to delete it.">
+<title>Política de privacidad — Cuota</title>
+<meta name="description" content="Qué datos trata Cuota, dónde se guardan y cómo borrarlos.">
 <meta name="theme-color" content="#F7F8F8">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,6 +34,8 @@ a{color:var(--ink);text-underline-offset:3px}
 footer{border-top:1px solid var(--line);padding:24px 0 max(24px,env(safe-area-inset-bottom));font-size:.9rem;color:var(--ink-2)}
 html[lang=es] [data-l=en],html[lang=en] [data-l=es]{display:none}
 </style>
+<script src="/js/sentry.bundle.min.js"></script>
+<script src="/js/sentry.js"></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -47,7 +49,7 @@ html[lang=es] [data-l=en],html[lang=en] [data-l=es]{display:none}
 <div data-l="es">
 <h1>Política de privacidad</h1>
 <p class="meta">Última actualización: 16 de diciembre de 2026</p>
-<p>Cuota es una app para repartir los gastos de un piso compartido. Esta página explica qué datos trata, dónde se guardan y cómo puedes borrarlos. Está escrita para que se entienda, no para esconder nada.</p>
+<p>Cuota es una app para repartir los gastos de un piso compartido. Esta página explica qué datos trata, dónde se guardan y cómo puedes borrarlos.</p>
 
 <h2>Quién es responsable</h2>
 <p>Devalv. Para cualquier asunto de privacidad escribe a <a href="mailto:info@devalv.com">info@devalv.com</a>.</p>
@@ -105,7 +107,7 @@ html[lang=es] [data-l=en],html[lang=en] [data-l=es]{display:none}
 <div data-l="en">
 <h1>Privacy policy</h1>
 <p class="meta">Last updated: 16 December 2026</p>
-<p>Cuota is an app for splitting the costs of a shared flat. This page explains what data it handles, where it is stored and how you can delete it. It is written to be understood, not to hide anything.</p>
+<p>Cuota is an app for splitting the costs of a shared flat. This page explains what data it handles, where it is stored and how you can delete it.</p>
 
 <h2>Who is responsible</h2>
 <p>Devalv. For anything about privacy write to <a href="mailto:info@devalv.com">info@devalv.com</a>.</p>
@@ -161,13 +163,13 @@ html[lang=es] [data-l=en],html[lang=en] [data-l=es]{display:none}
 
 </div></main>
 
-<footer><div class="wrap"><a href="/">Cuota</a> · © 2026</div></footer>
+<footer><div class="wrap"><a href="/">Cuota</a> <span>© 2026</span></div></footer>
 
 <script>
 (()=>{
 const btn=document.getElementById('lang');
 let saved=null;try{saved=localStorage.getItem('lang')}catch{}
-function set(l,save){document.documentElement.lang=l;btn.textContent=l==='en'?'ES':'EN';btn.setAttribute('aria-label',l==='en'?'Cambiar a español':'Switch to English');document.title=l==='en'?'Cuota — Privacy policy':'Cuota — Política de privacidad';if(save){try{localStorage.setItem('lang',l)}catch{}}}
+function set(l,save){document.documentElement.lang=l;btn.textContent=l==='en'?'ES':'EN';btn.setAttribute('aria-label',l==='en'?'Cambiar a español':'Switch to English');document.title=l==='en'?'Privacy policy — Cuota':'Política de privacidad — Cuota';if(save){try{localStorage.setItem('lang',l)}catch{}}}
 btn.addEventListener('click',()=>set(document.documentElement.lang==='es'?'en':'es',true));
 set(saved||(/^es/i.test(navigator.language||'')?'es':'en'));
 })();

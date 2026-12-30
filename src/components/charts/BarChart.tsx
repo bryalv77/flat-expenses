@@ -52,7 +52,7 @@ export function BarChart({ data, height = 200, accessibilityLabel }: BarChartPro
             const h = Math.max(d.value > 0 ? 2 : 0, plotH - (y(d.value) - PAD.top));
             return (
               <G key={d.key}>
-                <Rect x={x} y={PAD.top + plotH - h} width={barW} height={h} rx={4} fill={d.color ?? colors.tint} />
+                <Rect x={x} y={PAD.top + plotH - h} width={barW} height={h} fill={d.color ?? colors.tint} />
                 {(data.length - 1 - i) % labelEvery === 0 ? (
                   <SvgText x={x + barW / 2} y={height - 8} fontSize={10} fontFamily={fontFamily} fill={colors.secondaryLabel} textAnchor="middle">
                     {d.label}

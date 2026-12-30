@@ -54,7 +54,7 @@ export default function ForgotPasswordScreen() {
               autoComplete="email"
               keyboardType="email-address"
               textContentType="emailAddress"
-              onSubmitEditing={onSubmit}
+              onSubmitEditing={() => onSubmit()}
             />
           )}
         />

@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import Svg, { Circle, G, Line, Path, Text as SvgText } from 'react-native-svg';
+import Svg, { G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 
 import { fontFamily, useTheme } from '@/theme';
 
@@ -72,8 +72,12 @@ export function LineChart({ xLabels, series, height = 200, accessibilityLabel }:
           )}
           {series.map((s) => (
             <G key={s.key}>
-              <Path d={pathFor(s.values)} stroke={s.color} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" fill="none" />
-              {s.values.map((v, i) => (v != null && n <= 14 ? <Circle key={i} cx={x(i)} cy={y(v)} r={3} fill={s.color} /> : null))}
+              <Path d={pathFor(s.values)} stroke={s.color} strokeWidth={2} fill="none" />
+              {s.values.map((v, i) => {
+                if (v == null) return null;
+                const isolated = (i === 0 || s.values[i - 1] == null) && (i === n - 1 || s.values[i + 1] == null);
+                return n <= 14 || isolated ? <Rect key={i} x={x(i) - 2.5} y={y(v) - 2.5} width={5} height={5} fill={s.color} /> : null;
+              })}
             </G>
           ))}
         </Svg>

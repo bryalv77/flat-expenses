@@ -48,7 +48,7 @@ export function BillFilePreview({ file }: { file: BillFile }) {
         )}
       </Card>
       <Text variant="footnote" color="secondaryLabel">
-        {[file.fileName, file.sizeBytes ? formatFileSize(file.sizeBytes) : null].filter(Boolean).join(' · ')}
+        {[file.fileName, file.sizeBytes ? formatFileSize(file.sizeBytes) : null].filter(Boolean).join('\n')}
       </Text>
       <Button title={t('billsUi.openFile')} variant="tinted" icon={isPdf ? 'document' : 'photo'} onPress={open} />
     </View>

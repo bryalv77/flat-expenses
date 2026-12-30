@@ -7,7 +7,8 @@ import {
   View,
   useWindowDimensions,
   type LayoutRectangle,
-  type ScrollView,
+  type ScrollViewInstance,
+  type ViewInstance,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -23,24 +24,24 @@ const START_DELAY_MS = 400;
 /** Space between the top of the screen and the highlighted block once scrolled. */
 const TARGET_TOP_GAP = 64;
 
-type TargetRef = RefObject<View | null>;
+type TargetRef = RefObject<ViewInstance | null>;
 
 interface HomeTourProps {
   ready: boolean;
   isAdmin: boolean;
-  scrollRef: RefObject<ScrollView | null>;
-  contentRef: RefObject<View | null>;
+  scrollRef: RefObject<ScrollViewInstance | null>;
+  contentRef: RefObject<ViewInstance | null>;
   totalRef: TargetRef;
   upcomingRef: TargetRef;
   addBillRef: TargetRef;
 }
 
-const measureInWindow = (node: View) =>
+const measureInWindow = (node: ViewInstance) =>
   new Promise<LayoutRectangle | null>((resolve) => {
     node.measureInWindow((x, y, width, height) => resolve({ x, y, width, height }));
   });
 
-const measureTopIn = (node: View, ancestor: View) =>
+const measureTopIn = (node: ViewInstance, ancestor: ViewInstance) =>
   new Promise<number>((resolve) => {
     node.measureLayout(
       ancestor as never,

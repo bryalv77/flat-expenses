@@ -181,7 +181,7 @@ export default function EditProfileScreen() {
               onBlur={field.onBlur}
               error={fieldState.error?.message}
               autoComplete="name"
-              onSubmitEditing={onSubmit}
+              onSubmitEditing={() => onSubmit()}
             />
           )}
         />

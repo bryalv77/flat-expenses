@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { Sentry } from './instrument.js';
 import { chmod, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -35,12 +36,16 @@ async function serve() {
     process.exit(1);
   }
   const tools = createTools(createApi({ baseUrl, token }), (p) => readFile(p));
-  const server = new McpServer({ name: 'cuota', version: '0.1.0' });
+  const server = Sentry.wrapMcpServerWithSentry(new McpServer({ name: 'cuota', version: '0.1.0' }), {
+    recordInputs: false,
+    recordOutputs: false,
+  });
   for (const name of Object.keys(schemas) as (keyof typeof schemas)[]) {
     const run = tools[name] as (a: never) => Promise<Result>;
     server.registerTool(name, { description: DESCRIPTIONS[name], inputSchema: schemas[name] }, async (args: unknown) => toContent(await run(args as never)));
   }
   await server.connect(new StdioServerTransport());
+  Sentry.logger.info('Cuota MCP server connected', { version: '0.1.0' });
 }
 
 async function doLogin() {
