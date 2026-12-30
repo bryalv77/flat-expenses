@@ -25,12 +25,13 @@ const uploadSourcemaps = Boolean(process.env.SENTRY_AUTH_TOKEN);
 run('pnpm', ['exec', 'expo', 'export', '--platform', 'web', '--clear', ...(uploadSourcemaps ? ['--source-maps', 'external'] : [])]);
 
 const webJsDir = 'dist/_expo/static/js/web';
-const bundle = readdirSync(webJsDir).filter((f) => f.startsWith('entry-') && f.endsWith('.js'));
-if (!bundle.some((f) => readFileSync(`${webJsDir}/${f}`, 'utf8').includes(PROD_ENV.EXPO_PUBLIC_API_URL))) {
+// Expo 58 splits shared constants (API URL, Turnstile key) into __common-*.js, not entry-*.js.
+const bundles = readdirSync(webJsDir).filter((f) => f.endsWith('.js'));
+if (!bundles.some((f) => readFileSync(`${webJsDir}/${f}`, 'utf8').includes(PROD_ENV.EXPO_PUBLIC_API_URL))) {
   console.error('\n✖ The exported bundle does not contain the API URL; refusing to deploy a build that cannot reach the API.');
   process.exit(1);
 }
-if (!bundle.some((f) => readFileSync(`${webJsDir}/${f}`, 'utf8').includes(TURNSTILE_SITE_KEY))) {
+if (!bundles.some((f) => readFileSync(`${webJsDir}/${f}`, 'utf8').includes(TURNSTILE_SITE_KEY))) {
   console.error('\n✖ The exported bundle does not contain the Turnstile site key; refusing to deploy a build where web sign-in cannot pass the captcha.');
   process.exit(1);
 }
